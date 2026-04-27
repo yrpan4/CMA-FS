@@ -1,0 +1,1868 @@
+{
+  "solutions_history": [
+    {
+      "iteration": 1,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "raw_algorithm_response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the list of unvisited nodes.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "raw_code_response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to each of the unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance to the current node\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to each of the unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance to the current node\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 736,
+      "gap_pct": 3.5,
+      "gap_pct_raw": 20.57,
+      "distance": 440.9,
+      "is_valid": true,
+      "time_s": 0.0,
+      "reproducibility": 1.0,
+      "code_conciseness": 0.0013587,
+      "dup_reject_rate": 0.0,
+      "execution_failure_rate": 0.0,
+      "iteration_token_total": 1010
+    },
+    {
+      "iteration": 2,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "raw_algorithm_response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "raw_code_response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 686,
+      "gap_pct": 3.5,
+      "gap_pct_raw": 20.57,
+      "distance": 440.9,
+      "is_valid": true,
+      "time_s": 0.0,
+      "reproducibility": 1.0,
+      "code_conciseness": 0.00145773,
+      "dup_reject_rate": 0.0,
+      "execution_failure_rate": 0.0,
+      "iteration_token_total": 1025
+    },
+    {
+      "iteration": 5,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the unvisited nodes to avoid self-distance calculation.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the unvisited nodes list."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the unvisited nodes to avoid self-distance calculation.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the unvisited nodes list.",
+      "raw_algorithm_response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the unvisited nodes to avoid self-distance calculation.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the current node to the selected node.\",\n    \"Remove the selected node from the unvisited nodes list.\"\n  ]\n}\n```",
+      "raw_code_response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)\n```",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)",
+      "code_length": 728,
+      "gap_pct": 3.5,
+      "gap_pct_raw": 20.57,
+      "distance": 440.9,
+      "is_valid": true,
+      "time_s": 0.0,
+      "reproducibility": 1.0,
+      "code_conciseness": 0.00137363,
+      "dup_reject_rate": 0.4,
+      "execution_failure_rate": 0.0,
+      "iteration_token_total": 1000
+    }
+  ],
+  "duplicate_codes_history": [
+    {
+      "iteration": 3,
+      "algorithm_overview": "This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node based on the distance matrix. It iteratively adds the closest unvisited node to the tour until all nodes are visited.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each unvisited node using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each unvisited node using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 633,
+      "similarity": 0.9598180439727066,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 4,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 708,
+      "similarity": 0.9764542936288089,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 6,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 7,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 8,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 642,
+      "similarity": 0.9533132530120482,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 9,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 642,
+      "similarity": 0.9533132530120482,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 10,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 11,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 708,
+      "similarity": 0.9764542936288089,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 12,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 686,
+      "similarity": 1.0,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 13,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 737,
+      "similarity": 0.9215017064846417,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 14,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    unvisited_mask = unvisited_nodes != current_node\n    filtered_unvisited_nodes = unvisited_nodes[unvisited_mask]\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, filtered_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = filtered_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 730,
+      "similarity": 0.8376534788540245,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 15,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 735,
+      "similarity": 0.9655172413793104,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 16,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 17,
+      "algorithm_overview": "This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node at each step. It continues until all nodes have been visited.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 18,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the unvisited nodes to avoid self-distance calculation.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the unvisited nodes list."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the unvisited nodes to avoid self-distance calculation.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the unvisited nodes list.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 700,
+      "similarity": 0.9341736694677871,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 19,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the list of unvisited nodes."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the list of unvisited nodes.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)",
+      "code_length": 728,
+      "similarity": 0.9739010989010989,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 20,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 737,
+      "similarity": 0.9215017064846417,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    }
+  ],
+  "pareto_front": [
+    {
+      "iteration": 2,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "raw_algorithm_response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "raw_code_response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 686,
+      "gap_pct": 3.5,
+      "gap_pct_raw": 20.57,
+      "distance": 440.9,
+      "is_valid": true,
+      "time_s": 0.0,
+      "reproducibility": 1.0,
+      "code_conciseness": 0.00145773,
+      "dup_reject_rate": 0.0,
+      "execution_failure_rate": 0.0,
+      "iteration_token_total": 1025
+    }
+  ],
+  "best_solution": {
+    "iteration": 2,
+    "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+    "algorithm_steps": [
+      "Identify the current node.",
+      "Filter the unvisited nodes to exclude the current node.",
+      "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+      "Select the unvisited node with the minimum distance to the current node.",
+      "Mark the selected node as visited by removing it from the unvisited nodes array.",
+      "Set the selected node as the new current node.",
+      "Repeat the process until all nodes have been visited."
+    ],
+    "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+    "raw_algorithm_response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+    "raw_code_response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+    "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+    "code_length": 686,
+    "gap_pct": 3.5,
+    "gap_pct_raw": 20.57,
+    "distance": 440.9,
+    "is_valid": true,
+    "time_s": 0.0,
+    "reproducibility": 1.0,
+    "code_conciseness": 0.00145773,
+    "dup_reject_rate": 0.0,
+    "execution_failure_rate": 0.0,
+    "iteration_token_total": 1025
+  },
+  "prompt_interactions": [
+    {
+      "stage": "algorithm_generation",
+      "iteration": 1,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #1."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the list of unvisited nodes.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 1,
+        "prompt_tokens": 169,
+        "completion_tokens": 137,
+        "total_tokens": 306,
+        "ts": "2026-04-27T03:15:46"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 1,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to each of the unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance to the current node\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 1,
+        "prompt_tokens": 535,
+        "completion_tokens": 169,
+        "total_tokens": 704,
+        "ts": "2026-04-27T03:16:21"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 2,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #2."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 2,
+        "prompt_tokens": 169,
+        "completion_tokens": 147,
+        "total_tokens": 316,
+        "ts": "2026-04-27T03:16:45"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 2,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 2,
+        "prompt_tokens": 548,
+        "completion_tokens": 161,
+        "total_tokens": 709,
+        "ts": "2026-04-27T03:17:19"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 3,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #3."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node based on the distance matrix. It iteratively adds the closest unvisited node to the tour until all nodes are visited.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each unvisited node using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat steps 2 to 6 until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 3,
+        "prompt_tokens": 169,
+        "completion_tokens": 166,
+        "total_tokens": 335,
+        "ts": "2026-04-27T03:17:46"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 3,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each unvisited node using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 3,
+        "prompt_tokens": 550,
+        "completion_tokens": 146,
+        "total_tokens": 696,
+        "ts": "2026-04-27T03:18:17"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #4."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the list of unvisited nodes.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 4,
+        "prompt_tokens": 169,
+        "completion_tokens": 135,
+        "total_tokens": 304,
+        "ts": "2026-04-27T03:18:40"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 4,
+        "prompt_tokens": 533,
+        "completion_tokens": 163,
+        "total_tokens": 696,
+        "ts": "2026-04-27T03:19:14"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 5,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #5."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the unvisited nodes to avoid self-distance calculation.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the current node to the selected node.\",\n    \"Remove the selected node from the unvisited nodes list.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 5,
+        "prompt_tokens": 169,
+        "completion_tokens": 132,
+        "total_tokens": 301,
+        "ts": "2026-04-27T03:19:36"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 5,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the unvisited nodes to avoid self-distance calculation.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the unvisited nodes list.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 5,
+        "prompt_tokens": 533,
+        "completion_tokens": 166,
+        "total_tokens": 699,
+        "ts": "2026-04-27T03:20:10"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 6,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #6."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat steps 2 to 6 until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 6,
+        "prompt_tokens": 169,
+        "completion_tokens": 151,
+        "total_tokens": 320,
+        "ts": "2026-04-27T03:20:35"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 6,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 6,
+        "prompt_tokens": 552,
+        "completion_tokens": 169,
+        "total_tokens": 721,
+        "ts": "2026-04-27T03:21:10"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 7,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #7."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 7,
+        "prompt_tokens": 169,
+        "completion_tokens": 147,
+        "total_tokens": 316,
+        "ts": "2026-04-27T03:21:35"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 7,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 7,
+        "prompt_tokens": 548,
+        "completion_tokens": 169,
+        "total_tokens": 717,
+        "ts": "2026-04-27T03:22:10"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 8,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #8."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 8,
+        "prompt_tokens": 169,
+        "completion_tokens": 147,
+        "total_tokens": 316,
+        "ts": "2026-04-27T03:22:34"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 8,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 8,
+        "prompt_tokens": 548,
+        "completion_tokens": 148,
+        "total_tokens": 696,
+        "ts": "2026-04-27T03:23:06"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 9,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #9."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat steps 2 to 6 until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 9,
+        "prompt_tokens": 169,
+        "completion_tokens": 159,
+        "total_tokens": 328,
+        "ts": "2026-04-27T03:23:32"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 9,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 9,
+        "prompt_tokens": 552,
+        "completion_tokens": 148,
+        "total_tokens": 700,
+        "ts": "2026-04-27T03:24:04"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 10,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #10."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 10,
+        "prompt_tokens": 170,
+        "completion_tokens": 147,
+        "total_tokens": 317,
+        "ts": "2026-04-27T03:24:28"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 10,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 10,
+        "prompt_tokens": 548,
+        "completion_tokens": 169,
+        "total_tokens": 717,
+        "ts": "2026-04-27T03:25:03"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 11,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #11."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the list of unvisited nodes.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 11,
+        "prompt_tokens": 170,
+        "completion_tokens": 132,
+        "total_tokens": 302,
+        "ts": "2026-04-27T03:25:25"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 11,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 11,
+        "prompt_tokens": 533,
+        "completion_tokens": 163,
+        "total_tokens": 696,
+        "ts": "2026-04-27T03:25:58"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 12,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #12."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 12,
+        "prompt_tokens": 170,
+        "completion_tokens": 147,
+        "total_tokens": 317,
+        "ts": "2026-04-27T03:26:23"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 12,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 12,
+        "prompt_tokens": 548,
+        "completion_tokens": 161,
+        "total_tokens": 709,
+        "ts": "2026-04-27T03:26:56"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 13,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #13."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 13,
+        "prompt_tokens": 170,
+        "completion_tokens": 132,
+        "total_tokens": 302,
+        "ts": "2026-04-27T03:27:18"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 13,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 13,
+        "prompt_tokens": 533,
+        "completion_tokens": 169,
+        "total_tokens": 702,
+        "ts": "2026-04-27T03:27:52"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 14,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #14."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the list of unvisited nodes.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 14,
+        "prompt_tokens": 170,
+        "completion_tokens": 135,
+        "total_tokens": 305,
+        "ts": "2026-04-27T03:28:15"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 14,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    unvisited_mask = unvisited_nodes != current_node\n    filtered_unvisited_nodes = unvisited_nodes[unvisited_mask]\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, filtered_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = filtered_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 14,
+        "prompt_tokens": 533,
+        "completion_tokens": 163,
+        "total_tokens": 696,
+        "ts": "2026-04-27T03:28:49"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 15,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #15."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 15,
+        "prompt_tokens": 170,
+        "completion_tokens": 147,
+        "total_tokens": 317,
+        "ts": "2026-04-27T03:29:13"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 15,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 15,
+        "prompt_tokens": 548,
+        "completion_tokens": 171,
+        "total_tokens": 719,
+        "ts": "2026-04-27T03:29:48"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 16,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #16."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat the process until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 16,
+        "prompt_tokens": 170,
+        "completion_tokens": 147,
+        "total_tokens": 317,
+        "ts": "2026-04-27T03:30:12"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 16,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 16,
+        "prompt_tokens": 548,
+        "completion_tokens": 169,
+        "total_tokens": 717,
+        "ts": "2026-04-27T03:30:47"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #17."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node at each step. It continues until all nodes have been visited.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Mark the selected node as visited by removing it from the unvisited nodes array.\",\n    \"Set the selected node as the new current node.\",\n    \"Repeat steps 2 to 6 until all nodes have been visited.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 17,
+        "prompt_tokens": 170,
+        "completion_tokens": 157,
+        "total_tokens": 327,
+        "ts": "2026-04-27T03:31:13"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 17,
+        "prompt_tokens": 552,
+        "completion_tokens": 169,
+        "total_tokens": 721,
+        "ts": "2026-04-27T03:31:47"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 18,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #18."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter out the current node from the unvisited nodes to avoid self-distance calculation.\",\n    \"Calculate the distances from the current node to all unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the current node to the selected node.\",\n    \"Remove the selected node from the unvisited nodes list.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 18,
+        "prompt_tokens": 170,
+        "completion_tokens": 132,
+        "total_tokens": 302,
+        "ts": "2026-04-27T03:32:10"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 18,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter out the current node from the unvisited nodes to avoid self-distance calculation.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the unvisited nodes list.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 18,
+        "prompt_tokens": 533,
+        "completion_tokens": 160,
+        "total_tokens": 693,
+        "ts": "2026-04-27T03:32:43"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 19,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #19."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the current node to the selected node.\",\n    \"Remove the selected node from the list of unvisited nodes.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 19,
+        "prompt_tokens": 170,
+        "completion_tokens": 130,
+        "total_tokens": 300,
+        "ts": "2026-04-27T03:33:04"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 19,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the list of unvisited nodes.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 19,
+        "prompt_tokens": 531,
+        "completion_tokens": 166,
+        "total_tokens": 697,
+        "ts": "2026-04-27T03:33:38"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 20,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an optimization assistant for TSP. Return STRICT JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #20."
+        }
+      ],
+      "response": "```json\n{\n  \"algorithm_overview\": \"A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Identify the current node.\",\n    \"Filter the unvisited nodes to exclude the current node.\",\n    \"Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\",\n    \"Select the unvisited node with the minimum distance to the current node.\",\n    \"Update the list of unvisited nodes by removing the selected node.\",\n    \"Set the selected node as the new current node.\"\n  ]\n}\n```",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 20,
+        "prompt_tokens": 170,
+        "completion_tokens": 132,
+        "total_tokens": 302,
+        "ts": "2026-04-27T03:34:00"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 20,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy coder for TSP node selection. CRITICAL RULES:\n1. Output ONLY valid Python code, no markdown, explanations or tests.\n2. Start with exactly: import numpy as np\n3. Implement EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4. The function MUST return a single integer (Python int or numpy.int), never an array or None.\n5. When unvisited_nodes is empty, ALWAYS return -1 (use: if len(unvisited_nodes) == 0: return -1)\n6. Use only: np.array(), np.sum(), np.argmin(), np.min(), indexing, and basic math.\n7. NEVER use 'if array_comparison' directly (e.g., never 'if distance_matrix[i] == x').\n8. ALWAYS convert comparison results to scalar: use .item() or int() when needed.\n9. Return 'return int(node_value)' at the end to ensure scalar integer.\n10. No main block, no testing, no loop over all unvisited nodes (use vectorized operations).\n"
+        },
+        {
+          "role": "user",
+          "content": "Implement according to the algorithm steps below, STRICTLY following all rules.\n\nALGORITHM_STEPS:\n1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.\n\nCRITICAL RULES FOR CODE GENERATION:\n1) Return ONLY code, no explanations or markdown.\n2) Start EXACTLY with: import numpy as np\n3) Define EXACTLY ONE function: def select_next_node(current_node, unvisited_nodes, distance_matrix):\n4) The function MUST return a Python int or numpy integer, NEVER return a numpy array.\n5) When len(unvisited_nodes) == 0, ALWAYS return -1 (add this as first check).\n6) Use only: current_node, unvisited_nodes, distance_matrix, np, and integer constants.\n7) NEVER write: 'if array:', 'if any_array == value:', or similar array comparisons.\n8) Use np.where(), np.argmin(), or integer indexing instead.\n9) Always explicitly convert to int: 'return int(best_node)' at the end.\n10) Do NOT include tests, main(), or any function calls outside the definition."
+        }
+      ],
+      "response": "```python\nimport numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)\n```",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 20,
+        "prompt_tokens": 533,
+        "completion_tokens": 169,
+        "total_tokens": 702,
+        "ts": "2026-04-27T03:34:35"
+      }
+    }
+  ],
+  "token_usage_records": [
+    {
+      "stage": "algorithm_generation",
+      "iteration": 1,
+      "prompt_tokens": 169,
+      "completion_tokens": 137,
+      "total_tokens": 306,
+      "ts": "2026-04-27T03:15:46"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 1,
+      "prompt_tokens": 535,
+      "completion_tokens": 169,
+      "total_tokens": 704,
+      "ts": "2026-04-27T03:16:21"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 2,
+      "prompt_tokens": 169,
+      "completion_tokens": 147,
+      "total_tokens": 316,
+      "ts": "2026-04-27T03:16:45"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 2,
+      "prompt_tokens": 548,
+      "completion_tokens": 161,
+      "total_tokens": 709,
+      "ts": "2026-04-27T03:17:19"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 3,
+      "prompt_tokens": 169,
+      "completion_tokens": 166,
+      "total_tokens": 335,
+      "ts": "2026-04-27T03:17:46"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 3,
+      "prompt_tokens": 550,
+      "completion_tokens": 146,
+      "total_tokens": 696,
+      "ts": "2026-04-27T03:18:17"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 4,
+      "prompt_tokens": 169,
+      "completion_tokens": 135,
+      "total_tokens": 304,
+      "ts": "2026-04-27T03:18:40"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 4,
+      "prompt_tokens": 533,
+      "completion_tokens": 163,
+      "total_tokens": 696,
+      "ts": "2026-04-27T03:19:14"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 5,
+      "prompt_tokens": 169,
+      "completion_tokens": 132,
+      "total_tokens": 301,
+      "ts": "2026-04-27T03:19:36"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 5,
+      "prompt_tokens": 533,
+      "completion_tokens": 166,
+      "total_tokens": 699,
+      "ts": "2026-04-27T03:20:10"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 6,
+      "prompt_tokens": 169,
+      "completion_tokens": 151,
+      "total_tokens": 320,
+      "ts": "2026-04-27T03:20:35"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 6,
+      "prompt_tokens": 552,
+      "completion_tokens": 169,
+      "total_tokens": 721,
+      "ts": "2026-04-27T03:21:10"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 7,
+      "prompt_tokens": 169,
+      "completion_tokens": 147,
+      "total_tokens": 316,
+      "ts": "2026-04-27T03:21:35"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 7,
+      "prompt_tokens": 548,
+      "completion_tokens": 169,
+      "total_tokens": 717,
+      "ts": "2026-04-27T03:22:10"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 8,
+      "prompt_tokens": 169,
+      "completion_tokens": 147,
+      "total_tokens": 316,
+      "ts": "2026-04-27T03:22:34"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 8,
+      "prompt_tokens": 548,
+      "completion_tokens": 148,
+      "total_tokens": 696,
+      "ts": "2026-04-27T03:23:06"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 9,
+      "prompt_tokens": 169,
+      "completion_tokens": 159,
+      "total_tokens": 328,
+      "ts": "2026-04-27T03:23:32"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 9,
+      "prompt_tokens": 552,
+      "completion_tokens": 148,
+      "total_tokens": 700,
+      "ts": "2026-04-27T03:24:04"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 10,
+      "prompt_tokens": 170,
+      "completion_tokens": 147,
+      "total_tokens": 317,
+      "ts": "2026-04-27T03:24:28"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 10,
+      "prompt_tokens": 548,
+      "completion_tokens": 169,
+      "total_tokens": 717,
+      "ts": "2026-04-27T03:25:03"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 11,
+      "prompt_tokens": 170,
+      "completion_tokens": 132,
+      "total_tokens": 302,
+      "ts": "2026-04-27T03:25:25"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 11,
+      "prompt_tokens": 533,
+      "completion_tokens": 163,
+      "total_tokens": 696,
+      "ts": "2026-04-27T03:25:58"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 12,
+      "prompt_tokens": 170,
+      "completion_tokens": 147,
+      "total_tokens": 317,
+      "ts": "2026-04-27T03:26:23"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 12,
+      "prompt_tokens": 548,
+      "completion_tokens": 161,
+      "total_tokens": 709,
+      "ts": "2026-04-27T03:26:56"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 13,
+      "prompt_tokens": 170,
+      "completion_tokens": 132,
+      "total_tokens": 302,
+      "ts": "2026-04-27T03:27:18"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 13,
+      "prompt_tokens": 533,
+      "completion_tokens": 169,
+      "total_tokens": 702,
+      "ts": "2026-04-27T03:27:52"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 14,
+      "prompt_tokens": 170,
+      "completion_tokens": 135,
+      "total_tokens": 305,
+      "ts": "2026-04-27T03:28:15"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 14,
+      "prompt_tokens": 533,
+      "completion_tokens": 163,
+      "total_tokens": 696,
+      "ts": "2026-04-27T03:28:49"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 15,
+      "prompt_tokens": 170,
+      "completion_tokens": 147,
+      "total_tokens": 317,
+      "ts": "2026-04-27T03:29:13"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 15,
+      "prompt_tokens": 548,
+      "completion_tokens": 171,
+      "total_tokens": 719,
+      "ts": "2026-04-27T03:29:48"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 16,
+      "prompt_tokens": 170,
+      "completion_tokens": 147,
+      "total_tokens": 317,
+      "ts": "2026-04-27T03:30:12"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 16,
+      "prompt_tokens": 548,
+      "completion_tokens": 169,
+      "total_tokens": 717,
+      "ts": "2026-04-27T03:30:47"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 17,
+      "prompt_tokens": 170,
+      "completion_tokens": 157,
+      "total_tokens": 327,
+      "ts": "2026-04-27T03:31:13"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 17,
+      "prompt_tokens": 552,
+      "completion_tokens": 169,
+      "total_tokens": 721,
+      "ts": "2026-04-27T03:31:47"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 18,
+      "prompt_tokens": 170,
+      "completion_tokens": 132,
+      "total_tokens": 302,
+      "ts": "2026-04-27T03:32:10"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 18,
+      "prompt_tokens": 533,
+      "completion_tokens": 160,
+      "total_tokens": 693,
+      "ts": "2026-04-27T03:32:43"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 19,
+      "prompt_tokens": 170,
+      "completion_tokens": 130,
+      "total_tokens": 300,
+      "ts": "2026-04-27T03:33:04"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 19,
+      "prompt_tokens": 531,
+      "completion_tokens": 166,
+      "total_tokens": 697,
+      "ts": "2026-04-27T03:33:38"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 20,
+      "prompt_tokens": 170,
+      "completion_tokens": 132,
+      "total_tokens": 302,
+      "ts": "2026-04-27T03:34:00"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 20,
+      "prompt_tokens": 533,
+      "completion_tokens": 169,
+      "total_tokens": 702,
+      "ts": "2026-04-27T03:34:35"
+    }
+  ],
+  "baselines": {
+    "nn": {
+      "total_distance": 513.61,
+      "best_known": 426.0,
+      "gap_pct": 20.57,
+      "is_valid": true,
+      "n_cities": 51
+    },
+    "fi": {
+      "total_distance": 447.54,
+      "best_known": 426.0,
+      "gap_pct": 5.06,
+      "is_valid": true,
+      "n_cities": 51
+    }
+  },
+  "metrics": {
+    "total_iterations": 20,
+    "valid_solutions": 3,
+    "n_gen_ok": 20,
+    "n_duplicates": 17,
+    "n_exec_fail": 0,
+    "total_time_s": 1151.6,
+    "avg_gap_pct": 3.5,
+    "dup_reject_rate": 0.85,
+    "execution_failure_rate": 0.0,
+    "algorithm_reproducibility_avg": 1.0,
+    "code_conciseness_avg": 0.0013966866666666666,
+    "token_total_all_iterations": 20357,
+    "per_iteration_token_total": [
+      {
+        "iteration": 1,
+        "total_tokens": 1010
+      },
+      {
+        "iteration": 2,
+        "total_tokens": 1025
+      },
+      {
+        "iteration": 5,
+        "total_tokens": 1000
+      }
+    ],
+    "per_iteration_time_total": [
+      {
+        "iteration": 3,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 58.692901
+      },
+      {
+        "iteration": 4,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 56.232693
+      },
+      {
+        "iteration": 6,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 59.948761
+      },
+      {
+        "iteration": 7,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 59.315093
+      },
+      {
+        "iteration": 8,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 56.338744
+      },
+      {
+        "iteration": 9,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 57.918502
+      },
+      {
+        "iteration": 10,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 58.964166
+      },
+      {
+        "iteration": 11,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 55.512861
+      },
+      {
+        "iteration": 12,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 57.706242
+      },
+      {
+        "iteration": 13,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 56.358243
+      },
+      {
+        "iteration": 14,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 56.110996
+      },
+      {
+        "iteration": 15,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 59.194588
+      },
+      {
+        "iteration": 16,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 58.912007
+      },
+      {
+        "iteration": 17,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 60.822708
+      },
+      {
+        "iteration": 18,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 55.094482
+      },
+      {
+        "iteration": 19,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 55.647971
+      },
+      {
+        "iteration": 20,
+        "status": "duplicate_reject",
+        "iteration_total_time_s": 56.411865
+      }
+    ],
+    "distance_to_optimal_pct_per_solution": [
+      {
+        "iteration": 1,
+        "gap_pct": 3.5
+      },
+      {
+        "iteration": 2,
+        "gap_pct": 3.5
+      },
+      {
+        "iteration": 5,
+        "gap_pct": 3.5
+      }
+    ]
+  }
+}

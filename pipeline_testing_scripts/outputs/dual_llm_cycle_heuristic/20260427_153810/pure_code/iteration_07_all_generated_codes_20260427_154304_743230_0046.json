@@ -1,0 +1,10 @@
+{
+  "iteration": 7,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "Deterministic NN with Lookahead and Second-Step Tie-Break",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic selection with lightweight lookahead.\n    # Returns -1 if no nodes remain to visit.\n    if unvisited_nodes.size == 0:\n        return -1\n    best_node = int(unvisited_nodes[0])\n    best_score = None\n    for cand in unvisited_nodes:\n        cand = int(cand)\n        d1 = distance_matrix[current_node, cand]\n        others = unvisited_nodes[unvisited_nodes != cand]\n        if others.size == 0:\n            second_min = 0.0\n        else:\n            second_min = float(distance_matrix[cand, others].min())\n        score = float(d1) + 0.5 * second_min\n        if best_score is None or score < best_score or (abs(score - best_score) < 1e-12 and cand < best_node):\n            best_score = score\n            best_node = cand\n    return best_node\n"
+    }
+  ]
+}

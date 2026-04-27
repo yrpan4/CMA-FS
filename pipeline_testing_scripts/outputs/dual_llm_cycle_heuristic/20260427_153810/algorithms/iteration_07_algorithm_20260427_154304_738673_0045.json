@@ -1,0 +1,16 @@
+{
+  "heuristic_name": "Deterministic NN with Lookahead and Second-Step Tie-Break",
+  "algorithm_overview": "A deterministic nearest-neighbor style selection that augments the first-step distance with a lightweight lookahead. For each candidate city cand in unvisited_nodes, compute d1 = distance from current_node to cand and second_min = minimum distance from cand to any other unvisited node. Score = d1 + 0.5 * second_min. Pick the candidate with the smallest score; break ties by selecting the smallest city id. Returns -1 when no unvisited nodes remain.",
+  "algorithm_steps": [
+    "If unvisited_nodes is empty, return -1.",
+    "For each cand in unvisited_nodes, compute:",
+    "d1 = distance_matrix[current_node, cand]",
+    "others = unvisited_nodes excluding cand",
+    "second_min = 0 if others is empty else min(distance_matrix[cand, others])",
+    "score = d1 + 0.5 * second_min",
+    "Choose cand with the minimal score; if multiple cand share the same score, pick the smallest cand id.",
+    "Return the chosen cand as the next node."
+  ],
+  "design_rationale": "Balances a short first step with a lightweight projection of continuation quality. The lookahead (second_min) helps avoid selecting a city that immediately leads to a poor next step, while keeping the computation cheap for a 51-city TSPLIB instance. Deterministic tie-breaking (smallest node id) ensures reproducible tours across runs and solver configurations. No randomness or I/O is used.",
+  "expected_behavior": "Given a fixed distance matrix and an integer current_node with a non-empty unvisited_nodes array, select_next_node deterministically returns the id of the next node to visit. If all cities are visited, returns -1. The function uses only numpy operations and distance_matrix, ensuring compatibility with the fixed greedy constructor and optional 2-opt post-processing."
+}

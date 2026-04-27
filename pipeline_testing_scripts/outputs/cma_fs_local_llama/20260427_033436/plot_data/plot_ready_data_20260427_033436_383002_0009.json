@@ -1,0 +1,37 @@
+{
+  "gaps_by_iteration": [
+    {
+      "iteration": 1,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 2,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 5,
+      "gap_pct": 3.5
+    }
+  ],
+  "code_length_vs_gap": [
+    {
+      "iteration": 1,
+      "code_length": 736,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 2,
+      "code_length": 686,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 5,
+      "code_length": 728,
+      "gap_pct": 3.5
+    }
+  ],
+  "baselines": {
+    "nn_gap_pct": 20.57,
+    "fi_gap_pct": 5.06
+  }
+}

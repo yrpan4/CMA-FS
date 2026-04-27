@@ -1,0 +1,10 @@
+{
+  "iteration": 8,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "Deterministic Lookahead NN-Lite with Local 1-step Lookahead",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if unvisited_nodes.size == 0:\n        return -1\n    candidates = unvisited_nodes\n    dists = distance_matrix[current_node, candidates]\n    lookahead = np.empty(candidates.size, dtype=float)\n    for i, c in enumerate(candidates):\n        mask = unvisited_nodes != c\n        other_nodes = unvisited_nodes[mask]\n        if other_nodes.size == 0:\n            lookahead[i] = 0.0\n        else:\n            lookahead[i] = distance_matrix[c, other_nodes].min()\n    score = dists + lookahead\n    idx = int(np.argmin(score))\n    return int(candidates[idx])"
+    }
+  ]
+}

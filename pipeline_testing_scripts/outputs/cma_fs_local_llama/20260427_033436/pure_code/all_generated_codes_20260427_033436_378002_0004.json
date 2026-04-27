@@ -1,0 +1,20 @@
+{
+  "script": "cma_fs_local_llama",
+  "codes": [
+    {
+      "iteration": 1,
+      "operator": "CMS-FS-LOCAL-LLAMA",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to each of the unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance to the current node\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)"
+    },
+    {
+      "iteration": 2,
+      "operator": "CMS-FS-LOCAL-LLAMA",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)"
+    },
+    {
+      "iteration": 5,
+      "operator": "CMS-FS-LOCAL-LLAMA",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)"
+    }
+  ]
+}

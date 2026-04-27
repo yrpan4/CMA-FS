@@ -1,0 +1,12 @@
+{
+  "heuristic_name": "DeterministicNearestNeighborStableTie-break",
+  "algorithm_overview": "Deterministic nearest-neighbor selection: from the current node, pick the unvisited city with the smallest distance from the distance_matrix. If multiple unvisited cities share the same minimum distance, break ties by choosing the smallest city id. Return -1 when there are no unvisited nodes remaining.",
+  "algorithm_steps": [
+    "If unvisited_nodes is empty, return -1.",
+    "Compute distances from current_node to each node in unvisited_nodes using distance_matrix.",
+    "Find the index of the minimum distance using numpy.argmin, ensuring deterministic tie-breaking by earliest occurrence.",
+    "Return the corresponding node id from unvisited_nodes as an int."
+  ],
+  "design_rationale": "A deterministic, lightweight extension of the classic NN heuristic. It uses only the distance_matrix, ensures a stable tie-break by city id, and avoids randomness or complex lookahead. This minimizes runtime per step (O(k) where k is number of unvisited nodes) and preserves reproducibility across runs, reducing risk of building an invalid or unstable greedy tour within the shared runner.",
+  "expected_behavior": "Given a current_node and a numpy array of unvisited_nodes, the function returns the next node id with the smallest distance from current_node. If no unvisited nodes remain, it returns -1. The choice is deterministic even when equal distances occur."
+}

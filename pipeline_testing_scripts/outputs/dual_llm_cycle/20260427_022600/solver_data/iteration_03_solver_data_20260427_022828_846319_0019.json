@@ -1,0 +1,497 @@
+{
+  "iteration": 3,
+  "status": "success",
+  "iteration_total_time_s": 41.786634,
+  "benchmark_suite": [
+    {
+      "name": "eil51",
+      "n": 51,
+      "points": [
+        [
+          37.0,
+          52.0
+        ],
+        [
+          49.0,
+          49.0
+        ],
+        [
+          52.0,
+          64.0
+        ],
+        [
+          20.0,
+          26.0
+        ],
+        [
+          40.0,
+          30.0
+        ],
+        [
+          21.0,
+          47.0
+        ],
+        [
+          17.0,
+          63.0
+        ],
+        [
+          31.0,
+          62.0
+        ],
+        [
+          52.0,
+          33.0
+        ],
+        [
+          51.0,
+          21.0
+        ],
+        [
+          42.0,
+          41.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          5.0,
+          25.0
+        ],
+        [
+          12.0,
+          42.0
+        ],
+        [
+          36.0,
+          16.0
+        ],
+        [
+          52.0,
+          41.0
+        ],
+        [
+          27.0,
+          23.0
+        ],
+        [
+          17.0,
+          33.0
+        ],
+        [
+          13.0,
+          13.0
+        ],
+        [
+          57.0,
+          58.0
+        ],
+        [
+          62.0,
+          42.0
+        ],
+        [
+          42.0,
+          57.0
+        ],
+        [
+          16.0,
+          57.0
+        ],
+        [
+          8.0,
+          52.0
+        ],
+        [
+          7.0,
+          38.0
+        ],
+        [
+          27.0,
+          68.0
+        ],
+        [
+          30.0,
+          48.0
+        ],
+        [
+          43.0,
+          67.0
+        ],
+        [
+          58.0,
+          48.0
+        ],
+        [
+          58.0,
+          27.0
+        ],
+        [
+          37.0,
+          69.0
+        ],
+        [
+          38.0,
+          46.0
+        ],
+        [
+          46.0,
+          10.0
+        ],
+        [
+          61.0,
+          33.0
+        ],
+        [
+          62.0,
+          63.0
+        ],
+        [
+          63.0,
+          69.0
+        ],
+        [
+          32.0,
+          22.0
+        ],
+        [
+          45.0,
+          35.0
+        ],
+        [
+          59.0,
+          15.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          10.0,
+          17.0
+        ],
+        [
+          21.0,
+          10.0
+        ],
+        [
+          5.0,
+          64.0
+        ],
+        [
+          30.0,
+          15.0
+        ],
+        [
+          39.0,
+          10.0
+        ],
+        [
+          32.0,
+          39.0
+        ],
+        [
+          25.0,
+          32.0
+        ],
+        [
+          25.0,
+          55.0
+        ],
+        [
+          48.0,
+          28.0
+        ],
+        [
+          56.0,
+          37.0
+        ],
+        [
+          30.0,
+          40.0
+        ]
+      ],
+      "optimal_length": 426.0,
+      "baseline_nn_length": 513.610007,
+      "baseline_nn_gap_pct": 20.565729,
+      "baseline_fi_length": 447.542516,
+      "baseline_fi_gap_pct": 5.056929,
+      "baseline_best_length": 447.542516,
+      "baseline_best_gap_pct": 5.056929
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "feedback_in": "",
+      "agent_raw": "{\n  \"heuristic_name\": \"Deterministic Nearest-Neighbor followed by 2-opt refinement for Euclidean TSP (eil51)\",\n  \"design_rationale\": \"This approach is deterministic and robust for Euclidean TSP. It builds an initial tour with the simple, repeatable Nearest Neighbor heuristic starting from vertex 0, ensuring a valid Hamiltonian path. It then applies a lightweight, deterministic 2-opt local search to reduce tour length, iterating until no profitable 2-opt swap exists. Distances are precomputed into a symmetric matrix for fast local improvement. Tie-breaking in the NN step is intrinsic to the first-come, smallest-index policy, ensuring reproducibility. The combination provides a constructive baseline (NN) plus a proven local-improvement step (2-opt) that typically yields better-than-baseline tours on standard Euclidean instances such as eil51, while remaining fast for n=51.\",\n  \"expected_behavior\": \"Given a list of 2D points, the function solve_tsp(points) deterministically returns a list of n distinct vertex indices describing a Hamiltonian cycle order. The algorithm runs in polynomial time (roughly O(n^2) to compute distances plus a bounded 2-opt refinement) and yields a valid cycle for TSPLIB eil51 and general Euclidean point sets. No randomness, file I/O, or external dependencies are used.\",\n  \"code\": \"def solve_tsp(points):\\n    \\\"\\\"\\\"Deterministic Euclidean TSP solver: NN tour + 2-opt refinement.\\n\\n    Inpu[REDACTED_PATH]        points: list of [x, y] coordinates (floats or ints)\\n    Outpu[REDACTED_PATH]        list of vertex indices in visiting order forming a Hamiltonian cycle\\n    \\\"\\\"\\\"\\n    from math import hypot\\n\\n    n = len(points)\\n    if n <= 1:\\n        return list(range(n))\\n\\n    # Precompute full distance matrix (symmetric)\\n    dist = [[0.0] * n for _ in range(n)]\\n    for i in range(n):\\n        xi, yi = points[i]\\n        for j in range(i + 1, n):\\n            xj, yj = points[j]\\n            d = hypot(xi - xj, yi - yj)\\n            dist[i][j] = d\\n            dist[j][i] = d\\n\\n    # Deterministic Nearest Neighbor tour starting from vertex 0\\n    start = 0\\n    visited = [False] * n\\n    tour = [start]\\n    visited[start] = True\\n    current = start\\n    for _ in range(n - 1):\\n        best = float('inf')\\n        nxt = None\\n        for v in range(n):\\n            if not visited[v]:\\n                if dist[current][v] < bes[REDACTED_PATH]                    best = dist[current][v]\\n                    nxt = v\\n        if nxt is Non[REDACTED_PATH]            break\\n        tour.append(nxt)\\n        visited[nxt] = True\\n        current = nxt\\n\\n    # If any city remains (degenerate), append in index order to guarantee a tour\\n    if len(tour) < [REDACTED_PATH]        for v in range(n):\\n            if not visited[v]:\\n                tour.append(v)\\n                visited[v] = True\\n\\n    # Lightweight 2-opt local improvement to reduce tour length\\n    # Keep improving until no profitable swap exists\\n    while Tru[REDACTED_PATH]        improved = False\\n        for i in range(n - 1):\\n            for j in range(i + 2, n):\\n                # Do not cut the two edges that close the cycle simultaneously\\n                if i == 0 and j == n - 1:\\n                    continue\\n                a = tour[i]\\n                b = tour[(i + 1) % n]\\n                c = tour[j]\\n                d = tour[(j + 1) % n]\\n                delta = dist[a][c] + dist[b][d] - dist[a][b] - dist[c][d]\\n                if delta < -1e-12:\\n                    # reverse the segment between i+1 and j\\n                    l = i + 1\\n                    r = j\\n                    while l < [REDACTED_PATH]                        tour[l], tour[r] = tour[r], tour[l]\\n                        l += 1\\n                        r -= 1\\n                    improved = True\\n                    break\\n            if improve[REDACTED_PATH]                break\\n        if not improve[REDACTED_PATH]            break\\n\\n    return tour\\n\"\n}",
+      "proposal": {
+        "heuristic_name": "Deterministic Nearest-Neighbor followed by 2-opt refinement for Euclidean TSP (eil51)",
+        "design_rationale": "This approach is deterministic and robust for Euclidean TSP. It builds an initial tour with the simple, repeatable Nearest Neighbor heuristic starting from vertex 0, ensuring a valid Hamiltonian path. It then applies a lightweight, deterministic 2-opt local search to reduce tour length, iterating until no profitable 2-opt swap exists. Distances are precomputed into a symmetric matrix for fast local improvement. Tie-breaking in the NN step is intrinsic to the first-come, smallest-index policy, ensuring reproducibility. The combination provides a constructive baseline (NN) plus a proven local-improvement step (2-opt) that typically yields better-than-baseline tours on standard Euclidean instances such as eil51, while remaining fast for n=51.",
+        "expected_behavior": "Given a list of 2D points, the function solve_tsp(points) deterministically returns a list of n distinct vertex indices describing a Hamiltonian cycle order. The algorithm runs in polynomial time (roughly O(n^2) to compute distances plus a bounded 2-opt refinement) and yields a valid cycle for TSPLIB eil51 and general Euclidean point sets. No randomness, file I/O, or external dependencies are used.",
+        "code": "def solve_tsp(points):\n    \"\"\"Deterministic Euclidean TSP solver: NN tour + 2-opt refinement.\n\n    Input:\n        points: list of [x, y] coordinates (floats or ints)\n    Output:\n        list of vertex indices in visiting order forming a Hamiltonian cycle\n    \"\"\"\n    from math import hypot\n\n    n = len(points)\n    if n <= 1:\n        return list(range(n))\n\n    # Precompute full distance matrix (symmetric)\n    dist = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        xi, yi = points[i]\n        for j in range(i + 1, n):\n            xj, yj = points[j]\n            d = hypot(xi - xj, yi - yj)\n            dist[i][j] = d\n            dist[j][i] = d\n\n    # Deterministic Nearest Neighbor tour starting from vertex 0\n    start = 0\n    visited = [False] * n\n    tour = [start]\n    visited[start] = True\n    current = start\n    for _ in range(n - 1):\n        best = float('inf')\n        nxt = None\n        for v in range(n):\n            if not visited[v]:\n                if dist[current][v] < best:\n                    best = dist[current][v]\n                    nxt = v\n        if nxt is None:\n            break\n        tour.append(nxt)\n        visited[nxt] = True\n        current = nxt\n\n    # If any city remains (degenerate), append in index order to guarantee a tour\n    if len(tour) < n:\n        for v in range(n):\n            if not visited[v]:\n                tour.append(v)\n                visited[v] = True\n\n    # Lightweight 2-opt local improvement to reduce tour length\n    # Keep improving until no profitable swap exists\n    while True:\n        improved = False\n        for i in range(n - 1):\n            for j in range(i + 2, n):\n                # Do not cut the two edges that close the cycle simultaneously\n                if i == 0 and j == n - 1:\n                    continue\n                a = tour[i]\n                b = tour[(i + 1) % n]\n                c = tour[j]\n                d = tour[(j + 1) % n]\n                delta = dist[a][c] + dist[b][d] - dist[a][b] - dist[c][d]\n                if delta < -1e-12:\n                    # reverse the segment between i+1 and j\n                    l = i + 1\n                    r = j\n                    while l < r:\n                        tour[l], tour[r] = tour[r], tour[l]\n                        l += 1\n                        r -= 1\n                    improved = True\n                    break\n            if improved:\n                break\n        if not improved:\n            break\n\n    return tour\n",
+        "raw_response": "{\n  \"heuristic_name\": \"Deterministic Nearest-Neighbor followed by 2-opt refinement for Euclidean TSP (eil51)\",\n  \"design_rationale\": \"This approach is deterministic and robust for Euclidean TSP. It builds an initial tour with the simple, repeatable Nearest Neighbor heuristic starting from vertex 0, ensuring a valid Hamiltonian path. It then applies a lightweight, deterministic 2-opt local search to reduce tour length, iterating until no profitable 2-opt swap exists. Distances are precomputed into a symmetric matrix for fast local improvement. Tie-breaking in the NN step is intrinsic to the first-come, smallest-index policy, ensuring reproducibility. The combination provides a constructive baseline (NN) plus a proven local-improvement step (2-opt) that typically yields better-than-baseline tours on standard Euclidean instances such as eil51, while remaining fast for n=51.\",\n  \"expected_behavior\": \"Given a list of 2D points, the function solve_tsp(points) deterministically returns a list of n distinct vertex indices describing a Hamiltonian cycle order. The algorithm runs in polynomial time (roughly O(n^2) to compute distances plus a bounded 2-opt refinement) and yields a valid cycle for TSPLIB eil51 and general Euclidean point sets. No randomness, file I/O, or external dependencies are used.\",\n  \"code\": \"def solve_tsp(points):\\n    \\\"\\\"\\\"Deterministic Euclidean TSP solver: NN tour + 2-opt refinement.\\n\\n    Inpu[REDACTED_PATH]        points: list of [x, y] coordinates (floats or ints)\\n    Outpu[REDACTED_PATH]        list of vertex indices in visiting order forming a Hamiltonian cycle\\n    \\\"\\\"\\\"\\n    from math import hypot\\n\\n    n = len(points)\\n    if n <= 1:\\n        return list(range(n))\\n\\n    # Precompute full distance matrix (symmetric)\\n    dist = [[0.0] * n for _ in range(n)]\\n    for i in range(n):\\n        xi, yi = points[i]\\n        for j in range(i + 1, n):\\n            xj, yj = points[j]\\n            d = hypot(xi - xj, yi - yj)\\n            dist[i][j] = d\\n            dist[j][i] = d\\n\\n    # Deterministic Nearest Neighbor tour starting from vertex 0\\n    start = 0\\n    visited = [False] * n\\n    tour = [start]\\n    visited[start] = True\\n    current = start\\n    for _ in range(n - 1):\\n        best = float('inf')\\n        nxt = None\\n        for v in range(n):\\n            if not visited[v]:\\n                if dist[current][v] < bes[REDACTED_PATH]                    best = dist[current][v]\\n                    nxt = v\\n        if nxt is Non[REDACTED_PATH]            break\\n        tour.append(nxt)\\n        visited[nxt] = True\\n        current = nxt\\n\\n    # If any city remains (degenerate), append in index order to guarantee a tour\\n    if len(tour) < [REDACTED_PATH]        for v in range(n):\\n            if not visited[v]:\\n                tour.append(v)\\n                visited[v] = True\\n\\n    # Lightweight 2-opt local improvement to reduce tour length\\n    # Keep improving until no profitable swap exists\\n    while Tru[REDACTED_PATH]        improved = False\\n        for i in range(n - 1):\\n            for j in range(i + 2, n):\\n                # Do not cut the two edges that close the cycle simultaneously\\n                if i == 0 and j == n - 1:\\n                    continue\\n                a = tour[i]\\n                b = tour[(i + 1) % n]\\n                c = tour[j]\\n                d = tour[(j + 1) % n]\\n                delta = dist[a][c] + dist[b][d] - dist[a][b] - dist[c][d]\\n                if delta < -1e-12:\\n                    # reverse the segment between i+1 and j\\n                    l = i + 1\\n                    r = j\\n                    while l < [REDACTED_PATH]                        tour[l], tour[r] = tour[r], tour[l]\\n                        l += 1\\n                        r -= 1\\n                    improved = True\\n                    break\\n            if improve[REDACTED_PATH]                break\\n        if not improve[REDACTED_PATH]            break\\n\\n    return tour\\n\"\n}"
+      },
+      "validation": {
+        "is_valid": true,
+        "errors": []
+      },
+      "execution": {
+        "status": "ok",
+        "returned": {
+          "title": "eil51_generated_heuristic_eval",
+          "status": "ok",
+          "summary": {
+            "case_count": 1,
+            "valid_case_count": 1,
+            "baseline_not_worse_count": 1,
+            "avg_gap_pct": 3.825958,
+            "max_gap_pct": 3.825958,
+            "avg_vs_best_baseline_delta_pct": 1.171718,
+            "total_runtime_sec": 0.00198
+          },
+          "cases": [
+            {
+              "name": "eil51",
+              "n": 51,
+              "optimal_length": 426.0,
+              "baseline_nn_length": 513.610007,
+              "baseline_fi_length": 447.542516,
+              "baseline_best_length": 447.542516,
+              "heuristic_length": 442.298581,
+              "gap_pct": 3.825958,
+              "vs_best_baseline_delta_pct": 1.171718,
+              "runtime_sec": 0.00198,
+              "tour": [
+                0,
+                31,
+                10,
+                37,
+                4,
+                48,
+                8,
+                49,
+                15,
+                1,
+                28,
+                20,
+                33,
+                29,
+                9,
+                38,
+                32,
+                44,
+                14,
+                43,
+                36,
+                16,
+                3,
+                41,
+                18,
+                39,
+                40,
+                12,
+                17,
+                46,
+                11,
+                45,
+                50,
+                26,
+                47,
+                5,
+                13,
+                24,
+                23,
+                42,
+                22,
+                6,
+                25,
+                7,
+                30,
+                27,
+                35,
+                34,
+                19,
+                2,
+                21
+              ]
+            }
+          ]
+        },
+        "stdout": "",
+        "error": "",
+        "traceback_text": ""
+      },
+      "orchestrator_raw": "{\n  \"decision\": \"accept\",\n  \"assessment\": \"Usable and deterministic on eil51. Produces a valid tour and improves over both provided baselines. Tour length 442.2986 is 3.826% above the known optimum 426.0, and 1.172% better than the best baseline (447.5425). Runtime is very fast (0.002s).\",\n  \"strengths\": [\n    \"Deterministic (fixed start + tie-breaking) and always returns a Hamiltonian cycle\",\n    \"Meaningful improvement over NN baseline (513.61 -> 442.30) and over best baseline FI (447.54 -> 442.30)\",\n    \"Simple, fast, and robust for n=51; 2-opt delivers clear gains\"\n  ],\n  \"weaknesses\": [\n    \"Quality still noticeably above optimum (3.83% gap) and may plateau due to basic NN start and first-improvement/local-minimum behavior\",\n    \"Single fixed start (vertex 0) can be suboptimal; performance may be instance-sensitive\",\n    \"Pure 2-opt may miss improvements requiring 3-opt/double-bridge kicks or better initial construction\"\n  ],\n  \"feedback_for_agent\": [\n    \"Keep determinism but add multi-start deterministically (e.g., run NN from k fixed starts like {0, n/4, n/2, 3n/4} or all nodes) and take best after 2-opt\",\n    \"Use a stronger deterministic initializer (e.g., nearest insertion or farthest insertion) before 2-opt\",\n    \"Implement candidate-restricted 2-opt (neighbor lists) to allow more iterations cheaply and avoid early local minima\"\n  ],\n  \"next_focus\": \"Improve the initial tour deterministically (insertion-based or deterministic multi-start NN) and/or add a deterministic escape (e.g., one double-bridge perturbation + re-2opt) to reduce the 3.83% optimality gap while preserving speed and reproducibility.\"\n}",
+      "orchestrator": {
+        "decision": "accept",
+        "assessment": "Usable and deterministic on eil51. Produces a valid tour and improves over both provided baselines. Tour length 442.2986 is 3.826% above the known optimum 426.0, and 1.172% better than the best baseline (447.5425). Runtime is very fast (0.002s).",
+        "strengths": [
+          "Deterministic (fixed start + tie-breaking) and always returns a Hamiltonian cycle",
+          "Meaningful improvement over NN baseline (513.61 -> 442.30) and over best baseline FI (447.54 -> 442.30)",
+          "Simple, fast, and robust for n=51; 2-opt delivers clear gains"
+        ],
+        "weaknesses": [
+          "Quality still noticeably above optimum (3.83% gap) and may plateau due to basic NN start and first-improvement/local-minimum behavior",
+          "Single fixed start (vertex 0) can be suboptimal; performance may be instance-sensitive",
+          "Pure 2-opt may miss improvements requiring 3-opt/double-bridge kicks or better initial construction"
+        ],
+        "feedback_for_agent": [
+          "Keep determinism but add multi-start deterministically (e.g., run NN from k fixed starts like {0, n/4, n/2, 3n/4} or all nodes) and take best after 2-opt",
+          "Use a stronger deterministic initializer (e.g., nearest insertion or farthest insertion) before 2-opt",
+          "Implement candidate-restricted 2-opt (neighbor lists) to allow more iterations cheaply and avoid early local minima"
+        ],
+        "next_focus": "Improve the initial tour deterministically (insertion-based or deterministic multi-start NN) and/or add a deterministic escape (e.g., one double-bridge perturbation + re-2opt) to reduce the 3.83% optimality gap while preserving speed and reproducibility."
+      }
+    }
+  ],
+  "final_proposal": {
+    "heuristic_name": "Deterministic Nearest-Neighbor followed by 2-opt refinement for Euclidean TSP (eil51)",
+    "design_rationale": "This approach is deterministic and robust for Euclidean TSP. It builds an initial tour with the simple, repeatable Nearest Neighbor heuristic starting from vertex 0, ensuring a valid Hamiltonian path. It then applies a lightweight, deterministic 2-opt local search to reduce tour length, iterating until no profitable 2-opt swap exists. Distances are precomputed into a symmetric matrix for fast local improvement. Tie-breaking in the NN step is intrinsic to the first-come, smallest-index policy, ensuring reproducibility. The combination provides a constructive baseline (NN) plus a proven local-improvement step (2-opt) that typically yields better-than-baseline tours on standard Euclidean instances such as eil51, while remaining fast for n=51.",
+    "expected_behavior": "Given a list of 2D points, the function solve_tsp(points) deterministically returns a list of n distinct vertex indices describing a Hamiltonian cycle order. The algorithm runs in polynomial time (roughly O(n^2) to compute distances plus a bounded 2-opt refinement) and yields a valid cycle for TSPLIB eil51 and general Euclidean point sets. No randomness, file I/O, or external dependencies are used.",
+    "code": "def solve_tsp(points):\n    \"\"\"Deterministic Euclidean TSP solver: NN tour + 2-opt refinement.\n\n    Input:\n        points: list of [x, y] coordinates (floats or ints)\n    Output:\n        list of vertex indices in visiting order forming a Hamiltonian cycle\n    \"\"\"\n    from math import hypot\n\n    n = len(points)\n    if n <= 1:\n        return list(range(n))\n\n    # Precompute full distance matrix (symmetric)\n    dist = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        xi, yi = points[i]\n        for j in range(i + 1, n):\n            xj, yj = points[j]\n            d = hypot(xi - xj, yi - yj)\n            dist[i][j] = d\n            dist[j][i] = d\n\n    # Deterministic Nearest Neighbor tour starting from vertex 0\n    start = 0\n    visited = [False] * n\n    tour = [start]\n    visited[start] = True\n    current = start\n    for _ in range(n - 1):\n        best = float('inf')\n        nxt = None\n        for v in range(n):\n            if not visited[v]:\n                if dist[current][v] < best:\n                    best = dist[current][v]\n                    nxt = v\n        if nxt is None:\n            break\n        tour.append(nxt)\n        visited[nxt] = True\n        current = nxt\n\n    # If any city remains (degenerate), append in index order to guarantee a tour\n    if len(tour) < n:\n        for v in range(n):\n            if not visited[v]:\n                tour.append(v)\n                visited[v] = True\n\n    # Lightweight 2-opt local improvement to reduce tour length\n    # Keep improving until no profitable swap exists\n    while True:\n        improved = False\n        for i in range(n - 1):\n            for j in range(i + 2, n):\n                # Do not cut the two edges that close the cycle simultaneously\n                if i == 0 and j == n - 1:\n                    continue\n                a = tour[i]\n                b = tour[(i + 1) % n]\n                c = tour[j]\n                d = tour[(j + 1) % n]\n                delta = dist[a][c] + dist[b][d] - dist[a][b] - dist[c][d]\n                if delta < -1e-12:\n                    # reverse the segment between i+1 and j\n                    l = i + 1\n                    r = j\n                    while l < r:\n                        tour[l], tour[r] = tour[r], tour[l]\n                        l += 1\n                        r -= 1\n                    improved = True\n                    break\n            if improved:\n                break\n        if not improved:\n            break\n\n    return tour\n",
+    "raw_response": "{\n  \"heuristic_name\": \"Deterministic Nearest-Neighbor followed by 2-opt refinement for Euclidean TSP (eil51)\",\n  \"design_rationale\": \"This approach is deterministic and robust for Euclidean TSP. It builds an initial tour with the simple, repeatable Nearest Neighbor heuristic starting from vertex 0, ensuring a valid Hamiltonian path. It then applies a lightweight, deterministic 2-opt local search to reduce tour length, iterating until no profitable 2-opt swap exists. Distances are precomputed into a symmetric matrix for fast local improvement. Tie-breaking in the NN step is intrinsic to the first-come, smallest-index policy, ensuring reproducibility. The combination provides a constructive baseline (NN) plus a proven local-improvement step (2-opt) that typically yields better-than-baseline tours on standard Euclidean instances such as eil51, while remaining fast for n=51.\",\n  \"expected_behavior\": \"Given a list of 2D points, the function solve_tsp(points) deterministically returns a list of n distinct vertex indices describing a Hamiltonian cycle order. The algorithm runs in polynomial time (roughly O(n^2) to compute distances plus a bounded 2-opt refinement) and yields a valid cycle for TSPLIB eil51 and general Euclidean point sets. No randomness, file I/O, or external dependencies are used.\",\n  \"code\": \"def solve_tsp(points):\\n    \\\"\\\"\\\"Deterministic Euclidean TSP solver: NN tour + 2-opt refinement.\\n\\n    Inpu[REDACTED_PATH]        points: list of [x, y] coordinates (floats or ints)\\n    Outpu[REDACTED_PATH]        list of vertex indices in visiting order forming a Hamiltonian cycle\\n    \\\"\\\"\\\"\\n    from math import hypot\\n\\n    n = len(points)\\n    if n <= 1:\\n        return list(range(n))\\n\\n    # Precompute full distance matrix (symmetric)\\n    dist = [[0.0] * n for _ in range(n)]\\n    for i in range(n):\\n        xi, yi = points[i]\\n        for j in range(i + 1, n):\\n            xj, yj = points[j]\\n            d = hypot(xi - xj, yi - yj)\\n            dist[i][j] = d\\n            dist[j][i] = d\\n\\n    # Deterministic Nearest Neighbor tour starting from vertex 0\\n    start = 0\\n    visited = [False] * n\\n    tour = [start]\\n    visited[start] = True\\n    current = start\\n    for _ in range(n - 1):\\n        best = float('inf')\\n        nxt = None\\n        for v in range(n):\\n            if not visited[v]:\\n                if dist[current][v] < bes[REDACTED_PATH]                    best = dist[current][v]\\n                    nxt = v\\n        if nxt is Non[REDACTED_PATH]            break\\n        tour.append(nxt)\\n        visited[nxt] = True\\n        current = nxt\\n\\n    # If any city remains (degenerate), append in index order to guarantee a tour\\n    if len(tour) < [REDACTED_PATH]        for v in range(n):\\n            if not visited[v]:\\n                tour.append(v)\\n                visited[v] = True\\n\\n    # Lightweight 2-opt local improvement to reduce tour length\\n    # Keep improving until no profitable swap exists\\n    while Tru[REDACTED_PATH]        improved = False\\n        for i in range(n - 1):\\n            for j in range(i + 2, n):\\n                # Do not cut the two edges that close the cycle simultaneously\\n                if i == 0 and j == n - 1:\\n                    continue\\n                a = tour[i]\\n                b = tour[(i + 1) % n]\\n                c = tour[j]\\n                d = tour[(j + 1) % n]\\n                delta = dist[a][c] + dist[b][d] - dist[a][b] - dist[c][d]\\n                if delta < -1e-12:\\n                    # reverse the segment between i+1 and j\\n                    l = i + 1\\n                    r = j\\n                    while l < [REDACTED_PATH]                        tour[l], tour[r] = tour[r], tour[l]\\n                        l += 1\\n                        r -= 1\\n                    improved = True\\n                    break\\n            if improve[REDACTED_PATH]                break\\n        if not improve[REDACTED_PATH]            break\\n\\n    return tour\\n\"\n}"
+  },
+  "final_validation": {
+    "is_valid": true,
+    "errors": []
+  },
+  "final_execution": {
+    "status": "ok",
+    "returned": {
+      "title": "eil51_generated_heuristic_eval",
+      "status": "ok",
+      "summary": {
+        "case_count": 1,
+        "valid_case_count": 1,
+        "baseline_not_worse_count": 1,
+        "avg_gap_pct": 3.825958,
+        "max_gap_pct": 3.825958,
+        "avg_vs_best_baseline_delta_pct": 1.171718,
+        "total_runtime_sec": 0.00198
+      },
+      "cases": [
+        {
+          "name": "eil51",
+          "n": 51,
+          "optimal_length": 426.0,
+          "baseline_nn_length": 513.610007,
+          "baseline_fi_length": 447.542516,
+          "baseline_best_length": 447.542516,
+          "heuristic_length": 442.298581,
+          "gap_pct": 3.825958,
+          "vs_best_baseline_delta_pct": 1.171718,
+          "runtime_sec": 0.00198,
+          "tour": [
+            0,
+            31,
+            10,
+            37,
+            4,
+            48,
+            8,
+            49,
+            15,
+            1,
+            28,
+            20,
+            33,
+            29,
+            9,
+            38,
+            32,
+            44,
+            14,
+            43,
+            36,
+            16,
+            3,
+            41,
+            18,
+            39,
+            40,
+            12,
+            17,
+            46,
+            11,
+            45,
+            50,
+            26,
+            47,
+            5,
+            13,
+            24,
+            23,
+            42,
+            22,
+            6,
+            25,
+            7,
+            30,
+            27,
+            35,
+            34,
+            19,
+            2,
+            21
+          ]
+        }
+      ]
+    },
+    "stdout": "",
+    "error": "",
+    "traceback_text": ""
+  },
+  "orchestrator": {
+    "decision": "accept",
+    "assessment": "Usable and deterministic on eil51. Produces a valid tour and improves over both provided baselines. Tour length 442.2986 is 3.826% above the known optimum 426.0, and 1.172% better than the best baseline (447.5425). Runtime is very fast (0.002s).",
+    "strengths": [
+      "Deterministic (fixed start + tie-breaking) and always returns a Hamiltonian cycle",
+      "Meaningful improvement over NN baseline (513.61 -> 442.30) and over best baseline FI (447.54 -> 442.30)",
+      "Simple, fast, and robust for n=51; 2-opt delivers clear gains"
+    ],
+    "weaknesses": [
+      "Quality still noticeably above optimum (3.83% gap) and may plateau due to basic NN start and first-improvement/local-minimum behavior",
+      "Single fixed start (vertex 0) can be suboptimal; performance may be instance-sensitive",
+      "Pure 2-opt may miss improvements requiring 3-opt/double-bridge kicks or better initial construction"
+    ],
+    "feedback_for_agent": [
+      "Keep determinism but add multi-start deterministically (e.g., run NN from k fixed starts like {0, n/4, n/2, 3n/4} or all nodes) and take best after 2-opt",
+      "Use a stronger deterministic initializer (e.g., nearest insertion or farthest insertion) before 2-opt",
+      "Implement candidate-restricted 2-opt (neighbor lists) to allow more iterations cheaply and avoid early local minima"
+    ],
+    "next_focus": "Improve the initial tour deterministically (insertion-based or deterministic multi-start NN) and/or add a deterministic escape (e.g., one double-bridge perturbation + re-2opt) to reduce the 3.83% optimality gap while preserving speed and reproducibility."
+  },
+  "evaluation_metrics": {
+    "distance_to_optimal_pct": 3.825958,
+    "token_usage_per_dialog": [
+      {
+        "role": "agent",
+        "stage": "agent_generation",
+        "iteration": 3,
+        "attempt": 1,
+        "prompt_tokens": 566,
+        "completion_tokens": 4374,
+        "total_tokens": 4940,
+        "ts": "2026-04-27T02:28:19"
+      },
+      {
+        "role": "orchestrator",
+        "stage": "orchestrator_evaluation",
+        "iteration": 3,
+        "attempt": 1,
+        "prompt_tokens": 930,
+        "completion_tokens": 423,
+        "total_tokens": 1353,
+        "ts": "2026-04-27T02:28:28"
+      }
+    ],
+    "token_usage_per_iteration_total": 6293,
+    "iteration_total_time_s": 41.786634,
+    "algorithm_reproducibility": 1.0,
+    "code_conciseness": 0.00040323,
+    "duplicate_reject_rate": 0.0,
+    "execution_failure_rate": 0.0
+  }
+}

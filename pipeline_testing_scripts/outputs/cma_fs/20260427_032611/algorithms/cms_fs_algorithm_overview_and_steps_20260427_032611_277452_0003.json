@@ -1,0 +1,122 @@
+{
+  "script": "cma_fs",
+  "algorithms": [
+    {
+      "iteration": 1,
+      "algorithm_overview": "Greedy nearest-neighbor rule: at each step, select the unvisited node closest to the current node, break ties by the smallest node id, then remove it from unvisited and update the current node.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: return",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_dist = float(np.min(distances))",
+        "candidates = unvisited_nodes[distances == min_dist]",
+        "next_node = int(np.min(candidates))",
+        "unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]",
+        "current_node = next_node"
+      ]
+    },
+    {
+      "iteration": 2,
+      "algorithm_overview": "Greedy TSP construction: from the current node, repeatedly pick the closest unvisited node, remove it from the unvisited set, and move to that node until all nodes are visited.",
+      "algorithm_steps": [
+        "while unvisited_nodes.size > 0:",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "best_pos = int(np.argmin(distances))  # nearest unvisited node; ties resolved by the first occurrence",
+        "next_node = int(unvisited_nodes[best_pos])",
+        "unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]",
+        "current_node = next_node"
+      ]
+    },
+    {
+      "iteration": 4,
+      "algorithm_overview": "Greedy nearest-unvisited node selection for TSP: from the current_node, choose the closest unvisited node using distance_matrix; if none remain, return -1.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: min_idx = int(np.argmin(distances))",
+        "Step 4: next_node = int(unvisited_nodes[min_idx])"
+      ]
+    },
+    {
+      "iteration": 5,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from the current_node, select the closest unvisited node using distance_matrix; in case of ties, pick the earliest node in unvisited_nodes.",
+      "algorithm_steps": [
+        "dist_vec = distance_matrix[current_node, unvisited_nodes]  # distances to all unvisited nodes",
+        "if dist_vec.size == 0:",
+        "next_node = -1  # no unvisited nodes remaining",
+        "else:",
+        "min_pos = int(np.argmin(dist_vec))  # index in unvisited_nodes of nearest node",
+        "next_node = int(unvisited_nodes[min_pos])  # actual node id to visit next",
+        "unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]  # remove chosen node from unvisited list",
+        "current_node = next_node  # advance current position to the chosen node"
+      ]
+    },
+    {
+      "iteration": 9,
+      "algorithm_overview": "Greedily select the nearest unvisited node from the current node using the distance_matrix and unvisited_nodes.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: next_node = -1",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_pos = int(np.argmin(distances))",
+        "next_node = int(unvisited_nodes[min_pos])",
+        "unvisited_nodes = np.delete(unvisited_nodes, min_pos)",
+        "current_node = next_node",
+        "return next_node"
+      ]
+    },
+    {
+      "iteration": 10,
+      "algorithm_overview": "Greedily select the nearest unvisited node from the current node; break ties by choosing the smallest node label.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: best_dist = float(np.min(distances))",
+        "Step 4: min_mask = distances == best_dist",
+        "Step 5: best_candidates = unvisited_nodes[min_mask]",
+        "Step 6: next_node = int(np.min(best_candidates))"
+      ]
+    },
+    {
+      "iteration": 12,
+      "algorithm_overview": "Greedily select the closest unvisited city to the current node using distance_matrix; if none remain, return -1.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: min_pos = distances.argmin()",
+        "Step 4: next_node = unvisited_nodes[min_pos]",
+        "Step 5: next_node = int(next_node)"
+      ]
+    },
+    {
+      "iteration": 15,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from the current node, pick the closest unvisited node using the distance matrix.",
+      "algorithm_steps": [
+        "Step 1: If unvisited_nodes.size == 0, set next_node = -1 and return next_node.",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: idx_min = int(np.argmin(distances))",
+        "Step 4: next_node = int(unvisited_nodes[idx_min])",
+        "Step 5: return next_node"
+      ]
+    },
+    {
+      "iteration": 16,
+      "algorithm_overview": "Greedily select the nearest unvisited node from the current node using the distance matrix; if none remain, return -1 and update the unvisited set accordingly.",
+      "algorithm_steps": [
+        "If unvisited_nodes.size == 0: next_node = -1",
+        "Else: best_idx = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))",
+        "next_node = int(unvisited_nodes[best_idx])",
+        "unvisited_nodes = np.delete(unvisited_nodes, best_idx)"
+      ]
+    },
+    {
+      "iteration": 17,
+      "algorithm_overview": "Greedily select the nearest unvisited node from the current node; in case of ties, choose the smallest node id.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: next_node = -1",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_dist = distances.min()",
+        "candidates = unvisited_nodes[distances == min_dist]",
+        "next_node = int(candidates.min())"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "distance_to_optimal_pct": [
+    {
+      "iteration": 1,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 2,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 4,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 5,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 9,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 10,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 12,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 15,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 16,
+      "gap_pct": 3.5
+    },
+    {
+      "iteration": 17,
+      "gap_pct": 3.5
+    }
+  ],
+  "token_usage_per_dialog": [
+    {
+      "stage": "algorithm_generation",
+      "iteration": 1,
+      "prompt_tokens": 171,
+      "completion_tokens": 2272,
+      "total_tokens": 2443,
+      "dialog_elapsed_sec": 39.055502,
+      "ts": "2026-04-27T03:13:10"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 1,
+      "prompt_tokens": 376,
+      "completion_tokens": 3567,
+      "total_tokens": 3943,
+      "dialog_elapsed_sec": 44.674449,
+      "ts": "2026-04-27T03:13:55"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 2,
+      "prompt_tokens": 171,
+      "completion_tokens": 2400,
+      "total_tokens": 2571,
+      "dialog_elapsed_sec": 21.712004,
+      "ts": "2026-04-27T03:14:16"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 2,
+      "prompt_tokens": 377,
+      "completion_tokens": 3461,
+      "total_tokens": 3838,
+      "dialog_elapsed_sec": 32.940976,
+      "ts": "2026-04-27T03:14:49"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 3,
+      "prompt_tokens": 171,
+      "completion_tokens": 3888,
+      "total_tokens": 4059,
+      "dialog_elapsed_sec": 37.446308,
+      "ts": "2026-04-27T03:15:27"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 3,
+      "prompt_tokens": 391,
+      "completion_tokens": 3717,
+      "total_tokens": 4108,
+      "dialog_elapsed_sec": 36.300892,
+      "ts": "2026-04-27T03:16:03"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 4,
+      "prompt_tokens": 213,
+      "completion_tokens": 2245,
+      "total_tokens": 2458,
+      "dialog_elapsed_sec": 22.593621,
+      "ts": "2026-04-27T03:16:26"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 4,
+      "prompt_tokens": 359,
+      "completion_tokens": 919,
+      "total_tokens": 1278,
+      "dialog_elapsed_sec": 8.66094,
+      "ts": "2026-04-27T03:16:34"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 5,
+      "prompt_tokens": 213,
+      "completion_tokens": 3726,
+      "total_tokens": 3939,
+      "dialog_elapsed_sec": 33.745226,
+      "ts": "2026-04-27T03:17:08"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 5,
+      "prompt_tokens": 429,
+      "completion_tokens": 1917,
+      "total_tokens": 2346,
+      "dialog_elapsed_sec": 15.496712,
+      "ts": "2026-04-27T03:17:23"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 6,
+      "prompt_tokens": 213,
+      "completion_tokens": 2362,
+      "total_tokens": 2575,
+      "dialog_elapsed_sec": 20.423844,
+      "ts": "2026-04-27T03:17:44"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 6,
+      "prompt_tokens": 349,
+      "completion_tokens": 2031,
+      "total_tokens": 2380,
+      "dialog_elapsed_sec": 14.034451,
+      "ts": "2026-04-27T03:17:58"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 7,
+      "prompt_tokens": 242,
+      "completion_tokens": 2700,
+      "total_tokens": 2942,
+      "dialog_elapsed_sec": 17.764271,
+      "ts": "2026-04-27T03:18:16"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 7,
+      "prompt_tokens": 371,
+      "completion_tokens": 2500,
+      "total_tokens": 2871,
+      "dialog_elapsed_sec": 18.395973,
+      "ts": "2026-04-27T03:18:34"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 8,
+      "prompt_tokens": 275,
+      "completion_tokens": 2119,
+      "total_tokens": 2394,
+      "dialog_elapsed_sec": 22.28457,
+      "ts": "2026-04-27T03:18:56"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 8,
+      "prompt_tokens": 369,
+      "completion_tokens": 988,
+      "total_tokens": 1357,
+      "dialog_elapsed_sec": 7.544984,
+      "ts": "2026-04-27T03:19:04"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 9,
+      "prompt_tokens": 277,
+      "completion_tokens": 2035,
+      "total_tokens": 2312,
+      "dialog_elapsed_sec": 12.632843,
+      "ts": "2026-04-27T03:19:17"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 9,
+      "prompt_tokens": 372,
+      "completion_tokens": 1396,
+      "total_tokens": 1768,
+      "dialog_elapsed_sec": 14.110385,
+      "ts": "2026-04-27T03:19:31"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 10,
+      "prompt_tokens": 277,
+      "completion_tokens": 2517,
+      "total_tokens": 2794,
+      "dialog_elapsed_sec": 29.617584,
+      "ts": "2026-04-27T03:20:00"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 10,
+      "prompt_tokens": 386,
+      "completion_tokens": 2349,
+      "total_tokens": 2735,
+      "dialog_elapsed_sec": 26.391352,
+      "ts": "2026-04-27T03:20:27"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 11,
+      "prompt_tokens": 277,
+      "completion_tokens": 1851,
+      "total_tokens": 2128,
+      "dialog_elapsed_sec": 12.520148,
+      "ts": "2026-04-27T03:20:39"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 11,
+      "prompt_tokens": 349,
+      "completion_tokens": 1047,
+      "total_tokens": 1396,
+      "dialog_elapsed_sec": 8.685552,
+      "ts": "2026-04-27T03:20:48"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 12,
+      "prompt_tokens": 280,
+      "completion_tokens": 2244,
+      "total_tokens": 2524,
+      "dialog_elapsed_sec": 27.29971,
+      "ts": "2026-04-27T03:21:15"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 12,
+      "prompt_tokens": 368,
+      "completion_tokens": 1820,
+      "total_tokens": 2188,
+      "dialog_elapsed_sec": 15.090553,
+      "ts": "2026-04-27T03:21:30"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 13,
+      "prompt_tokens": 280,
+      "completion_tokens": 3817,
+      "total_tokens": 4097,
+      "dialog_elapsed_sec": 33.531256,
+      "ts": "2026-04-27T03:22:04"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 13,
+      "prompt_tokens": 343,
+      "completion_tokens": 860,
+      "total_tokens": 1203,
+      "dialog_elapsed_sec": 7.264274,
+      "ts": "2026-04-27T03:22:11"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 14,
+      "prompt_tokens": 280,
+      "completion_tokens": 1571,
+      "total_tokens": 1851,
+      "dialog_elapsed_sec": 17.029649,
+      "ts": "2026-04-27T03:22:28"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 14,
+      "prompt_tokens": 339,
+      "completion_tokens": 853,
+      "total_tokens": 1192,
+      "dialog_elapsed_sec": 11.141645,
+      "ts": "2026-04-27T03:22:39"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 15,
+      "prompt_tokens": 275,
+      "completion_tokens": 1929,
+      "total_tokens": 2204,
+      "dialog_elapsed_sec": 17.25822,
+      "ts": "2026-04-27T03:22:57"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 15,
+      "prompt_tokens": 374,
+      "completion_tokens": 2200,
+      "total_tokens": 2574,
+      "dialog_elapsed_sec": 25.096325,
+      "ts": "2026-04-27T03:23:22"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 16,
+      "prompt_tokens": 275,
+      "completion_tokens": 3505,
+      "total_tokens": 3780,
+      "dialog_elapsed_sec": 27.632803,
+      "ts": "2026-04-27T03:23:49"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 16,
+      "prompt_tokens": 354,
+      "completion_tokens": 1703,
+      "total_tokens": 2057,
+      "dialog_elapsed_sec": 18.086201,
+      "ts": "2026-04-27T03:24:07"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 17,
+      "prompt_tokens": 275,
+      "completion_tokens": 1206,
+      "total_tokens": 1481,
+      "dialog_elapsed_sec": 13.25089,
+      "ts": "2026-04-27T03:24:21"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 17,
+      "prompt_tokens": 351,
+      "completion_tokens": 995,
+      "total_tokens": 1346,
+      "dialog_elapsed_sec": 10.673173,
+      "ts": "2026-04-27T03:24:31"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 18,
+      "prompt_tokens": 275,
+      "completion_tokens": 2253,
+      "total_tokens": 2528,
+      "dialog_elapsed_sec": 12.856245,
+      "ts": "2026-04-27T03:24:44"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 18,
+      "prompt_tokens": 392,
+      "completion_tokens": 3111,
+      "total_tokens": 3503,
+      "dialog_elapsed_sec": 23.040288,
+      "ts": "2026-04-27T03:25:07"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 19,
+      "prompt_tokens": 280,
+      "completion_tokens": 2372,
+      "total_tokens": 2652,
+      "dialog_elapsed_sec": 18.342505,
+      "ts": "2026-04-27T03:25:26"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 19,
+      "prompt_tokens": 361,
+      "completion_tokens": 1308,
+      "total_tokens": 1669,
+      "dialog_elapsed_sec": 21.537761,
+      "ts": "2026-04-27T03:25:47"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 20,
+      "prompt_tokens": 284,
+      "completion_tokens": 1769,
+      "total_tokens": 2053,
+      "dialog_elapsed_sec": 15.744186,
+      "ts": "2026-04-27T03:26:03"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 20,
+      "prompt_tokens": 345,
+      "completion_tokens": 1001,
+      "total_tokens": 1346,
+      "dialog_elapsed_sec": 7.871961,
+      "ts": "2026-04-27T03:26:11"
+    }
+  ],
+  "token_usage_per_iteration_total": [
+    {
+      "iteration": 1,
+      "total_tokens": 6386
+    },
+    {
+      "iteration": 2,
+      "total_tokens": 6409
+    },
+    {
+      "iteration": 4,
+      "total_tokens": 3736
+    },
+    {
+      "iteration": 5,
+      "total_tokens": 6285
+    },
+    {
+      "iteration": 9,
+      "total_tokens": 4080
+    },
+    {
+      "iteration": 10,
+      "total_tokens": 5529
+    },
+    {
+      "iteration": 12,
+      "total_tokens": 4712
+    },
+    {
+      "iteration": 15,
+      "total_tokens": 4778
+    },
+    {
+      "iteration": 16,
+      "total_tokens": 5837
+    },
+    {
+      "iteration": 17,
+      "total_tokens": 2827
+    }
+  ],
+  "iteration_total_time_s": [
+    {
+      "iteration": 1,
+      "status": "success",
+      "iteration_total_time_s": 83.741403
+    },
+    {
+      "iteration": 2,
+      "status": "success",
+      "iteration_total_time_s": 54.655708
+    },
+    {
+      "iteration": 4,
+      "status": "success",
+      "iteration_total_time_s": 31.257416
+    },
+    {
+      "iteration": 5,
+      "status": "success",
+      "iteration_total_time_s": 49.250855
+    },
+    {
+      "iteration": 9,
+      "status": "success",
+      "iteration_total_time_s": 26.75217
+    },
+    {
+      "iteration": 10,
+      "status": "success",
+      "iteration_total_time_s": 56.013282
+    },
+    {
+      "iteration": 12,
+      "status": "success",
+      "iteration_total_time_s": 42.400457
+    },
+    {
+      "iteration": 15,
+      "status": "success",
+      "iteration_total_time_s": 42.357995
+    },
+    {
+      "iteration": 16,
+      "status": "success",
+      "iteration_total_time_s": 45.730285
+    },
+    {
+      "iteration": 17,
+      "status": "success",
+      "iteration_total_time_s": 23.92824
+    }
+  ],
+  "algorithm_reproducibility": 1.0,
+  "code_conciseness": 0.002718449,
+  "duplicate_reject_rate": 0.5,
+  "execution_failure_rate": 0.0
+}

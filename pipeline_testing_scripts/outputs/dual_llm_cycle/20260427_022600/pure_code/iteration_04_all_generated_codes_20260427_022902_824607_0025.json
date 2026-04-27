@@ -1,0 +1,9 @@
+{
+  "iteration": 4,
+  "codes": [
+    {
+      "attempt": 1,
+      "code": "def solve_tsp(points):\n    import math\n\n    n = len(points)\n    if n <= 1:\n        return list(range(n))\n\n    # Precompute Euclidean distances\n    dist = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        xi, yi = points[i]\n        for j in range(i + 1, n):\n            xj, yj = points[j]\n            d = math.hypot(xi - xj, yi - yj)\n            dist[i][j] = d\n            dist[j][i] = d\n\n    # Initial tour via deterministic Nearest Neighbor from city 0\n    visited = [False] * n\n    tour = [0]\n    visited[0] = True\n    current = 0\n    for _ in range(n - 1):\n        best = -1\n        bestd = float('inf')\n        for k in range(n):\n            if not visited[k]:\n                d = dist[current][k]\n                if d < bestd:\n                    bestd = d\n                    best = k\n        tour.append(best)\n        visited[best] = True\n        current = best\n\n    # Lightweight deterministic 2-opt improvement\n    improved = True\n    while improved:\n        improved = False\n        for i in range(n - 1):\n            for j in range(i + 2, n):\n                if i == 0 and j == n - 1:\n                    continue  # avoid reversing the entire tour\n                a = tour[i]\n                b = tour[(i + 1) % n]\n                c = tour[j]\n                d = tour[(j + 1) % n]\n                # If swapping (a,b) and (c,d) for (a,c) and (b,d) shortens the tour\n                delta = dist[a][b] + dist[c][d] - (dist[a][c] + dist[b][d])\n                if delta > 1e-12:\n                    # reverse the segment between i+1 and j inclusive\n                    tour[i + 1:j + 1] = list(reversed(tour[i + 1:j + 1]))\n                    improved = True\n                    break\n            if improved:\n                break\n\n    return tour\n"
+    }
+  ]
+}

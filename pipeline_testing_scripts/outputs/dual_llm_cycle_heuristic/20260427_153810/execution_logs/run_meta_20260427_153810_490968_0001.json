@@ -1,0 +1,14 @@
+{
+  "script": "dual_llm_cycle_heuristic",
+  "run_timestamp": "20260427_153810",
+  "categories": {
+    "execution_logs": "执行日志",
+    "algorithms": "算法",
+    "pure_code": "纯代码",
+    "solver_data": "代码求解结果数据",
+    "prompt_interactions": "prompt交互",
+    "evaluations": "评估记录",
+    "plot_data": "绘图数据"
+  },
+  "note": "启发式版本：仅生成 select_next_node，统一贪心构造tour，可选2-opt。"
+}

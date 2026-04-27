@@ -1,0 +1,19 @@
+{
+  "heuristic_name": "Deterministic One-Step Lookahead Scoring",
+  "algorithm_overview": "Greedy next-city selection using a compact one-step lookahead: for each candidate city in the unvisited set, compute the distance from the current city to the candidate and the minimum distance from that candidate to any other unvisited city. Score = d(current, candidate) + min_distance(candidate, remaining). Choose the candidate with the smallest score. Tie-breaking is deterministic: prefer smaller immediate distance, then smaller city id.",
+  "algorithm_steps": [
+    "- If unvisited_nodes is empty: return -1.",
+    "- If only one unvisited city remains: return that city.",
+    "- For each candidate in unvisited_nodes:",
+    "- d1 = distance from current_node to candidate.",
+    "- others = unvisited_nodes excluding candidate.",
+    "- min_to_other = 0.0 if Others is empty",
+    "otherwise min(distance from candidate to each city in others).",
+    "- score = d1 + min_to_other.",
+    "- Select candidate with smallest score",
+    "on ties, pick the one with smaller d1, and if still tied, the smallest city id.",
+    "- Return the selected city id as int."
+  ],
+  "design_rationale": "A deterministic, lightweight lookahead heuristic that preserves low runtime while reducing early dead-ends by preferring cities that are not only close now but also close to other remaining cities. Uses only simple vectorized distance information and a stable tie-breaking order to ensure reproducibility across runs.",
+  "expected_behavior": "Given a current city and a set of unvisited cities, returns the next city to visit deterministically. If no cities remain, returns -1. Handles single-city and multi-city cases with stable tie-breaking. No randomness or I/O is performed."
+}

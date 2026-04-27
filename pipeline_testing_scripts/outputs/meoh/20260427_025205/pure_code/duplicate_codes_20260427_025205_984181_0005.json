@@ -1,0 +1,21 @@
+{
+  "duplicate_codes": [
+    {
+      "generation": 4,
+      "operator": "M1",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    \"\"\"\n    Modified greedy node selection with a different tie-breaking rule.\n    Uses only current_node, unvisited_nodes, distance_matrix, and numpy (np).\n    Strategy: choose the unvisited node that minimizes distance to the current_node.\n              In case of ties, pick the one with the smallest node index value\n              from unvisited_nodes.\n    Returns:\n      int next_node, or -1 if none unvisited.\n    \"\"\"\n    if unvisited_nodes.size == 0:\n        return -1\n\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_dist = np.min(distances)\n    candidates = unvisited_nodes[distances == min_dist]\n    next_node = int(np.min(candidates))\n    return next_node",
+      "code_length": 779,
+      "similarity": 0.8705440900562852,
+      "is_valid": true
+    },
+    {
+      "generation": 6,
+      "operator": "M1",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    \"\"\"\n    Modified greedy node selection with a different tie-breaking rule.\n    Uses only current_node, unvisited_nodes, distance_matrix, and numpy (np).\n    Strategy: choose the unvisited node that minimizes distance to the current_node.\n              In case of ties, pick the one with the smallest node value.\n    Returns:\n      int next_node, or -1 if none unvisited.\n    \"\"\"\n    if unvisited_nodes is None or unvisited_nodes.size == 0:\n        return -1\n\n    unvisited = np.asarray(unvisited_nodes).ravel()\n    if unvisited.size == 0:\n        return -1\n\n    distances = distance_matrix[current_node, unvisited]\n    min_dist = distances.min()\n    tie_indices = np.where(distances == min_dist)[0]\n    if tie_indices.size == 0:\n        return -1\n\n    candidates = unvisited[tie_indices]\n    next_node = int(np.min(candidates))\n    return next_node",
+      "code_length": 942,
+      "similarity": 0.8032209360845496,
+      "is_valid": true
+    }
+  ],
+  "note": "These codes are similar to previously accepted codes and are saved but not used in further processing"
+}

@@ -1,0 +1,10 @@
+{
+  "heuristic_name": "TwoStepLookahead_ScoreMinimization",
+  "algorithm_overview": "Deterministic greedy next-city selection augmenting nearest-neighbor with a lightweight two-step lookahead. For each candidate unvisited city, compute d1 = distance from current to candidate and d2 = distance from candidate to its nearest unvisited neighbor (excluding the candidate). Score = d1 + 0.5 * d2. Choose the candidate with the smallest score, breaking ties by smaller node id. Returns -1 if no unvisited cities remain.",
+  "algorithm_steps": [
+    "- Build an array of candidate nodes from unvisited_nodes. - For each candidate, compute d1 = distance_matrix[current_node, candidate]. - Compute d2 as the minimum distance from candidate to any other unvisited node (excluding the candidate). - Compute score = d1 + 0.5 * d2. - Select candidate with the smallest score",
+    "if tied, pick the smallest node id. - Return the selected node id. If unvisited is empty, return -1."
+  ],
+  "design_rationale": "The heuristic adds a lightweight lookahead to pure nearest-neighbor by penalizing choices that leave a poor subsequent connection. It remains deterministic with a stable tie-breaker on node id and uses only local information (the current unvisited set), ensuring efficiency for a 51-city TSPLIB instance. No randomness or external I/O is used.",
+  "expected_behavior": "Given current_node and a non-empty unvisited_nodes array, returns the next node id that minimizes the two-step score. If unvisited_nodes is empty, returns -1. The tie-breaking rule is deterministic (smaller node id). Runtime per step is acceptable for greedy construction on eil51."
+}

@@ -1,0 +1,31 @@
+{
+  "distance_to_optimal_pct": 1.695483,
+  "token_usage_per_dialog": [
+    {
+      "role": "agent",
+      "stage": "agent_generation",
+      "iteration": 5,
+      "attempt": 1,
+      "prompt_tokens": 566,
+      "completion_tokens": 5471,
+      "total_tokens": 6037,
+      "ts": "2026-04-27T02:29:39"
+    },
+    {
+      "role": "orchestrator",
+      "stage": "orchestrator_evaluation",
+      "iteration": 5,
+      "attempt": 1,
+      "prompt_tokens": 927,
+      "completion_tokens": 398,
+      "total_tokens": 1325,
+      "ts": "2026-04-27T02:29:48"
+    }
+  ],
+  "token_usage_per_iteration_total": 7362,
+  "iteration_total_time_s": 45.381681,
+  "algorithm_reproducibility": 1.0,
+  "code_conciseness": 0.0005988,
+  "duplicate_reject_rate": 0.0,
+  "execution_failure_rate": 0.0
+}

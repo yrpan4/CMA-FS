@@ -1,0 +1,41 @@
+{
+  "distance_to_optimal_pct": 3.825958,
+  "token_usage_per_dialog": [
+    {
+      "role": "agent",
+      "stage": "agent_generation",
+      "iteration": 9,
+      "attempt": 1,
+      "prompt_tokens": 566,
+      "completion_tokens": 4001,
+      "total_tokens": 4567,
+      "ts": "2026-04-27T02:32:32"
+    },
+    {
+      "role": "agent",
+      "stage": "agent_generation",
+      "iteration": 9,
+      "attempt": 2,
+      "prompt_tokens": 582,
+      "completion_tokens": 4661,
+      "total_tokens": 5243,
+      "ts": "2026-04-27T02:33:10"
+    },
+    {
+      "role": "orchestrator",
+      "stage": "orchestrator_evaluation",
+      "iteration": 9,
+      "attempt": 2,
+      "prompt_tokens": 1021,
+      "completion_tokens": 365,
+      "total_tokens": 1386,
+      "ts": "2026-04-27T02:33:18"
+    }
+  ],
+  "token_usage_per_iteration_total": 11196,
+  "iteration_total_time_s": 89.013766,
+  "algorithm_reproducibility": 1.0,
+  "code_conciseness": 0.00043937,
+  "duplicate_reject_rate": 0.0,
+  "execution_failure_rate": 0.0
+}

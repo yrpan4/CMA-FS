@@ -1,0 +1,15 @@
+{
+  "heuristic_name": "Deterministic_TwoStep_Score_NN_Lookahead",
+  "algorithm_overview": "Deterministic heuristic for selecting the next city in a greedy TSP construction. For each unvisited candidate, compute a two-part score: the distance from the current node to the candidate, plus a small lookahead term equal to half the distance from the candidate to its nearest other unvisited city. Choose the candidate with the smallest score; in case of ties, pick the smallest node id for deterministic behavior.",
+  "algorithm_steps": [
+    "If unvisited_nodes is empty, return -1.",
+    "Let candidates be unvisited_nodes.",
+    "Compute d1 = distance from current_node to each candidate.",
+    "For each candidate, compute d2 = minimum distance from that candidate to all other unvisited candidates (if only one candidate remains, set d2 to infinity).",
+    "Compute score[i] = d1[i] + 0.5 * d2[i] for all candidates.",
+    "Select the candidate with the smallest score; in case of ties, choose the candidate with the smallest node id.",
+    "Return the chosen node id."
+  ],
+  "design_rationale": "A deterministic augmentation of nearest-neighbor that introduces a modest lookahead to avoid overly disruptive immediate moves. By using the distance to the next nearest candidate as a secondary criterion, the heuristic discourages choosing cities that lead to long detours in the next step. Tie-breaking by the smallest node id ensures consistent results across runs. The approach is lightweight and purely local, avoiding randomness and heavy computation, suitable for a 51-city TSPLIB instance with a fixed greedy constructor.",
+  "expected_behavior": "Returns a deterministic next-city id from unvisited_nodes or -1 if none remain. Produces a reasonably short, repeatable partial tour suitable for subsequent 2-opt post-processing. Compatible with a fixed greedy construction and deterministic evaluation."
+}

@@ -1,0 +1,15 @@
+{
+  "heuristic_name": "TwoStepNearestNeighborLookahead",
+  "algorithm_overview": "Deterministic greedy next-city selection that blends immediate nearest-neighbor distance with a lightweight 1-step lookahead. For each candidate city j in unvisited, compute score = dist(current, j) + 0.15 * min dist from j to any other unvisited city. Choose the candidate with the smallest score; break ties by smaller node id to ensure determinism.",
+  "algorithm_steps": [
+    "If unvisited_nodes.size == 0, return -1.",
+    "Let cur = int(current_node). For each candidate j in unvisited_nodes:",
+    "d1 = distance_matrix[cur, j] (float).",
+    "Compute d2 = min distance from j to any other unvisited city k != j; if none exist, d2 = 0.",
+    "score = d1 + 0.15 * d2.",
+    "Select the candidate j with the smallest score; if there is a tie (equal scores within a tiny tolerance), choose the smallest j.",
+    "Return int(best_j)."
+  ],
+  "design_rationale": "['Deterministic: no randomness; relies solely on the distance matrix and the current unvisited set.', 'Lightweight lookahead (one step) to prefer cities that lead to closer successors, improving greedy path quality without exhaustive search.', 'Tie-breaking by smallest node id provides deterministic behavior across runs.', 'Time complexity is O(n^2) per selection in the worst case, acceptable for n up to 51 (eil51).', 'Compatible with a fixed greedy constructor and optional 2-opt post-processing.']",
+  "expected_behavior": "['Given current_node, unvisited_nodes, and distance_matrix, returns the id of the next city to visit deterministically.', 'If unvisited_nodes is empty, returns -1.', 'Output is a Python int (not a numpy scalar).']"
+}

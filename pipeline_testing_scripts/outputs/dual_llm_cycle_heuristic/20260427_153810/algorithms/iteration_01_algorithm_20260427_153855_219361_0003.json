@@ -1,0 +1,17 @@
+{
+  "heuristic_name": "Deterministic Lightweight Lookahead NN with Connectivity Tie-Break",
+  "algorithm_overview": "This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.",
+  "algorithm_steps": [
+    "Convert unvisited_nodes to a NumPy array.",
+    "If unvisited_nodes is empty, return -1.",
+    "For each candidate in unvisited_nodes:",
+    "- Compute primary = distance_matrix[current_node, candidate].",
+    "- Compute rest = unvisited_nodes without the candidate.",
+    "- If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).",
+    "- Form a key = (primary, secondary, candidate_id).",
+    "Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).",
+    "Return the chosen candidate as an int."
+  ],
+  "design_rationale": "Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.",
+  "expected_behavior": "Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics."
+}

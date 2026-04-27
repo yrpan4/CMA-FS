@@ -1,0 +1,2 @@
+total_solutions=24
+operators={'I1': 2, 'E1': 6, 'E2': 6, 'M1': 4, 'M2': 6}

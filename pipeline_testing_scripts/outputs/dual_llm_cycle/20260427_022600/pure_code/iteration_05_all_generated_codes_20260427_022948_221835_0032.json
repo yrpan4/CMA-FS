@@ -1,0 +1,9 @@
+{
+  "iteration": 5,
+  "codes": [
+    {
+      "attempt": 1,
+      "code": "def solve_tsp(points):\n    n = len(points)\n    if n <= 3:\n        return list(range(n))\n\n    def dist(i, j):\n        dx = points[i][0] - points[j][0]\n        dy = points[i][1] - points[j][1]\n        return (dx*dx + dy*dy) ** 0.5\n\n    def two_opt(route):\n        l = len(route)\n        improved = True\n        while improved:\n            improved = False\n            for i in range(l - 1):\n                for j in range(i + 2, l):\n                    if i == 0 and j == l - 1:\n                        continue  # skip full reversal which yields no change\n                    a, b = route[i], route[i + 1]\n                    c, d = route[j], route[(j + 1) % l]\n                    delta = dist(a, b) + dist(c, d) - dist(a, c) - dist(b, d)\n                    if delta > 1e-12:\n                        route[i + 1:j + 1] = reversed(route[i + 1:j + 1])\n                        improved = True\n                        break\n                if improved:\n                    break\n        return route\n\n    def build_initial(kind):\n        if kind == 0:\n            return sorted(range(n), key=lambda idx: (points[idx][0], points[idx][1]))\n        else:\n            return sorted(range(n), key=lambda idx: (points[idx][1], points[idx][0]))\n\n    def length(route):\n        s = 0.0\n        for i in range(n):\n            s += dist(route[i], route[(i + 1) % n])\n        return s\n\n    routes = []\n    for kind in (0, 1):\n        r = build_initial(kind)\n        r = two_opt(r)\n        routes.append((length(r), r))\n\n    best_len, best_route = min(routes, key=lambda t: t[0])\n\n    if sorted(best_route) != list(range(n)):\n        best_route = list(range(n))\n\n    return best_route\n"
+    }
+  ]
+}

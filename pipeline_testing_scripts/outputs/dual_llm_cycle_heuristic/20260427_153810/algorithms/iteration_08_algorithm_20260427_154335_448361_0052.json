@@ -1,0 +1,14 @@
+{
+  "heuristic_name": "Deterministic Lookahead NN-Lite with Local 1-step Lookahead",
+  "algorithm_overview": "Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.",
+  "algorithm_steps": [
+    "If no unvisited nodes remain, return -1.",
+    "Let candidates be the unvisited_nodes array.",
+    "Compute distances from current_node to every candidate.",
+    "For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.",
+    "Compute score[c] = distance(current_node, c) + lookahead[c].",
+    "Return the candidate with the smallest score (deterministic tie-breaking by index order)."
+  ],
+  "design_rationale": "Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.",
+  "expected_behavior": "Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes."
+}

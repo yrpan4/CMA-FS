@@ -1,0 +1,10 @@
+{
+  "iteration": 10,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "TwoStepNearestNeighborLookahead",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic 1-step lookahead nearest-neighbor variant with tie-breaking on node id\n    if getattr(unvisited_nodes, 'size', 0) == 0:\n        return -1\n    cur = int(current_node)\n    best_node = None\n    best_score = None\n    # unvisited_nodes is a numpy array; iterate by index to keep deterministic ordering\n    n_unv = unvisited_nodes.size\n    for i in range(n_unv):\n        j = int(unvisited_nodes[i])\n        d1 = float(distance_matrix[cur, j])\n        # Lightweight lookahead: distance from candidate j to its nearest other unvisited city\n        min_d2 = None\n        for t in range(n_unv):\n            k = int(unvisited_nodes[t])\n            if k == j:\n                continue\n            dist_jk = float(distance_matrix[j, k])\n            if (min_d2 is None) or (dist_jk < min_d2):\n                min_d2 = dist_jk\n        d2 = 0.0 if (min_d2 is None) else min_d2\n        score = d1 + 0.15 * d2\n        if (best_score is None) or (score < best_score) or ((abs(score - best_score) < 1e-12) and (j < int(best_node))):\n            best_score = score\n            best_node = j\n    return int(best_node)"
+    }
+  ]
+}

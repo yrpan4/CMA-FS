@@ -1,0 +1,9 @@
+{
+  "iteration": 7,
+  "codes": [
+    {
+      "attempt": 1,
+      "code": "def solve_tsp(points):\n    \"\"\"\n    Deterministic Euclidean TSP solver.\n    - Initial tour constructed by sorting vertices by their angle around the centroid.\n    - Local improvement via 2-opt until no further improvement is possible.\n    - Returns a permutation (list) of vertex indices representing a Hamiltonian cycle.\n    - Works for any number of points n >= 1.\n    \"\"\"\n    n = len(points)\n    if n <= 3:\n        return list(range(n))\n\n    import math\n\n    # Compute centroid of the point set\n    cx = sum(p[0] for p in points) / n\n    cy = sum(p[1] for p in points) / n\n\n    # Initial tour: order by angle around centroid (deterministic)\n    order = list(range(n))\n    order.sort(key=lambda i: math.atan2(points[i][1] - cy, points[i][0] - cx))\n\n    def dist(i, j):\n        dx = points[i][0] - points[j][0]\n        dy = points[i][1] - points[j][1]\n        return math.hypot(dx, dy)\n\n    # 2-opt improvement: try to replace two edges with two others to shorten tour\n    improved = True\n    while improved:\n        improved = False\n        for i in range(n - 1):\n            for k in range(i + 2, n):\n                if i == 0 and k == n - 1:\n                    # avoid reversing the entire cycle\n                    continue\n                a, b = order[i], order[i + 1]\n                c, d = order[k], order[(k + 1) % n]\n                delta = dist(a, c) + dist(b, d) - dist(a, b) - dist(c, d)\n                if delta < -1e-12:\n                    # reverse the segment between i+1 and k\n                    order[i + 1:k + 1] = reversed(order[i + 1:k + 1])\n                    improved = True\n                    break\n            if improved:\n                break\n\n    return order\n"
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "iteration": 1,
+  "status": "success",
+  "iteration_total_time_s": 44.727249,
+  "benchmark_suite": [
+    {
+      "name": "eil51",
+      "n": 51,
+      "points": [
+        [
+          37.0,
+          52.0
+        ],
+        [
+          49.0,
+          49.0
+        ],
+        [
+          52.0,
+          64.0
+        ],
+        [
+          20.0,
+          26.0
+        ],
+        [
+          40.0,
+          30.0
+        ],
+        [
+          21.0,
+          47.0
+        ],
+        [
+          17.0,
+          63.0
+        ],
+        [
+          31.0,
+          62.0
+        ],
+        [
+          52.0,
+          33.0
+        ],
+        [
+          51.0,
+          21.0
+        ],
+        [
+          42.0,
+          41.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          5.0,
+          25.0
+        ],
+        [
+          12.0,
+          42.0
+        ],
+        [
+          36.0,
+          16.0
+        ],
+        [
+          52.0,
+          41.0
+        ],
+        [
+          27.0,
+          23.0
+        ],
+        [
+          17.0,
+          33.0
+        ],
+        [
+          13.0,
+          13.0
+        ],
+        [
+          57.0,
+          58.0
+        ],
+        [
+          62.0,
+          42.0
+        ],
+        [
+          42.0,
+          57.0
+        ],
+        [
+          16.0,
+          57.0
+        ],
+        [
+          8.0,
+          52.0
+        ],
+        [
+          7.0,
+          38.0
+        ],
+        [
+          27.0,
+          68.0
+        ],
+        [
+          30.0,
+          48.0
+        ],
+        [
+          43.0,
+          67.0
+        ],
+        [
+          58.0,
+          48.0
+        ],
+        [
+          58.0,
+          27.0
+        ],
+        [
+          37.0,
+          69.0
+        ],
+        [
+          38.0,
+          46.0
+        ],
+        [
+          46.0,
+          10.0
+        ],
+        [
+          61.0,
+          33.0
+        ],
+        [
+          62.0,
+          63.0
+        ],
+        [
+          63.0,
+          69.0
+        ],
+        [
+          32.0,
+          22.0
+        ],
+        [
+          45.0,
+          35.0
+        ],
+        [
+          59.0,
+          15.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          10.0,
+          17.0
+        ],
+        [
+          21.0,
+          10.0
+        ],
+        [
+          5.0,
+          64.0
+        ],
+        [
+          30.0,
+          15.0
+        ],
+        [
+          39.0,
+          10.0
+        ],
+        [
+          32.0,
+          39.0
+        ],
+        [
+          25.0,
+          32.0
+        ],
+        [
+          25.0,
+          55.0
+        ],
+        [
+          48.0,
+          28.0
+        ],
+        [
+          56.0,
+          37.0
+        ],
+        [
+          30.0,
+          40.0
+        ]
+      ],
+      "optimal_length": 426.0,
+      "baseline_nn_length": 513.610007,
+      "baseline_nn_gap_pct": 20.565729,
+      "baseline_fi_length": 447.542516,
+      "baseline_fi_gap_pct": 5.056929,
+      "baseline_best_length": 447.542516,
+      "baseline_best_gap_pct": 5.056929
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "feedback_in": "",
+      "agent_raw": "{\n  \"heuristic_name\": \"Deterministic Lightweight Lookahead NN with Connectivity Tie-Break\",\n  \"algorithm_overview\": \"This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.\",\n  \"algorithm_steps\": [\n    \"Convert unvisited_nodes to a NumPy array.\",\n    \"If unvisited_nodes is empty, return -1.\",\n    \"For each candidate in unvisited_nodes:\",\n    \"  - Compute primary = distance_matrix[current_node, candidate].\",\n    \"  - Compute rest = unvisited_nodes without the candidate.\",\n    \"  - If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).\",\n    \"  - Form a key = (primary, secondary, candidate_id).\",\n    \"Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).\",\n    \"Return the chosen candidate as an int.\"\n  ],\n  \"design_rationale\": \"Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.\",\n  \"expected_behavior\": \"Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic greedy with lightweight lookahead to improve connectivity\\n    unvisited = np.asarray(unvisited_nodes)\\n    if unvisited.size == 0:\\n        return -1\\n    current = int(current_node)\\n    best_candidate = None\\n    best_key = None\\n    for i in range(unvisited.size):\\n        cand = int(unvisited[i])\\n        primary = float(distance_matrix[current, cand])\\n        rest = np.delete(unvisited, i)\\n        if rest.size == 0:\\n            second_min = 0.0\\n        els[REDACTED_PATH]            rest_dist = distance_matrix[cand, rest.astype(int)]\\n            second_min = float(np.min(rest_dist))\\n        key = (primary, second_min, cand)\\n        if (best_key is None) or (key < best_key):\\n            best_key = key\\n            best_candidate = cand\\n    return int(best_candidate)\\n\"\n}",
+      "proposal": {
+        "heuristic_name": "Deterministic Lightweight Lookahead NN with Connectivity Tie-Break",
+        "algorithm_overview": "This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.",
+        "algorithm_steps": [
+          "Convert unvisited_nodes to a NumPy array.",
+          "If unvisited_nodes is empty, return -1.",
+          "For each candidate in unvisited_nodes:",
+          "- Compute primary = distance_matrix[current_node, candidate].",
+          "- Compute rest = unvisited_nodes without the candidate.",
+          "- If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).",
+          "- Form a key = (primary, secondary, candidate_id).",
+          "Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).",
+          "Return the chosen candidate as an int."
+        ],
+        "design_rationale": "Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.",
+        "expected_behavior": "Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics.",
+        "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic greedy with lightweight lookahead to improve connectivity\n    unvisited = np.asarray(unvisited_nodes)\n    if unvisited.size == 0:\n        return -1\n    current = int(current_node)\n    best_candidate = None\n    best_key = None\n    for i in range(unvisited.size):\n        cand = int(unvisited[i])\n        primary = float(distance_matrix[current, cand])\n        rest = np.delete(unvisited, i)\n        if rest.size == 0:\n            second_min = 0.0\n        else:\n            rest_dist = distance_matrix[cand, rest.astype(int)]\n            second_min = float(np.min(rest_dist))\n        key = (primary, second_min, cand)\n        if (best_key is None) or (key < best_key):\n            best_key = key\n            best_candidate = cand\n    return int(best_candidate)\n",
+        "raw_response": "{\n  \"heuristic_name\": \"Deterministic Lightweight Lookahead NN with Connectivity Tie-Break\",\n  \"algorithm_overview\": \"This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.\",\n  \"algorithm_steps\": [\n    \"Convert unvisited_nodes to a NumPy array.\",\n    \"If unvisited_nodes is empty, return -1.\",\n    \"For each candidate in unvisited_nodes:\",\n    \"  - Compute primary = distance_matrix[current_node, candidate].\",\n    \"  - Compute rest = unvisited_nodes without the candidate.\",\n    \"  - If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).\",\n    \"  - Form a key = (primary, secondary, candidate_id).\",\n    \"Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).\",\n    \"Return the chosen candidate as an int.\"\n  ],\n  \"design_rationale\": \"Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.\",\n  \"expected_behavior\": \"Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic greedy with lightweight lookahead to improve connectivity\\n    unvisited = np.asarray(unvisited_nodes)\\n    if unvisited.size == 0:\\n        return -1\\n    current = int(current_node)\\n    best_candidate = None\\n    best_key = None\\n    for i in range(unvisited.size):\\n        cand = int(unvisited[i])\\n        primary = float(distance_matrix[current, cand])\\n        rest = np.delete(unvisited, i)\\n        if rest.size == 0:\\n            second_min = 0.0\\n        els[REDACTED_PATH]            rest_dist = distance_matrix[cand, rest.astype(int)]\\n            second_min = float(np.min(rest_dist))\\n        key = (primary, second_min, cand)\\n        if (best_key is None) or (key < best_key):\\n            best_key = key\\n            best_candidate = cand\\n    return int(best_candidate)\\n\"\n}"
+      },
+      "validation": {
+        "is_valid": true,
+        "errors": []
+      },
+      "execution": {
+        "status": "ok",
+        "returned": {
+          "title": "eil51_generated_heuristic_eval",
+          "status": "ok",
+          "summary": {
+            "case_count": 1,
+            "valid_case_count": 1,
+            "baseline_not_worse_count": 1,
+            "avg_gap_pct": 3.497568,
+            "max_gap_pct": 3.497568,
+            "avg_vs_best_baseline_delta_pct": 1.484301,
+            "total_runtime_sec": 0.007138,
+            "used_2opt": true
+          },
+          "cases": [
+            {
+              "name": "eil51",
+              "n": 51,
+              "optimal_length": 426.0,
+              "baseline_nn_length": 513.610007,
+              "baseline_fi_length": 447.542516,
+              "baseline_best_length": 447.542516,
+              "heuristic_length": 440.899639,
+              "gap_pct": 3.497568,
+              "vs_best_baseline_delta_pct": 1.484301,
+              "runtime_sec": 0.007138,
+              "tour": [
+                0,
+                31,
+                10,
+                37,
+                4,
+                48,
+                8,
+                49,
+                15,
+                1,
+                28,
+                20,
+                33,
+                29,
+                9,
+                38,
+                32,
+                44,
+                14,
+                43,
+                36,
+                16,
+                3,
+                41,
+                18,
+                39,
+                40,
+                12,
+                17,
+                46,
+                11,
+                45,
+                50,
+                26,
+                5,
+                13,
+                24,
+                23,
+                42,
+                6,
+                22,
+                47,
+                7,
+                25,
+                30,
+                27,
+                35,
+                34,
+                19,
+                2,
+                21
+              ],
+              "used_2opt": true
+            }
+          ]
+        },
+        "stdout": "",
+        "error": "",
+        "traceback_text": ""
+      },
+      "orchestrator_raw": "{\n  \"decision\": \"accept\",\n  \"assessment\": \"Usable and clearly better than the NN baseline on eil51. With 2-opt enabled it achieves 440.8996 vs optimal 426.0 (3.50% gap), beating the best baseline (Farthest Insertion 447.5425) by 1.48% while remaining fast (~0.007 s).\",\n  \"strengths\": [\n    \"Deterministic and simple: stable tie-break by node id, easy to reason about\",\n    \"Meaningful improvement over plain nearest-neighbor (440.90 vs 513.61)\",\n    \"Slight but consistent win vs best provided baseline on this instance (440.90 vs 447.54)\",\n    \"Very low runtime overhead; lookahead is still lightweight for n=51\"\n  ],\n  \"weaknesses\": [\n    \"Only a 1-step lookahead (min distance to remaining) can be myopic; doesn’t directly avoid creating later crossings/clusters\",\n    \"Secondary score uses only the single nearest remaining neighbor; can mis-rank candidates when global structure matters\",\n    \"Performance evaluation shown only for one start/one instance; may be sensitive to start node and tie situations\"\n  ],\n  \"feedback_for_agent\": [\n    \"Keep deterministic tuple ordering, but replace secondary=min(dist(candidate, rest)) with a slightly richer connectivity metric (e.g., sum of k=2 or 3 nearest remaining distances) to reduce myopic choices.\",\n    \"Add an optional penalty for candidates that are “far from the centroid” of remaining nodes (or far from the closest edge of the partial tour) to avoid premature outliers.\",\n    \"Preserve O(n^2) per full tour: precompute for each node its neighbor list sorted by distance to speed k-NN computations without scanning full rest each time.\"\n  ],\n  \"next_focus\": \"Improve the tie-break/secondary term to use k-nearest connectivity (k=2–3) or a small regret score, aiming to close the remaining ~3.5% gap to optimum while staying deterministic and fast.\"\n}",
+      "orchestrator": {
+        "decision": "accept",
+        "assessment": "Usable and clearly better than the NN baseline on eil51. With 2-opt enabled it achieves 440.8996 vs optimal 426.0 (3.50% gap), beating the best baseline (Farthest Insertion 447.5425) by 1.48% while remaining fast (~0.007 s).",
+        "strengths": [
+          "Deterministic and simple: stable tie-break by node id, easy to reason about",
+          "Meaningful improvement over plain nearest-neighbor (440.90 vs 513.61)",
+          "Slight but consistent win vs best provided baseline on this instance (440.90 vs 447.54)",
+          "Very low runtime overhead; lookahead is still lightweight for n=51"
+        ],
+        "weaknesses": [
+          "Only a 1-step lookahead (min distance to remaining) can be myopic; doesn’t directly avoid creating later crossings/clusters",
+          "Secondary score uses only the single nearest remaining neighbor; can mis-rank candidates when global structure matters",
+          "Performance evaluation shown only for one start/one instance; may be sensitive to start node and tie situations"
+        ],
+        "feedback_for_agent": [
+          "Keep deterministic tuple ordering, but replace secondary=min(dist(candidate, rest)) with a slightly richer connectivity metric (e.g., sum of k=2 or 3 nearest remaining distances) to reduce myopic choices.",
+          "Add an optional penalty for candidates that are “far from the centroid” of remaining nodes (or far from the closest edge of the partial tour) to avoid premature outliers.",
+          "Preserve O(n^2) per full tour: precompute for each node its neighbor list sorted by distance to speed k-NN computations without scanning full rest each time."
+        ],
+        "next_focus": "Improve the tie-break/secondary term to use k-nearest connectivity (k=2–3) or a small regret score, aiming to close the remaining ~3.5% gap to optimum while staying deterministic and fast."
+      }
+    }
+  ],
+  "final_proposal": {
+    "heuristic_name": "Deterministic Lightweight Lookahead NN with Connectivity Tie-Break",
+    "algorithm_overview": "This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.",
+    "algorithm_steps": [
+      "Convert unvisited_nodes to a NumPy array.",
+      "If unvisited_nodes is empty, return -1.",
+      "For each candidate in unvisited_nodes:",
+      "- Compute primary = distance_matrix[current_node, candidate].",
+      "- Compute rest = unvisited_nodes without the candidate.",
+      "- If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).",
+      "- Form a key = (primary, secondary, candidate_id).",
+      "Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).",
+      "Return the chosen candidate as an int."
+    ],
+    "design_rationale": "Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.",
+    "expected_behavior": "Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics.",
+    "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic greedy with lightweight lookahead to improve connectivity\n    unvisited = np.asarray(unvisited_nodes)\n    if unvisited.size == 0:\n        return -1\n    current = int(current_node)\n    best_candidate = None\n    best_key = None\n    for i in range(unvisited.size):\n        cand = int(unvisited[i])\n        primary = float(distance_matrix[current, cand])\n        rest = np.delete(unvisited, i)\n        if rest.size == 0:\n            second_min = 0.0\n        else:\n            rest_dist = distance_matrix[cand, rest.astype(int)]\n            second_min = float(np.min(rest_dist))\n        key = (primary, second_min, cand)\n        if (best_key is None) or (key < best_key):\n            best_key = key\n            best_candidate = cand\n    return int(best_candidate)\n",
+    "raw_response": "{\n  \"heuristic_name\": \"Deterministic Lightweight Lookahead NN with Connectivity Tie-Break\",\n  \"algorithm_overview\": \"This heuristic implements a deterministic nearest-neighbor choice with a lightweight lookahead to improve future connectivity. For each candidate next node from the current node, compute the primary cost as the distance from the current node to the candidate. Then compute a secondary score as the minimum distance from the candidate to any remaining unvisited node after removing the candidate (a small lookahead to avoid poor connectivity). Select the candidate with the smallest (primary, secondary, candidate_id) tuple, ensuring deterministic tie-breaking by node id. If no unvisited nodes remain, return -1.\",\n  \"algorithm_steps\": [\n    \"Convert unvisited_nodes to a NumPy array.\",\n    \"If unvisited_nodes is empty, return -1.\",\n    \"For each candidate in unvisited_nodes:\",\n    \"  - Compute primary = distance_matrix[current_node, candidate].\",\n    \"  - Compute rest = unvisited_nodes without the candidate.\",\n    \"  - If rest is empty, set secondary = 0.0; else set secondary = min(distance_matrix[candidate, rest]).\",\n    \"  - Form a key = (primary, secondary, candidate_id).\",\n    \"Choose the candidate with the minimal key (deterministic tie-breaking by smallest candidate_id).\",\n    \"Return the chosen candidate as an int.\"\n  ],\n  \"design_rationale\": \"Deterministic and lightweight lookahead improves upon plain NN by penalizing choices that would leave the next step poorly connected, while avoiding combinatorial search. Tie-breaking by ascending node id guarantees reproducibility across runs. The approach relies only on distance_matrix and the current unvisited set, uses simple operations, and is suitable for a fixed greedy construction with optional 2-opt post-processing.\",\n  \"expected_behavior\": \"Given the current node and the set of unvisited nodes, returns the next node id to visit. Returns -1 if no nodes remain. Deterministic behavior ensures identical tours for the same input, facilitating fair comparisons across heuristics.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic greedy with lightweight lookahead to improve connectivity\\n    unvisited = np.asarray(unvisited_nodes)\\n    if unvisited.size == 0:\\n        return -1\\n    current = int(current_node)\\n    best_candidate = None\\n    best_key = None\\n    for i in range(unvisited.size):\\n        cand = int(unvisited[i])\\n        primary = float(distance_matrix[current, cand])\\n        rest = np.delete(unvisited, i)\\n        if rest.size == 0:\\n            second_min = 0.0\\n        els[REDACTED_PATH]            rest_dist = distance_matrix[cand, rest.astype(int)]\\n            second_min = float(np.min(rest_dist))\\n        key = (primary, second_min, cand)\\n        if (best_key is None) or (key < best_key):\\n            best_key = key\\n            best_candidate = cand\\n    return int(best_candidate)\\n\"\n}"
+  },
+  "final_validation": {
+    "is_valid": true,
+    "errors": []
+  },
+  "final_execution": {
+    "status": "ok",
+    "returned": {
+      "title": "eil51_generated_heuristic_eval",
+      "status": "ok",
+      "summary": {
+        "case_count": 1,
+        "valid_case_count": 1,
+        "baseline_not_worse_count": 1,
+        "avg_gap_pct": 3.497568,
+        "max_gap_pct": 3.497568,
+        "avg_vs_best_baseline_delta_pct": 1.484301,
+        "total_runtime_sec": 0.007138,
+        "used_2opt": true
+      },
+      "cases": [
+        {
+          "name": "eil51",
+          "n": 51,
+          "optimal_length": 426.0,
+          "baseline_nn_length": 513.610007,
+          "baseline_fi_length": 447.542516,
+          "baseline_best_length": 447.542516,
+          "heuristic_length": 440.899639,
+          "gap_pct": 3.497568,
+          "vs_best_baseline_delta_pct": 1.484301,
+          "runtime_sec": 0.007138,
+          "tour": [
+            0,
+            31,
+            10,
+            37,
+            4,
+            48,
+            8,
+            49,
+            15,
+            1,
+            28,
+            20,
+            33,
+            29,
+            9,
+            38,
+            32,
+            44,
+            14,
+            43,
+            36,
+            16,
+            3,
+            41,
+            18,
+            39,
+            40,
+            12,
+            17,
+            46,
+            11,
+            45,
+            50,
+            26,
+            5,
+            13,
+            24,
+            23,
+            42,
+            6,
+            22,
+            47,
+            7,
+            25,
+            30,
+            27,
+            35,
+            34,
+            19,
+            2,
+            21
+          ],
+          "used_2opt": true
+        }
+      ]
+    },
+    "stdout": "",
+    "error": "",
+    "traceback_text": ""
+  },
+  "orchestrator": {
+    "decision": "accept",
+    "assessment": "Usable and clearly better than the NN baseline on eil51. With 2-opt enabled it achieves 440.8996 vs optimal 426.0 (3.50% gap), beating the best baseline (Farthest Insertion 447.5425) by 1.48% while remaining fast (~0.007 s).",
+    "strengths": [
+      "Deterministic and simple: stable tie-break by node id, easy to reason about",
+      "Meaningful improvement over plain nearest-neighbor (440.90 vs 513.61)",
+      "Slight but consistent win vs best provided baseline on this instance (440.90 vs 447.54)",
+      "Very low runtime overhead; lookahead is still lightweight for n=51"
+    ],
+    "weaknesses": [
+      "Only a 1-step lookahead (min distance to remaining) can be myopic; doesn’t directly avoid creating later crossings/clusters",
+      "Secondary score uses only the single nearest remaining neighbor; can mis-rank candidates when global structure matters",
+      "Performance evaluation shown only for one start/one instance; may be sensitive to start node and tie situations"
+    ],
+    "feedback_for_agent": [
+      "Keep deterministic tuple ordering, but replace secondary=min(dist(candidate, rest)) with a slightly richer connectivity metric (e.g., sum of k=2 or 3 nearest remaining distances) to reduce myopic choices.",
+      "Add an optional penalty for candidates that are “far from the centroid” of remaining nodes (or far from the closest edge of the partial tour) to avoid premature outliers.",
+      "Preserve O(n^2) per full tour: precompute for each node its neighbor list sorted by distance to speed k-NN computations without scanning full rest each time."
+    ],
+    "next_focus": "Improve the tie-break/secondary term to use k-nearest connectivity (k=2–3) or a small regret score, aiming to close the remaining ~3.5% gap to optimum while staying deterministic and fast."
+  },
+  "evaluation_metrics": {
+    "distance_to_optimal_pct": 3.497568,
+    "token_usage_per_dialog": [
+      {
+        "role": "agent",
+        "stage": "agent_generation",
+        "iteration": 1,
+        "attempt": 1,
+        "prompt_tokens": 716,
+        "completion_tokens": 4180,
+        "total_tokens": 4896,
+        "ts": "2026-04-27T15:38:43"
+      },
+      {
+        "role": "orchestrator",
+        "stage": "orchestrator_evaluation",
+        "iteration": 1,
+        "attempt": 1,
+        "prompt_tokens": 1083,
+        "completion_tokens": 439,
+        "total_tokens": 1522,
+        "ts": "2026-04-27T15:38:55"
+      }
+    ],
+    "token_usage_per_iteration_total": 6418,
+    "iteration_total_time_s": 44.727249,
+    "algorithm_reproducibility": 1.0,
+    "code_conciseness": 0.00117786,
+    "duplicate_reject_rate": 0.0,
+    "execution_failure_rate": 0.0,
+    "use_2opt": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "script": "cma_fs_local_llama",
+  "run_timestamp": "20260427_033436",
+  "categories": {
+    "execution_logs": "执行日志",
+    "algorithms": "算法",
+    "pure_code": "纯代码",
+    "solver_data": "代码求解结果数据",
+    "prompt_interactions": "prompt交互",
+    "evaluations": "评估记录",
+    "plot_data": "绘图数据"
+  },
+  "note": "local gguf via llama-cpp; one-time load + stateless per-iteration calls",
+  "n_gpu_layers": -1,
+  "max_iterations": 20
+}

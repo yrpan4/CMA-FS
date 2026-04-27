@@ -1,0 +1,198 @@
+{
+  "generation_vs_gap": [
+    {
+      "generation": 0,
+      "gap_pct": 6.31
+    },
+    {
+      "generation": 0,
+      "gap_pct": 6.52
+    },
+    {
+      "generation": 1,
+      "gap_pct": 6.14
+    },
+    {
+      "generation": 1,
+      "gap_pct": 6.14
+    },
+    {
+      "generation": 1,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 1,
+      "gap_pct": 9.56
+    },
+    {
+      "generation": 2,
+      "gap_pct": 11.45
+    },
+    {
+      "generation": 2,
+      "gap_pct": 7.48
+    },
+    {
+      "generation": 2,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 2,
+      "gap_pct": 8.38
+    },
+    {
+      "generation": 3,
+      "gap_pct": 7.84
+    },
+    {
+      "generation": 3,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 3,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 3,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 4,
+      "gap_pct": 7.84
+    },
+    {
+      "generation": 4,
+      "gap_pct": 6.14
+    },
+    {
+      "generation": 4,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 5,
+      "gap_pct": 5.95
+    },
+    {
+      "generation": 5,
+      "gap_pct": 5.19
+    },
+    {
+      "generation": 5,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 5,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 6,
+      "gap_pct": 3.5
+    },
+    {
+      "generation": 6,
+      "gap_pct": 11.45
+    },
+    {
+      "generation": 6,
+      "gap_pct": 7.95
+    }
+  ],
+  "operator_vs_gap": [
+    {
+      "operator": "I1",
+      "gap_pct": 6.31
+    },
+    {
+      "operator": "I1",
+      "gap_pct": 6.52
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 6.14
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 6.14
+    },
+    {
+      "operator": "M1",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 9.56
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 11.45
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 7.48
+    },
+    {
+      "operator": "M1",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 8.38
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 7.84
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "M1",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 7.84
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 6.14
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 5.95
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 5.19
+    },
+    {
+      "operator": "M1",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "E1",
+      "gap_pct": 3.5
+    },
+    {
+      "operator": "E2",
+      "gap_pct": 11.45
+    },
+    {
+      "operator": "M2",
+      "gap_pct": 7.95
+    }
+  ]
+}

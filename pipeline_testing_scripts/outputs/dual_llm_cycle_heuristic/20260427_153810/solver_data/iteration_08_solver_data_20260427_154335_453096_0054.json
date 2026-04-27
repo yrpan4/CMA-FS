@@ -1,0 +1,520 @@
+{
+  "iteration": 8,
+  "status": "success",
+  "iteration_total_time_s": 30.702242,
+  "benchmark_suite": [
+    {
+      "name": "eil51",
+      "n": 51,
+      "points": [
+        [
+          37.0,
+          52.0
+        ],
+        [
+          49.0,
+          49.0
+        ],
+        [
+          52.0,
+          64.0
+        ],
+        [
+          20.0,
+          26.0
+        ],
+        [
+          40.0,
+          30.0
+        ],
+        [
+          21.0,
+          47.0
+        ],
+        [
+          17.0,
+          63.0
+        ],
+        [
+          31.0,
+          62.0
+        ],
+        [
+          52.0,
+          33.0
+        ],
+        [
+          51.0,
+          21.0
+        ],
+        [
+          42.0,
+          41.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          5.0,
+          25.0
+        ],
+        [
+          12.0,
+          42.0
+        ],
+        [
+          36.0,
+          16.0
+        ],
+        [
+          52.0,
+          41.0
+        ],
+        [
+          27.0,
+          23.0
+        ],
+        [
+          17.0,
+          33.0
+        ],
+        [
+          13.0,
+          13.0
+        ],
+        [
+          57.0,
+          58.0
+        ],
+        [
+          62.0,
+          42.0
+        ],
+        [
+          42.0,
+          57.0
+        ],
+        [
+          16.0,
+          57.0
+        ],
+        [
+          8.0,
+          52.0
+        ],
+        [
+          7.0,
+          38.0
+        ],
+        [
+          27.0,
+          68.0
+        ],
+        [
+          30.0,
+          48.0
+        ],
+        [
+          43.0,
+          67.0
+        ],
+        [
+          58.0,
+          48.0
+        ],
+        [
+          58.0,
+          27.0
+        ],
+        [
+          37.0,
+          69.0
+        ],
+        [
+          38.0,
+          46.0
+        ],
+        [
+          46.0,
+          10.0
+        ],
+        [
+          61.0,
+          33.0
+        ],
+        [
+          62.0,
+          63.0
+        ],
+        [
+          63.0,
+          69.0
+        ],
+        [
+          32.0,
+          22.0
+        ],
+        [
+          45.0,
+          35.0
+        ],
+        [
+          59.0,
+          15.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          10.0,
+          17.0
+        ],
+        [
+          21.0,
+          10.0
+        ],
+        [
+          5.0,
+          64.0
+        ],
+        [
+          30.0,
+          15.0
+        ],
+        [
+          39.0,
+          10.0
+        ],
+        [
+          32.0,
+          39.0
+        ],
+        [
+          25.0,
+          32.0
+        ],
+        [
+          25.0,
+          55.0
+        ],
+        [
+          48.0,
+          28.0
+        ],
+        [
+          56.0,
+          37.0
+        ],
+        [
+          30.0,
+          40.0
+        ]
+      ],
+      "optimal_length": 426.0,
+      "baseline_nn_length": 513.610007,
+      "baseline_nn_gap_pct": 20.565729,
+      "baseline_fi_length": 447.542516,
+      "baseline_fi_gap_pct": 5.056929,
+      "baseline_best_length": 447.542516,
+      "baseline_best_gap_pct": 5.056929
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "feedback_in": "",
+      "agent_raw": "{\n  \"heuristic_name\": \"Deterministic Lookahead NN-Lite with Local 1-step Lookahead\",\n  \"algorithm_overview\": \"Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.\",\n  \"algorithm_steps\": [\n    \"If no unvisited nodes remain, return -1.\",\n    \"Let candidates be the unvisited_nodes array.\",\n    \"Compute distances from current_node to every candidate.\",\n    \"For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.\",\n    \"Compute score[c] = distance(current_node, c) + lookahead[c].\",\n    \"Return the candidate with the smallest score (deterministic tie-breaking by index order).\"\n  ],\n  \"design_rationale\": \"Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.\",\n  \"expected_behavior\": \"Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    if unvisited_nodes.size == 0:\\n        return -1\\n    candidates = unvisited_nodes\\n    dists = distance_matrix[current_node, candidates]\\n    lookahead = np.empty(candidates.size, dtype=float)\\n    for i, c in enumerate(candidates):\\n        mask = unvisited_nodes != c\\n        other_nodes = unvisited_nodes[mask]\\n        if other_nodes.size == 0:\\n            lookahead[i] = 0.0\\n        els[REDACTED_PATH]            lookahead[i] = distance_matrix[c, other_nodes].min()\\n    score = dists + lookahead\\n    idx = int(np.argmin(score))\\n    return int(candidates[idx])\"\n}",
+      "proposal": {
+        "heuristic_name": "Deterministic Lookahead NN-Lite with Local 1-step Lookahead",
+        "algorithm_overview": "Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.",
+        "algorithm_steps": [
+          "If no unvisited nodes remain, return -1.",
+          "Let candidates be the unvisited_nodes array.",
+          "Compute distances from current_node to every candidate.",
+          "For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.",
+          "Compute score[c] = distance(current_node, c) + lookahead[c].",
+          "Return the candidate with the smallest score (deterministic tie-breaking by index order)."
+        ],
+        "design_rationale": "Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.",
+        "expected_behavior": "Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes.",
+        "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if unvisited_nodes.size == 0:\n        return -1\n    candidates = unvisited_nodes\n    dists = distance_matrix[current_node, candidates]\n    lookahead = np.empty(candidates.size, dtype=float)\n    for i, c in enumerate(candidates):\n        mask = unvisited_nodes != c\n        other_nodes = unvisited_nodes[mask]\n        if other_nodes.size == 0:\n            lookahead[i] = 0.0\n        else:\n            lookahead[i] = distance_matrix[c, other_nodes].min()\n    score = dists + lookahead\n    idx = int(np.argmin(score))\n    return int(candidates[idx])",
+        "raw_response": "{\n  \"heuristic_name\": \"Deterministic Lookahead NN-Lite with Local 1-step Lookahead\",\n  \"algorithm_overview\": \"Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.\",\n  \"algorithm_steps\": [\n    \"If no unvisited nodes remain, return -1.\",\n    \"Let candidates be the unvisited_nodes array.\",\n    \"Compute distances from current_node to every candidate.\",\n    \"For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.\",\n    \"Compute score[c] = distance(current_node, c) + lookahead[c].\",\n    \"Return the candidate with the smallest score (deterministic tie-breaking by index order).\"\n  ],\n  \"design_rationale\": \"Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.\",\n  \"expected_behavior\": \"Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    if unvisited_nodes.size == 0:\\n        return -1\\n    candidates = unvisited_nodes\\n    dists = distance_matrix[current_node, candidates]\\n    lookahead = np.empty(candidates.size, dtype=float)\\n    for i, c in enumerate(candidates):\\n        mask = unvisited_nodes != c\\n        other_nodes = unvisited_nodes[mask]\\n        if other_nodes.size == 0:\\n            lookahead[i] = 0.0\\n        els[REDACTED_PATH]            lookahead[i] = distance_matrix[c, other_nodes].min()\\n    score = dists + lookahead\\n    idx = int(np.argmin(score))\\n    return int(candidates[idx])\"\n}"
+      },
+      "validation": {
+        "is_valid": true,
+        "errors": []
+      },
+      "execution": {
+        "status": "ok",
+        "returned": {
+          "title": "eil51_generated_heuristic_eval",
+          "status": "ok",
+          "summary": {
+            "case_count": 1,
+            "valid_case_count": 1,
+            "baseline_not_worse_count": 0,
+            "avg_gap_pct": 6.519356,
+            "max_gap_pct": 6.519356,
+            "avg_vs_best_baseline_delta_pct": -1.392033,
+            "total_runtime_sec": 0.004743,
+            "used_2opt": true
+          },
+          "cases": [
+            {
+              "name": "eil51",
+              "n": 51,
+              "optimal_length": 426.0,
+              "baseline_nn_length": 513.610007,
+              "baseline_fi_length": 447.542516,
+              "baseline_best_length": 447.542516,
+              "heuristic_length": 453.772456,
+              "gap_pct": 6.519356,
+              "vs_best_baseline_delta_pct": -1.392033,
+              "runtime_sec": 0.004743,
+              "tour": [
+                0,
+                21,
+                1,
+                10,
+                37,
+                4,
+                36,
+                16,
+                3,
+                12,
+                40,
+                39,
+                18,
+                41,
+                43,
+                14,
+                44,
+                32,
+                38,
+                9,
+                48,
+                8,
+                15,
+                49,
+                29,
+                33,
+                20,
+                28,
+                19,
+                34,
+                35,
+                2,
+                27,
+                30,
+                25,
+                6,
+                42,
+                23,
+                13,
+                24,
+                17,
+                46,
+                11,
+                45,
+                50,
+                31,
+                26,
+                5,
+                22,
+                47,
+                7
+              ],
+              "used_2opt": true
+            }
+          ]
+        },
+        "stdout": "",
+        "error": "",
+        "traceback_text": ""
+      },
+      "orchestrator_raw": "{\n  \"decision\": \"usable_but_not_competitive\",\n  \"assessment\": \"Produces a valid deterministic tour and runs fast. On eil51 it reaches 453.77 vs optimum 426.00 (6.52% gap). It is much better than pure nearest-neighbor (513.61) but worse than the best provided baseline (FI at 447.54) by 1.39%.\",\n  \"strengths\": [\n    \"Deterministic and simple to implement/debug (stable tie-breaking)\",\n    \"Low overhead; runtime is negligible for n=51\",\n    \"Clear improvement over plain NN; reduces some obvious dead-ends\"\n  ],\n  \"weaknesses\": [\n    \"1-step lookahead is too weak; still misses FI baseline on eil51\",\n    \"Lookahead term can be dominated by local minima and doesn’t account for global structure (clusters/bridge edges)\",\n    \"No explicit mechanism to avoid creating late-stage long closing/bridge edges\"\n  ],\n  \"feedback_for_agent\": [\n    \"You’re at 453.77 (6.52% gap), which is worse than FI baseline 447.54; current lookahead isn’t enough.\",\n    \"Keep determinism, but add a stronger selection signal: e.g., score(c)=d(cur,c)+alpha*min(d(c,others)) + beta*(avg_k_nearest(c) or min2) to prefer well-connected nodes, not just one neighbor.\",\n    \"Add a simple ‘regret’ term: compare best vs second-best candidate score from current node and pick the one with highest regret to avoid irreversible bad choices.\"\n  ],\n  \"next_focus\": \"Strengthen the candidate scoring beyond single min-lookahead: combine multi-neighbor connectivity (k-NN average or second-min) and/or a regret-based choice to reduce late long edges, while keeping the function deterministic and O(mk) per step.\"\n}",
+      "orchestrator": {
+        "decision": "usable_but_not_competitive",
+        "assessment": "Produces a valid deterministic tour and runs fast. On eil51 it reaches 453.77 vs optimum 426.00 (6.52% gap). It is much better than pure nearest-neighbor (513.61) but worse than the best provided baseline (FI at 447.54) by 1.39%.",
+        "strengths": [
+          "Deterministic and simple to implement/debug (stable tie-breaking)",
+          "Low overhead; runtime is negligible for n=51",
+          "Clear improvement over plain NN; reduces some obvious dead-ends"
+        ],
+        "weaknesses": [
+          "1-step lookahead is too weak; still misses FI baseline on eil51",
+          "Lookahead term can be dominated by local minima and doesn’t account for global structure (clusters/bridge edges)",
+          "No explicit mechanism to avoid creating late-stage long closing/bridge edges"
+        ],
+        "feedback_for_agent": [
+          "You’re at 453.77 (6.52% gap), which is worse than FI baseline 447.54; current lookahead isn’t enough.",
+          "Keep determinism, but add a stronger selection signal: e.g., score(c)=d(cur,c)+alpha*min(d(c,others)) + beta*(avg_k_nearest(c) or min2) to prefer well-connected nodes, not just one neighbor.",
+          "Add a simple ‘regret’ term: compare best vs second-best candidate score from current node and pick the one with highest regret to avoid irreversible bad choices."
+        ],
+        "next_focus": "Strengthen the candidate scoring beyond single min-lookahead: combine multi-neighbor connectivity (k-NN average or second-min) and/or a regret-based choice to reduce late long edges, while keeping the function deterministic and O(mk) per step."
+      }
+    }
+  ],
+  "final_proposal": {
+    "heuristic_name": "Deterministic Lookahead NN-Lite with Local 1-step Lookahead",
+    "algorithm_overview": "Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.",
+    "algorithm_steps": [
+      "If no unvisited nodes remain, return -1.",
+      "Let candidates be the unvisited_nodes array.",
+      "Compute distances from current_node to every candidate.",
+      "For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.",
+      "Compute score[c] = distance(current_node, c) + lookahead[c].",
+      "Return the candidate with the smallest score (deterministic tie-breaking by index order)."
+    ],
+    "design_rationale": "Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.",
+    "expected_behavior": "Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes.",
+    "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if unvisited_nodes.size == 0:\n        return -1\n    candidates = unvisited_nodes\n    dists = distance_matrix[current_node, candidates]\n    lookahead = np.empty(candidates.size, dtype=float)\n    for i, c in enumerate(candidates):\n        mask = unvisited_nodes != c\n        other_nodes = unvisited_nodes[mask]\n        if other_nodes.size == 0:\n            lookahead[i] = 0.0\n        else:\n            lookahead[i] = distance_matrix[c, other_nodes].min()\n    score = dists + lookahead\n    idx = int(np.argmin(score))\n    return int(candidates[idx])",
+    "raw_response": "{\n  \"heuristic_name\": \"Deterministic Lookahead NN-Lite with Local 1-step Lookahead\",\n  \"algorithm_overview\": \"Deterministic greedy next-node selection that extends nearest-neighbor by a lightweight 1-step lookahead. For each candidate unvisited city, compute the distance from the current city and add the candidate's nearest distance to any other unvisited city. Choose the candidate with the smallest combined score; break ties by smallest city id due to stable argmin behavior.\",\n  \"algorithm_steps\": [\n    \"If no unvisited nodes remain, return -1.\",\n    \"Let candidates be the unvisited_nodes array.\",\n    \"Compute distances from current_node to every candidate.\",\n    \"For each candidate c, compute lookahead as the minimum distance from c to any other unvisited node (excluding c). If no other unvisited nodes exist, lookahead is 0.\",\n    \"Compute score[c] = distance(current_node, c) + lookahead[c].\",\n    \"Return the candidate with the smallest score (deterministic tie-breaking by index order).\"\n  ],\n  \"design_rationale\": \"Nearest-neighbor is deterministic but prone to dead-ends. A lightweight lookahead term encourages selecting a city that is not only close now but also has a reasonable continuation to other unvisited cities, reducing potential long detours. The lookahead is computed with a single step, keeping the computation cheap for 51-city instances like eil51. Tie-breaking favors the smallest city id to ensure deterministic behavior.\",\n  \"expected_behavior\": \"Given current_node and a set of unvisited cities, the function deterministically returns the next city to visit by minimizing distance plus a small lookahead penalty. If no cities remain, returns -1. Works purely with numpy operations and provided distance_matrix, current_node, and unvisited_nodes.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    if unvisited_nodes.size == 0:\\n        return -1\\n    candidates = unvisited_nodes\\n    dists = distance_matrix[current_node, candidates]\\n    lookahead = np.empty(candidates.size, dtype=float)\\n    for i, c in enumerate(candidates):\\n        mask = unvisited_nodes != c\\n        other_nodes = unvisited_nodes[mask]\\n        if other_nodes.size == 0:\\n            lookahead[i] = 0.0\\n        els[REDACTED_PATH]            lookahead[i] = distance_matrix[c, other_nodes].min()\\n    score = dists + lookahead\\n    idx = int(np.argmin(score))\\n    return int(candidates[idx])\"\n}"
+  },
+  "final_validation": {
+    "is_valid": true,
+    "errors": []
+  },
+  "final_execution": {
+    "status": "ok",
+    "returned": {
+      "title": "eil51_generated_heuristic_eval",
+      "status": "ok",
+      "summary": {
+        "case_count": 1,
+        "valid_case_count": 1,
+        "baseline_not_worse_count": 0,
+        "avg_gap_pct": 6.519356,
+        "max_gap_pct": 6.519356,
+        "avg_vs_best_baseline_delta_pct": -1.392033,
+        "total_runtime_sec": 0.004743,
+        "used_2opt": true
+      },
+      "cases": [
+        {
+          "name": "eil51",
+          "n": 51,
+          "optimal_length": 426.0,
+          "baseline_nn_length": 513.610007,
+          "baseline_fi_length": 447.542516,
+          "baseline_best_length": 447.542516,
+          "heuristic_length": 453.772456,
+          "gap_pct": 6.519356,
+          "vs_best_baseline_delta_pct": -1.392033,
+          "runtime_sec": 0.004743,
+          "tour": [
+            0,
+            21,
+            1,
+            10,
+            37,
+            4,
+            36,
+            16,
+            3,
+            12,
+            40,
+            39,
+            18,
+            41,
+            43,
+            14,
+            44,
+            32,
+            38,
+            9,
+            48,
+            8,
+            15,
+            49,
+            29,
+            33,
+            20,
+            28,
+            19,
+            34,
+            35,
+            2,
+            27,
+            30,
+            25,
+            6,
+            42,
+            23,
+            13,
+            24,
+            17,
+            46,
+            11,
+            45,
+            50,
+            31,
+            26,
+            5,
+            22,
+            47,
+            7
+          ],
+          "used_2opt": true
+        }
+      ]
+    },
+    "stdout": "",
+    "error": "",
+    "traceback_text": ""
+  },
+  "orchestrator": {
+    "decision": "usable_but_not_competitive",
+    "assessment": "Produces a valid deterministic tour and runs fast. On eil51 it reaches 453.77 vs optimum 426.00 (6.52% gap). It is much better than pure nearest-neighbor (513.61) but worse than the best provided baseline (FI at 447.54) by 1.39%.",
+    "strengths": [
+      "Deterministic and simple to implement/debug (stable tie-breaking)",
+      "Low overhead; runtime is negligible for n=51",
+      "Clear improvement over plain NN; reduces some obvious dead-ends"
+    ],
+    "weaknesses": [
+      "1-step lookahead is too weak; still misses FI baseline on eil51",
+      "Lookahead term can be dominated by local minima and doesn’t account for global structure (clusters/bridge edges)",
+      "No explicit mechanism to avoid creating late-stage long closing/bridge edges"
+    ],
+    "feedback_for_agent": [
+      "You’re at 453.77 (6.52% gap), which is worse than FI baseline 447.54; current lookahead isn’t enough.",
+      "Keep determinism, but add a stronger selection signal: e.g., score(c)=d(cur,c)+alpha*min(d(c,others)) + beta*(avg_k_nearest(c) or min2) to prefer well-connected nodes, not just one neighbor.",
+      "Add a simple ‘regret’ term: compare best vs second-best candidate score from current node and pick the one with highest regret to avoid irreversible bad choices."
+    ],
+    "next_focus": "Strengthen the candidate scoring beyond single min-lookahead: combine multi-neighbor connectivity (k-NN average or second-min) and/or a regret-based choice to reduce late long edges, while keeping the function deterministic and O(mk) per step."
+  },
+  "evaluation_metrics": {
+    "distance_to_optimal_pct": 6.519356,
+    "token_usage_per_dialog": [
+      {
+        "role": "agent",
+        "stage": "agent_generation",
+        "iteration": 8,
+        "attempt": 1,
+        "prompt_tokens": 716,
+        "completion_tokens": 3053,
+        "total_tokens": 3769,
+        "ts": "2026-04-27T15:43:26"
+      },
+      {
+        "role": "orchestrator",
+        "stage": "orchestrator_evaluation",
+        "iteration": 8,
+        "attempt": 1,
+        "prompt_tokens": 1045,
+        "completion_tokens": 397,
+        "total_tokens": 1442,
+        "ts": "2026-04-27T15:43:35"
+      }
+    ],
+    "token_usage_per_iteration_total": 5211,
+    "iteration_total_time_s": 30.702242,
+    "algorithm_reproducibility": 1.0,
+    "code_conciseness": 0.0016129,
+    "duplicate_reject_rate": 0.0,
+    "execution_failure_rate": 0.0,
+    "use_2opt": true
+  }
+}

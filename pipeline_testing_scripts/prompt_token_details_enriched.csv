@@ -1,0 +1,422 @@
+﻿method,timestamp,iteration,stage,prompt_tokens,completion_tokens,total_tokens,dialog_elapsed_sec,ts,generation,operator,num_messages,message_roles,first_prompt_len,response_len,prompt_preview,response_preview
+cma_fs,20260427_032611,1,algorithm_generation,171,2272,2443,39.055502,2026-04-27T03:13:10,,,2,system|user,577,608,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,1,code_generation,376,3567,3943,44.674449,2026-04-27T03:13:55,,,2,system|user,1130,429,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,2,algorithm_generation,171,2400,2571,21.712004,2026-04-27T03:14:16,,,2,system|user,577,620,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy TSP construction"
+cma_fs,20260427_032611,2,code_generation,377,3461,3838,32.940976,2026-04-27T03:14:49,,,2,system|user,1143,249,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,3,algorithm_generation,171,3888,4059,37.446308,2026-04-27T03:15:27,,,2,system|user,577,674,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,3,code_generation,391,3717,4108,36.300892,2026-04-27T03:16:03,,,2,system|user,1156,249,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,4,algorithm_generation,213,2245,2458,22.593621,2026-04-27T03:16:26,,,2,system|user,719,454,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-unvisite"
+cma_fs,20260427_032611,4,code_generation,359,919,1278,8.66094,2026-04-27T03:16:34,,,2,system|user,1026,323,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,5,algorithm_generation,213,3726,3939,33.745226,2026-04-27T03:17:08,,,2,system|user,719,795,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,5,code_generation,429,1917,2346,15.496712,2026-04-27T03:17:23,,,2,system|user,1325,463,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,6,algorithm_generation,213,2362,2575,20.423844,2026-04-27T03:17:44,,,2,system|user,719,468,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,6,code_generation,349,2031,2380,14.034451,2026-04-27T03:17:58,,,2,system|user,1033,407,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,7,algorithm_generation,242,2700,2942,17.764271,2026-04-27T03:18:16,,,2,system|user,823,513,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedily select the nex"
+cma_fs,20260427_032611,7,code_generation,371,2500,2871,18.395973,2026-04-27T03:18:34,,,2,system|user,1097,244,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,8,algorithm_generation,275,2119,2394,22.28457,2026-04-27T03:18:56,,,2,system|user,927,445,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,8,code_generation,369,988,1357,7.544984,2026-04-27T03:19:04,,,2,system|user,1054,350,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,9,algorithm_generation,277,2035,2312,12.632843,2026-04-27T03:19:17,,,2,system|user,927,448,You are an expert in combinatorial optimization an,"{""algorithm_overview"":""Greedily select the nearest"
+cma_fs,20260427_032611,9,code_generation,372,1396,1768,14.110385,2026-04-27T03:19:31,,,2,system|user,1099,445,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,10,algorithm_generation,277,2517,2794,29.617584,2026-04-27T03:20:00,,,2,system|user,928,520,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedily select the nea"
+cma_fs,20260427_032611,10,code_generation,386,2349,2735,26.391352,2026-04-27T03:20:27,,,2,system|user,1126,444,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,11,algorithm_generation,277,1851,2128,12.520148,2026-04-27T03:20:39,,,2,system|user,928,457,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy TSP construction"
+cma_fs,20260427_032611,11,code_generation,349,1047,1396,8.685552,2026-04-27T03:20:48,,,2,system|user,1018,327,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,12,algorithm_generation,280,2244,2524,27.29971,2026-04-27T03:21:15,,,2,system|user,928,441,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedily select the clo"
+cma_fs,20260427_032611,12,code_generation,368,1820,2188,15.090553,2026-04-27T03:21:30,,,2,system|user,1052,343,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,13,algorithm_generation,280,3817,4097,33.531256,2026-04-27T03:22:04,,,2,system|user,928,376,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,13,code_generation,343,860,1203,7.264274,2026-04-27T03:22:11,,,2,system|user,1002,350,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,14,algorithm_generation,280,1571,1851,17.029649,2026-04-27T03:22:28,,,2,system|user,928,355,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy rule: from the c"
+cma_fs,20260427_032611,14,code_generation,339,853,1192,11.141645,2026-04-27T03:22:39,,,2,system|user,986,320,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,15,algorithm_generation,275,1929,2204,17.25822,2026-04-27T03:22:57,,,2,system|user,928,468,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-neighbor"
+cma_fs,20260427_032611,15,code_generation,374,2200,2574,25.096325,2026-04-27T03:23:22,,,2,system|user,1080,327,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,16,algorithm_generation,275,3505,3780,27.632803,2026-04-27T03:23:49,,,2,system|user,928,435,You are an expert in combinatorial optimization an,"{""algorithm_overview"":""Greedily select the nearest"
+cma_fs,20260427_032611,16,code_generation,354,1703,2057,18.086201,2026-04-27T03:24:07,,,2,system|user,1035,390,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,17,algorithm_generation,275,1206,1481,13.25089,2026-04-27T03:24:21,,,2,system|user,928,420,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedily select the nea"
+cma_fs,20260427_032611,17,code_generation,351,995,1346,10.673173,2026-04-27T03:24:31,,,2,system|user,1032,393,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,18,algorithm_generation,275,2253,2528,12.856245,2026-04-27T03:24:44,,,2,system|user,928,506,You are an expert in combinatorial optimization an,"{""algorithm_overview"":""Greedy nearest-neighbor rul"
+cma_fs,20260427_032611,18,code_generation,392,3111,3503,23.040288,2026-04-27T03:25:07,,,2,system|user,1137,391,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,19,algorithm_generation,280,2372,2652,18.342505,2026-04-27T03:25:26,,,2,system|user,928,443,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedily select the nea"
+cma_fs,20260427_032611,19,code_generation,361,1308,1669,21.537761,2026-04-27T03:25:47,,,2,system|user,1032,350,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs,20260427_032611,20,algorithm_generation,284,1769,2053,15.744186,2026-04-27T03:26:03,,,2,system|user,928,378,You are an expert in combinatorial optimization an,"{
+  ""algorithm_overview"": ""Greedy nearest-unvisite"
+cma_fs,20260427_032611,20,code_generation,345,1001,1346,7.871961,2026-04-27T03:26:11,,,2,system|user,1000,379,You are a Python/numpy expert. Output ONLY a compl,"import numpy as np
+
+def select_next_node(current_n"
+cma_fs_local_llama,20260427_033436,1,algorithm_generation,169,137,306,0,2026-04-27T03:15:46,,,2,system|user,577,633,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,1,code_generation,535,169,704,0,2026-04-27T03:16:21,,,2,system|user,1278,750,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,2,algorithm_generation,169,147,316,0,2026-04-27T03:16:45,,,2,system|user,577,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,2,code_generation,548,161,709,0,2026-04-27T03:17:19,,,2,system|user,1344,700,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,3,algorithm_generation,169,166,335,0,2026-04-27T03:17:46,,,2,system|user,577,778,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""This greedy nod"
+cma_fs_local_llama,20260427_033436,3,code_generation,550,146,696,0,2026-04-27T03:18:17,,,2,system|user,1337,647,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,4,algorithm_generation,169,135,304,0,2026-04-27T03:18:40,,,2,system|user,577,625,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,4,code_generation,533,163,696,0,2026-04-27T03:19:14,,,2,system|user,1270,722,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,5,algorithm_generation,169,132,301,0,2026-04-27T03:19:36,,,2,system|user,577,637,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,5,code_generation,533,166,699,0,2026-04-27T03:20:10,,,2,system|user,1286,742,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,6,algorithm_generation,169,151,320,0,2026-04-27T03:20:35,,,2,system|user,577,700,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,6,code_generation,552,169,721,0,2026-04-27T03:21:10,,,2,system|user,1345,740,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,7,algorithm_generation,169,147,316,0,2026-04-27T03:21:35,,,2,system|user,577,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,7,code_generation,548,169,717,0,2026-04-27T03:22:10,,,2,system|user,1344,740,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,8,algorithm_generation,169,147,316,0,2026-04-27T03:22:34,,,2,system|user,577,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,8,code_generation,548,148,696,0,2026-04-27T03:23:06,,,2,system|user,1344,656,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,9,algorithm_generation,169,159,328,0,2026-04-27T03:23:32,,,2,system|user,577,733,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,9,code_generation,552,148,700,0,2026-04-27T03:24:04,,,2,system|user,1345,656,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,10,algorithm_generation,170,147,317,0,2026-04-27T03:24:28,,,2,system|user,578,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,10,code_generation,548,169,717,0,2026-04-27T03:25:03,,,2,system|user,1344,740,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,11,algorithm_generation,170,132,302,0,2026-04-27T03:25:25,,,2,system|user,578,621,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,11,code_generation,533,163,696,0,2026-04-27T03:25:58,,,2,system|user,1270,722,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,12,algorithm_generation,170,147,317,0,2026-04-27T03:26:23,,,2,system|user,578,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,12,code_generation,548,161,709,0,2026-04-27T03:26:56,,,2,system|user,1344,700,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,13,algorithm_generation,170,132,302,0,2026-04-27T03:27:18,,,2,system|user,578,623,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,13,code_generation,533,169,702,0,2026-04-27T03:27:52,,,2,system|user,1272,751,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,14,algorithm_generation,170,135,305,0,2026-04-27T03:28:15,,,2,system|user,578,625,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,14,code_generation,533,163,696,0,2026-04-27T03:28:49,,,2,system|user,1270,744,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,15,algorithm_generation,170,147,317,0,2026-04-27T03:29:13,,,2,system|user,578,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,15,code_generation,548,171,719,0,2026-04-27T03:29:48,,,2,system|user,1344,749,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,16,algorithm_generation,170,147,317,0,2026-04-27T03:30:12,,,2,system|user,578,699,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,16,code_generation,548,169,717,0,2026-04-27T03:30:47,,,2,system|user,1344,740,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,17,algorithm_generation,170,157,327,0,2026-04-27T03:31:13,,,2,system|user,578,730,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""This greedy nod"
+cma_fs_local_llama,20260427_033436,17,code_generation,552,169,721,0,2026-04-27T03:31:47,,,2,system|user,1345,740,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,18,algorithm_generation,170,132,302,0,2026-04-27T03:32:10,,,2,system|user,578,637,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,18,code_generation,533,160,693,0,2026-04-27T03:32:43,,,2,system|user,1286,714,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,19,algorithm_generation,170,130,300,0,2026-04-27T03:33:04,,,2,system|user,578,615,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,19,code_generation,531,166,697,0,2026-04-27T03:33:38,,,2,system|user,1264,742,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+cma_fs_local_llama,20260427_033436,20,algorithm_generation,170,132,302,0,2026-04-27T03:34:00,,,2,system|user,578,623,You are an optimization assistant for TSP. Return ,"```json
+{
+  ""algorithm_overview"": ""A greedy node-s"
+cma_fs_local_llama,20260427_033436,20,code_generation,533,169,702,0,2026-04-27T03:34:35,,,2,system|user,1272,751,You are a Python/numpy coder for TSP node selectio,"```python
+import numpy as np
+
+def select_next_node"
+dual_llm_cycle,20260427_022600,1,agent_generation,566,3583,4149,0,2026-04-27T02:26:17,,,2,system|user,1684,3558,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic_NN_MultiStart"
+dual_llm_cycle,20260427_022600,1,orchestrator_evaluation,928,425,1353,0,2026-04-27T02:26:27,,,2,system|user,3315,1671,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,2,agent_generation,566,7169,7735,0,2026-04-27T02:27:02,,,2,system|user,1684,4170,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest Inser"
+dual_llm_cycle,20260427_022600,2,agent_generation,582,6062,6644,0,2026-04-27T02:27:37,,,2,system|user,1767,2706,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Greedy Insert"
+dual_llm_cycle,20260427_022600,2,orchestrator_evaluation,860,376,1236,0,2026-04-27T02:27:46,,,2,system|user,2956,1533,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""revise"",
+  ""assessment"": ""Produce"
+dual_llm_cycle,20260427_022600,3,agent_generation,566,4374,4940,0,2026-04-27T02:28:19,,,2,system|user,1684,3895,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest-Neigh"
+dual_llm_cycle,20260427_022600,3,orchestrator_evaluation,930,423,1353,0,2026-04-27T02:28:28,,,2,system|user,3298,1642,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,4,agent_generation,566,4405,4971,0,2026-04-27T02:28:53,,,2,system|user,1684,3162,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic NN Seed + 2-o"
+dual_llm_cycle,20260427_022600,4,orchestrator_evaluation,924,432,1356,0,2026-04-27T02:29:02,,,2,system|user,3309,1759,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,5,agent_generation,566,5471,6037,0,2026-04-27T02:29:39,,,2,system|user,1684,3052,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""DeterministicXSort_TwoOpt"","
+dual_llm_cycle,20260427_022600,5,orchestrator_evaluation,927,398,1325,0,2026-04-27T02:29:48,,,2,system|user,3300,1615,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,6,agent_generation,566,5406,5972,0,2026-04-27T02:30:16,,,2,system|user,1684,3392,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest-Neigh"
+dual_llm_cycle,20260427_022600,6,orchestrator_evaluation,909,417,1326,0,2026-04-27T02:30:29,,,2,system|user,3143,1635,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""revise"",
+  ""assessment"": ""Valid a"
+dual_llm_cycle,20260427_022600,7,agent_generation,566,3926,4492,0,2026-04-27T02:30:58,,,2,system|user,1684,3233,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""AngleSort2Opt_Euclidean_TSP"
+dual_llm_cycle,20260427_022600,7,orchestrator_evaluation,996,423,1419,0,2026-04-27T02:31:07,,,2,system|user,3454,1650,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,8,agent_generation,566,3872,4438,0,2026-04-27T02:31:40,,,2,system|user,1684,3437,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest-Neigh"
+dual_llm_cycle,20260427_022600,8,orchestrator_evaluation,939,398,1337,0,2026-04-27T02:31:49,,,2,system|user,3405,1552,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,9,agent_generation,566,4001,4567,0,2026-04-27T02:32:32,,,2,system|user,1684,3144,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest-Neigh"
+dual_llm_cycle,20260427_022600,9,agent_generation,582,4661,5243,0,2026-04-27T02:33:10,,,2,system|user,1767,4128,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Nearest Neigh"
+dual_llm_cycle,20260427_022600,9,orchestrator_evaluation,1021,365,1386,0,2026-04-27T02:33:18,,,2,system|user,3745,1372,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle,20260427_022600,10,agent_generation,566,3580,4146,0,2026-04-27T02:33:55,,,2,system|user,1684,3624,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Neighbor-Inse"
+dual_llm_cycle,20260427_022600,10,orchestrator_evaluation,871,422,1293,0,2026-04-27T02:34:04,,,2,system|user,3069,1730,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept_with_minor_revisions"",
+  """
+dual_llm_cycle_heuristic,20260427_153810,1,agent_generation,716,4180,4896,0,2026-04-27T15:38:43,,,2,system|user,2250,2959,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Lightweight L"
+dual_llm_cycle_heuristic,20260427_153810,1,orchestrator_evaluation,1083,439,1522,0,2026-04-27T15:38:55,,,2,system|user,4127,1811,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle_heuristic,20260427_153810,2,agent_generation,716,3747,4463,0,2026-04-27T15:39:20,,,2,system|user,2250,2750,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Two-step Lookahead Nearest "
+dual_llm_cycle_heuristic,20260427_153810,2,orchestrator_evaluation,1016,432,1448,0,2026-04-27T15:39:29,,,2,system|user,3612,1779,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable_but_not_best"",
+  ""assessme"
+dual_llm_cycle_heuristic,20260427_153810,3,agent_generation,716,3459,4175,0,2026-04-27T15:39:59,,,2,system|user,2250,2898,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic One-Step Look"
+dual_llm_cycle_heuristic,20260427_153810,3,orchestrator_evaluation,1040,456,1496,0,2026-04-27T15:40:09,,,2,system|user,3825,1866,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable_but_not_competitive"",
+  ""a"
+dual_llm_cycle_heuristic,20260427_153810,4,agent_generation,716,3640,4356,0,2026-04-27T15:40:40,,,2,system|user,2250,3068,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""LookaheadNearestNeighbor_Mi"
+dual_llm_cycle_heuristic,20260427_153810,4,orchestrator_evaluation,1083,443,1526,0,2026-04-27T15:40:52,,,2,system|user,4069,1730,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable_but_not_best"",
+  ""assessme"
+dual_llm_cycle_heuristic,20260427_153810,5,agent_generation,716,3318,4034,0,2026-04-27T15:41:12,,,2,system|user,2250,2654,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""DeterministicOneStepLookahe"
+dual_llm_cycle_heuristic,20260427_153810,5,agent_generation,745,2098,2843,0,2026-04-27T15:41:31,,,2,system|user,2408,2503,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""DeterministicNearestNeighbo"
+dual_llm_cycle_heuristic,20260427_153810,5,orchestrator_evaluation,968,424,1392,0,2026-04-27T15:41:42,,,2,system|user,3542,1788,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable"",
+  ""assessment"": ""The det"
+dual_llm_cycle_heuristic,20260427_153810,6,agent_generation,716,4204,4920,0,2026-04-27T15:42:16,,,2,system|user,2250,3100,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic_TwoStep_Score"
+dual_llm_cycle_heuristic,20260427_153810,6,orchestrator_evaluation,1068,429,1497,0,2026-04-27T15:42:28,,,2,system|user,3980,1685,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable"",
+  ""assessment"": ""On eil5"
+dual_llm_cycle_heuristic,20260427_153810,7,agent_generation,716,3341,4057,0,2026-04-27T15:42:55,,,2,system|user,2250,2738,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic NN with Looka"
+dual_llm_cycle_heuristic,20260427_153810,7,orchestrator_evaluation,1077,412,1489,0,2026-04-27T15:43:04,,,2,system|user,3931,1772,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable"",
+  ""assessment"": ""The heu"
+dual_llm_cycle_heuristic,20260427_153810,8,agent_generation,716,3053,3769,0,2026-04-27T15:43:26,,,2,system|user,2250,2436,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""Deterministic Lookahead NN-"
+dual_llm_cycle_heuristic,20260427_153810,8,orchestrator_evaluation,1045,397,1442,0,2026-04-27T15:43:35,,,2,system|user,3862,1578,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable_but_not_competitive"",
+  ""a"
+dual_llm_cycle_heuristic,20260427_153810,9,agent_generation,716,3710,4426,0,2026-04-27T15:44:05,,,2,system|user,2250,2851,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""TwoStepLookahead_ScoreMinim"
+dual_llm_cycle_heuristic,20260427_153810,9,orchestrator_evaluation,1040,431,1471,0,2026-04-27T15:44:15,,,2,system|user,3743,1737,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""accept"",
+  ""assessment"": ""Usable "
+dual_llm_cycle_heuristic,20260427_153810,10,agent_generation,716,3907,4623,0,2026-04-27T15:44:46,,,2,system|user,2250,2967,You are the Agent in a dual-LLM TSP optimization w,"{
+  ""heuristic_name"": ""TwoStepNearestNeighborLooka"
+dual_llm_cycle_heuristic,20260427_153810,10,orchestrator_evaluation,1071,369,1440,0,2026-04-27T15:45:00,,,2,system|user,3763,1436,You are the Orchestrator in a dual-LLM TSP workflo,"{
+  ""decision"": ""usable"",
+  ""assessment"": ""The heu"
+meoh,20260427_025205,,,144,2514,2658,18.880899,2026-04-27T02:41:01,0,I1,2,system|user,508,1329,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,144,3112,3256,27.565473,2026-04-27T02:41:29,0,I1,2,system|user,508,2022,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,396,2224,2620,21.072038,2026-04-27T02:41:50,1,E1,2,system|user,1564,950,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,407,1719,2126,20.704802,2026-04-27T02:42:11,1,E2,2,system|user,1594,724,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,269,1926,2195,18.680321,2026-04-27T02:42:30,1,M1,2,system|user,1042,824,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,265,2237,2502,19.874544,2026-04-27T02:42:50,1,M2,2,system|user,1047,1329,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,391,3214,3605,29.494743,2026-04-27T02:43:19,2,E1,2,system|user,1564,1144,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,395,2172,2567,18.432066,2026-04-27T02:43:38,2,E2,2,system|user,1594,1295,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,264,1919,2183,13.448406,2026-04-27T02:43:51,2,M1,2,system|user,1042,820,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,259,2202,2461,21.336102,2026-04-27T02:44:12,2,M2,2,system|user,1047,836,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,385,1551,1936,19.017992,2026-04-27T02:44:31,3,E1,2,system|user,1564,563,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,389,2782,3171,26.958963,2026-04-27T02:44:58,3,E2,2,system|user,1594,2018,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,258,1488,1746,12.602251,2026-04-27T02:45:11,3,M1,2,system|user,1042,894,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,259,2638,2897,20.555509,2026-04-27T02:45:32,3,M2,2,system|user,1047,863,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,385,2324,2709,24.883641,2026-04-27T02:45:57,4,E1,2,system|user,1564,579,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,389,2270,2659,31.072736,2026-04-27T02:46:28,4,E2,2,system|user,1594,1173,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,258,2036,2294,31.361238,2026-04-27T02:46:59,4,M1,2,system|user,1042,779,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,259,2066,2325,24.048191,2026-04-27T02:47:23,4,M2,2,system|user,1047,1125,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,385,2750,3135,50.626935,2026-04-27T02:48:14,5,E1,2,system|user,1564,1584,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,389,2249,2638,27.679821,2026-04-27T02:48:42,5,E2,2,system|user,1594,1371,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,258,1607,1865,21.344504,2026-04-27T02:49:03,5,M1,2,system|user,1042,1045,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,259,3361,3620,42.495331,2026-04-27T02:49:45,5,M2,2,system|user,1047,1395,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,385,1928,2313,39.70961,2026-04-27T02:50:25,6,E1,2,system|user,1564,1446,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,389,2393,2782,26.577372,2026-04-27T02:50:52,6,E2,2,system|user,1594,1152,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,258,2339,2597,32.522531,2026-04-27T02:51:24,6,M1,2,system|user,1042,942,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"
+meoh,20260427_025205,,,259,3388,3647,41.04176,2026-04-27T02:52:05,6,M2,2,system|user,1047,1189,"You are a Python/TSP expert. Output ONLY complete,","import numpy as np
+
+def select_next_node(current_n"

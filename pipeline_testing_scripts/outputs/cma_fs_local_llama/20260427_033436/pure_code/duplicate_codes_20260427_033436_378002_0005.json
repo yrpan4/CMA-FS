@@ -1,0 +1,339 @@
+{
+  "script": "cma_fs_local_llama",
+  "duplicate_codes": [
+    {
+      "iteration": 3,
+      "algorithm_overview": "This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node based on the distance matrix. It iteratively adds the closest unvisited node to the tour until all nodes are visited.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each unvisited node using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each unvisited node using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 633,
+      "similarity": 0.9598180439727066,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 4,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 708,
+      "similarity": 0.9764542936288089,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 6,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 7,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 8,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 642,
+      "similarity": 0.9533132530120482,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 9,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 642,
+      "similarity": 0.9533132530120482,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 10,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 11,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    valid_nodes = unvisited_nodes[unvisited_nodes != current_node]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 708,
+      "similarity": 0.9764542936288089,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 12,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 686,
+      "similarity": 1.0,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 13,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 737,
+      "similarity": 0.9215017064846417,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 14,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the list of unvisited nodes.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from the list of unvisited nodes\n    unvisited_nodes = np.array(unvisited_nodes)\n    unvisited_mask = unvisited_nodes != current_node\n    filtered_unvisited_nodes = unvisited_nodes[unvisited_mask]\n    \n    # Calculate the distances from the current node to all unvisited nodes\n    distances = distance_matrix[current_node, filtered_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = filtered_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 730,
+      "similarity": 0.8376534788540245,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 15,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node to visit\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 735,
+      "similarity": 0.9655172413793104,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 16,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat the process until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 17,
+      "algorithm_overview": "This greedy node-selection rule for TSP construction selects the nearest unvisited node to the current node at each step. It continues until all nodes have been visited.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat steps 2 to 6 until all nodes have been visited."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Mark the selected node as visited by removing it from the unvisited nodes array.\n6. Set the selected node as the new current node.\n7. Repeat steps 2 to 6 until all nodes have been visited.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.where(unvisited_nodes != current_node)[0]\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes[valid_unvisited_nodes]]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the next node\n    next_node = unvisited_nodes[valid_unvisited_nodes[min_distance_index]]\n    \n    return int(next_node)",
+      "code_length": 726,
+      "similarity": 0.9716713881019831,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 18,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the unvisited nodes to avoid self-distance calculation.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the unvisited nodes list."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter out the current node from the unvisited nodes to avoid self-distance calculation.\n3. Calculate the distances from the current node to all unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the unvisited nodes list.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to all unvisited nodes\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Select the unvisited node with the minimum distance\n    min_distance_index = np.argmin(distances)\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 700,
+      "similarity": 0.9341736694677871,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 19,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the list of unvisited nodes."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the current node to the selected node.\n6. Remove the selected node from the list of unvisited nodes.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the selected node\n    selected_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(selected_node)",
+      "code_length": 728,
+      "similarity": 0.9739010989010989,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 20,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ],
+      "algorithm_steps_for_codegen": "1. Identify the current node.\n2. Filter the unvisited nodes to exclude the current node.\n3. Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.\n4. Select the unvisited node with the minimum distance to the current node.\n5. Update the list of unvisited nodes by removing the selected node.\n6. Set the selected node as the new current node.",
+      "code": "import numpy as np\n\ndef select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if len(unvisited_nodes) == 0:\n        return -1\n    \n    # Filter out the current node from unvisited nodes\n    valid_unvisited_nodes = np.array([node for node in unvisited_nodes if node != current_node])\n    \n    if len(valid_unvisited_nodes) == 0:\n        return -1\n    \n    # Calculate distances from current node to each unvisited node\n    distances = distance_matrix[current_node, valid_unvisited_nodes]\n    \n    # Find the index of the minimum distance\n    min_distance_index = np.argmin(distances)\n    \n    # Get the node with the minimum distance\n    best_node = valid_unvisited_nodes[min_distance_index]\n    \n    return int(best_node)",
+      "code_length": 737,
+      "similarity": 0.9215017064846417,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    }
+  ],
+  "note": "These codes are similar to previously accepted codes and are saved but not used in further processing"
+}

@@ -1,0 +1,10 @@
+{
+  "iteration": 4,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "LookaheadNearestNeighbor_MinimizeOneStep",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic one-step lookahead nearest-neighbor variant\n    if unvisited_nodes.size == 0:\n        return -1\n    best_node = -1\n    best_score = None\n    n = unvisited_nodes.size\n    for idx in range(n):\n        cand = int(unvisited_nodes[idx])\n        dist_cur = float(distance_matrix[int(current_node), cand])\n        if n == 1:\n            lookahead = 0.0\n        else:\n            # Exclude the candidate itself to get the remaining unvisited cities\n            mask = np.ones(n, dtype=bool)\n            mask[idx] = False\n            others = unvisited_nodes[mask]\n            if others.size == 0:\n                lookahead = 0.0\n            else:\n                lookahead = float(np.min(distance_matrix[cand, others]))\n        score = dist_cur + lookahead\n        if best_score is None or score < best_score or (abs(score - best_score) < 1e-12 and cand < best_node):\n            best_score = score\n            best_node = cand\n    return int(best_node)\n"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+CMA-FS local llama execution completed.
+iterations=20
+valid_solutions=3
+duplicates=17
+execution_failures=0

@@ -1,0 +1,186 @@
+{
+  "script": "cma_fs",
+  "duplicate_codes": [
+    {
+      "iteration": 3,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from the current_node, choose the closest node among unvisited_nodes using distance_matrix; update current_node and remove the chosen node from unvisited_nodes.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0:",
+        "next_node = -1",
+        "else:",
+        "dist_candidates = distance_matrix[current_node, unvisited_nodes]",
+        "idx = int(np.argmin(dist_candidates))",
+        "next_node = int(unvisited_nodes[idx])",
+        "mask = np.ones(unvisited_nodes.shape, dtype=bool)",
+        "mask[idx] = False",
+        "unvisited_nodes = unvisited_nodes[mask]",
+        "current_node = next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[current_node, unvisited_nodes]\n5. idx = int(np.argmin(dist_candidates))\n6. next_node = int(unvisited_nodes[idx])\n7. mask = np.ones(unvisited_nodes.shape, dtype=bool)\n8. mask[idx] = False\n9. unvisited_nodes = unvisited_nodes[mask]\n10. current_node = next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])",
+      "code_length": 249,
+      "similarity": 1.0,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 6,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from current_node, select the closest unvisited node using distance_matrix and remove it from unvisited_nodes for the next step.",
+      "algorithm_steps": [
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_pos = int(np.argmin(distances))",
+        "next_node = int(unvisited_nodes[min_pos])",
+        "unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]",
+        "return next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances))\n3. next_node = int(unvisited_nodes[min_pos])\n4. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n5. return next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    alpha = 0.7\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    return next_node",
+      "code_length": 407,
+      "similarity": 0.8246575342465754,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 7,
+      "algorithm_overview": "Greedily select the next node as the nearest unvisited neighbor of the current node, then remove it from the unvisited set and advance.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: next_node = -1",
+        "else: distances = distance_matrix[current_node, unvisited_nodes]",
+        "best_pos = int(np.argmin(distances))",
+        "next_node = int(unvisited_nodes[best_pos])",
+        "unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]",
+        "current_node = next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, unvisited_nodes]\n3. best_pos = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[best_pos])\n5. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n6. current_node = next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[np.argmin(distance_matrix[current_node, unvisited_nodes])])",
+      "code_length": 244,
+      "similarity": 0.9898580121703854,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 8,
+      "algorithm_overview": "Greedy nearest-neighbor node selection for TSP: at each step, pick the unvisited node closest to the current node.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: min_pos = int(np.argmin(distances))",
+        "Step 4: next_node = int(unvisited_nodes[min_pos])",
+        "Step 5: return next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])\n5. Step 5: return next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "code_length": 350,
+      "similarity": 0.912332838038633,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 11,
+      "algorithm_overview": "Greedy TSP construction: pick the closest unvisited node to the current_node using distance_matrix. If all nodes are visited, indicate completion by returning -1.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: next_node = -1",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_index = int(np.argmin(distances))",
+        "next_node = int(unvisited_nodes[min_index])",
+        "return next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_index = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[min_index])\n5. return next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_index = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_index])\n    return next_node",
+      "code_length": 327,
+      "similarity": 0.9876923076923076,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 13,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from the current node, select the closest unvisited node using the distance matrix.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_node, unvisited_nodes]; min_pos = int(np.argmin(distances)); next_node = int(unvisited_nodes[min_pos])"
+      ],
+      "algorithm_steps_for_codegen": "1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_node, unvisited_nodes]; min_pos = int(np.argmin(distances)); next_node = int(unvisited_nodes[min_pos])",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "code_length": 350,
+      "similarity": 0.912332838038633,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 14,
+      "algorithm_overview": "Greedy rule: from the current node, select the nearest unvisited node using the distance matrix.",
+      "algorithm_steps": [
+        "If unvisited_nodes.size == 0: next_node = -1",
+        "distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_index = distances.argmin()",
+        "next_node = unvisited_nodes[min_index]"
+      ],
+      "algorithm_steps_for_codegen": "1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_index = distances.argmin()\n4. next_node = unvisited_nodes[min_index]",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_index = distances.argmin()\n    next_node = unvisited_nodes[min_index]\n    return int(next_node)",
+      "code_length": 320,
+      "similarity": 0.8114630467571644,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 18,
+      "algorithm_overview": "Greedy nearest-neighbor rule: from the current_node, choose the closest unvisited node using distance_matrix and unvisited_nodes.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: min_pos = int(np.argmin(distances))",
+        "Step 4: next_node = int(unvisited_nodes[min_pos])",
+        "Step 5: unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]",
+        "Step 6: current_node = next_node"
+      ],
+      "algorithm_steps_for_codegen": "1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])\n5. Step 5: unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n6. Step 6: current_node = next_node",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        next_node = int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node",
+      "code_length": 391,
+      "similarity": 0.8073170731707318,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 19,
+      "algorithm_overview": "Greedily select the nearest unvisited node from the current_node using distance_matrix; if no unvisited nodes remain, set next_node to -1.",
+      "algorithm_steps": [
+        "Step 1: if unvisited_nodes.size == 0: next_node = -1",
+        "Step 2: else: distances = distance_matrix[current_node, unvisited_nodes]",
+        "Step 3: min_pos = int(np.argmin(distances))",
+        "Step 4: next_node = int(unvisited_nodes[min_pos])"
+      ],
+      "algorithm_steps_for_codegen": "1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: else: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "code_length": 350,
+      "similarity": 0.912332838038633,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    },
+    {
+      "iteration": 20,
+      "algorithm_overview": "Greedy nearest-unvisited-node selection: pick the unvisited node with minimum distance from current_node.",
+      "algorithm_steps": [
+        "if unvisited_nodes.size == 0: next_node = -1",
+        "else: distances = distance_matrix[current_node, unvisited_nodes]",
+        "min_pos = int(np.argmin(distances))",
+        "next_node = int(unvisited_nodes[min_pos])"
+      ],
+      "algorithm_steps_for_codegen": "1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, unvisited_nodes]\n3. min_pos = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[min_pos])",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    alpha = 0.7\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return int(next_node)\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    return int(next_node)",
+      "code_length": 379,
+      "similarity": 0.8603988603988604,
+      "gap_pct": 3.5,
+      "existing_gap": 3.5,
+      "is_valid": true
+    }
+  ],
+  "note": "These codes are similar to previously accepted codes and are saved but not used in further processing"
+}

@@ -1,0 +1,55 @@
+{
+  "script": "cma_fs",
+  "codes": [
+    {
+      "iteration": 1,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    next_node = int(np.min(unvisited_nodes[distance_matrix[current_node, unvisited_nodes] == float(np.min(distance_matrix[current_node, unvisited_nodes]))]))\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node"
+    },
+    {
+      "iteration": 2,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])"
+    },
+    {
+      "iteration": 4,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_idx = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_idx])\n    return next_node"
+    },
+    {
+      "iteration": 5,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    dist_vec = distance_matrix[current_node, unvisited_nodes]\n    if dist_vec.size == 0:\n        return -1\n    min_pos = int(np.argmin(dist_vec))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node"
+    },
+    {
+      "iteration": 9,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return int(next_node)\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = np.delete(unvisited_nodes, min_pos)\n    current_node = next_node\n    return next_node"
+    },
+    {
+      "iteration": 10,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        best_dist = float(np.min(distances))\n        min_mask = distances == best_dist\n        best_candidates = unvisited_nodes[min_mask]\n        next_node = int(np.min(best_candidates))\n    return next_node"
+    },
+    {
+      "iteration": 12,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        min_pos = distance_matrix[current_node, unvisited_nodes].argmin()\n        next_node = unvisited_nodes[min_pos]\n        next_node = int(next_node)\n    return next_node"
+    },
+    {
+      "iteration": 15,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return next_node\n    idx_min = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\n    next_node = int(unvisited_nodes[idx_min])\n    return next_node"
+    },
+    {
+      "iteration": 16,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        best_idx = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\n        next_node = int(unvisited_nodes[best_idx])\n        unvisited_nodes = np.delete(unvisited_nodes, best_idx)\n    return int(next_node)"
+    },
+    {
+      "iteration": 17,
+      "operator": "CMS-FS",
+      "code": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_dist = distances.min()\n        candidates = unvisited_nodes[distances == min_dist]\n        next_node = int(candidates.min())\n    return next_node"
+    }
+  ]
+}

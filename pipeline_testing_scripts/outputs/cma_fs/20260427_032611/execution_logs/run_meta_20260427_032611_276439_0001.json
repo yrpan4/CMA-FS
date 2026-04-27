@@ -1,0 +1,14 @@
+{
+  "script": "cma_fs",
+  "run_timestamp": "20260427_032611",
+  "categories": {
+    "execution_logs": "执行日志",
+    "algorithms": "算法",
+    "pure_code": "纯代码",
+    "solver_data": "代码求解结果数据",
+    "prompt_interactions": "prompt交互",
+    "evaluations": "评估记录",
+    "plot_data": "绘图数据"
+  },
+  "note": "暂不直接出图，仅保存绘图所需数据"
+}

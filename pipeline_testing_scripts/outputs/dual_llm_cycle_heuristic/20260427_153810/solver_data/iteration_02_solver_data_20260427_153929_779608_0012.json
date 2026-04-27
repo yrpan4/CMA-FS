@@ -1,0 +1,512 @@
+{
+  "iteration": 2,
+  "status": "success",
+  "iteration_total_time_s": 34.508006,
+  "benchmark_suite": [
+    {
+      "name": "eil51",
+      "n": 51,
+      "points": [
+        [
+          37.0,
+          52.0
+        ],
+        [
+          49.0,
+          49.0
+        ],
+        [
+          52.0,
+          64.0
+        ],
+        [
+          20.0,
+          26.0
+        ],
+        [
+          40.0,
+          30.0
+        ],
+        [
+          21.0,
+          47.0
+        ],
+        [
+          17.0,
+          63.0
+        ],
+        [
+          31.0,
+          62.0
+        ],
+        [
+          52.0,
+          33.0
+        ],
+        [
+          51.0,
+          21.0
+        ],
+        [
+          42.0,
+          41.0
+        ],
+        [
+          31.0,
+          32.0
+        ],
+        [
+          5.0,
+          25.0
+        ],
+        [
+          12.0,
+          42.0
+        ],
+        [
+          36.0,
+          16.0
+        ],
+        [
+          52.0,
+          41.0
+        ],
+        [
+          27.0,
+          23.0
+        ],
+        [
+          17.0,
+          33.0
+        ],
+        [
+          13.0,
+          13.0
+        ],
+        [
+          57.0,
+          58.0
+        ],
+        [
+          62.0,
+          42.0
+        ],
+        [
+          42.0,
+          57.0
+        ],
+        [
+          16.0,
+          57.0
+        ],
+        [
+          8.0,
+          52.0
+        ],
+        [
+          7.0,
+          38.0
+        ],
+        [
+          27.0,
+          68.0
+        ],
+        [
+          30.0,
+          48.0
+        ],
+        [
+          43.0,
+          67.0
+        ],
+        [
+          58.0,
+          48.0
+        ],
+        [
+          58.0,
+          27.0
+        ],
+        [
+          37.0,
+          69.0
+        ],
+        [
+          38.0,
+          46.0
+        ],
+        [
+          46.0,
+          10.0
+        ],
+        [
+          61.0,
+          33.0
+        ],
+        [
+          62.0,
+          63.0
+        ],
+        [
+          63.0,
+          69.0
+        ],
+        [
+          32.0,
+          22.0
+        ],
+        [
+          45.0,
+          35.0
+        ],
+        [
+          59.0,
+          15.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          10.0,
+          17.0
+        ],
+        [
+          21.0,
+          10.0
+        ],
+        [
+          5.0,
+          64.0
+        ],
+        [
+          30.0,
+          15.0
+        ],
+        [
+          39.0,
+          10.0
+        ],
+        [
+          32.0,
+          39.0
+        ],
+        [
+          25.0,
+          32.0
+        ],
+        [
+          25.0,
+          55.0
+        ],
+        [
+          48.0,
+          28.0
+        ],
+        [
+          56.0,
+          37.0
+        ],
+        [
+          30.0,
+          40.0
+        ]
+      ],
+      "optimal_length": 426.0,
+      "baseline_nn_length": 513.610007,
+      "baseline_nn_gap_pct": 20.565729,
+      "baseline_fi_length": 447.542516,
+      "baseline_fi_gap_pct": 5.056929,
+      "baseline_best_length": 447.542516,
+      "baseline_best_gap_pct": 5.056929
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "feedback_in": "",
+      "agent_raw": "{\n  \"heuristic_name\": \"Two-step Lookahead Nearest with Min-Neighbor Tie-break\",\n  \"algorithm_overview\": \"Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.\",\n  \"algorithm_steps\": \"1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score; in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int.\",\n  \"design_rationale\": \"A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.\",\n  \"expected_behavior\": \"Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\\n    unv = unvisited_nodes\\n    n = int(unv.size)\\n    if n == 0:\\n        return -1\\n    best_node = int(unv[0])\\n    best_score = float('inf')\\n    for i in range(n):\\n        cand = int(unv[i])\\n        d1 = float(distance_matrix[current_node, cand])\\n        # If there are other unvisited besides cand, include a 2nd-hop term\\n        if n == 1:\\n            score = d1\\n        els[REDACTED_PATH]            # compute minimum distance from cand to any other unvisited city (excluding cand)\\n            min_d2 = None\\n            for j in range(n):\\n                if j == [REDACTED_PATH]                    continue\\n                other = int(unv[j])\\n                d2 = float(distance_matrix[cand, other])\\n                if (min_d2 is None) or (d2 < min_d2):\\n                    min_d2 = d2\\n            if min_d2 is Non[REDACTED_PATH]                score = d1\\n            els[REDACTED_PATH]                score = d1 + min_d2\\n        if score < best_scor[REDACTED_PATH]            best_score = score\\n            best_node = cand\\n    return best_node\\n\"\n}",
+      "proposal": {
+        "heuristic_name": "Two-step Lookahead Nearest with Min-Neighbor Tie-break",
+        "algorithm_overview": "Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.",
+        "algorithm_steps": [
+          "1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score",
+          "in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int."
+        ],
+        "design_rationale": "A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.",
+        "expected_behavior": "Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state.",
+        "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\n    unv = unvisited_nodes\n    n = int(unv.size)\n    if n == 0:\n        return -1\n    best_node = int(unv[0])\n    best_score = float('inf')\n    for i in range(n):\n        cand = int(unv[i])\n        d1 = float(distance_matrix[current_node, cand])\n        # If there are other unvisited besides cand, include a 2nd-hop term\n        if n == 1:\n            score = d1\n        else:\n            # compute minimum distance from cand to any other unvisited city (excluding cand)\n            min_d2 = None\n            for j in range(n):\n                if j == i:\n                    continue\n                other = int(unv[j])\n                d2 = float(distance_matrix[cand, other])\n                if (min_d2 is None) or (d2 < min_d2):\n                    min_d2 = d2\n            if min_d2 is None:\n                score = d1\n            else:\n                score = d1 + min_d2\n        if score < best_score:\n            best_score = score\n            best_node = cand\n    return best_node\n",
+        "raw_response": "{\n  \"heuristic_name\": \"Two-step Lookahead Nearest with Min-Neighbor Tie-break\",\n  \"algorithm_overview\": \"Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.\",\n  \"algorithm_steps\": \"1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score; in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int.\",\n  \"design_rationale\": \"A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.\",\n  \"expected_behavior\": \"Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\\n    unv = unvisited_nodes\\n    n = int(unv.size)\\n    if n == 0:\\n        return -1\\n    best_node = int(unv[0])\\n    best_score = float('inf')\\n    for i in range(n):\\n        cand = int(unv[i])\\n        d1 = float(distance_matrix[current_node, cand])\\n        # If there are other unvisited besides cand, include a 2nd-hop term\\n        if n == 1:\\n            score = d1\\n        els[REDACTED_PATH]            # compute minimum distance from cand to any other unvisited city (excluding cand)\\n            min_d2 = None\\n            for j in range(n):\\n                if j == [REDACTED_PATH]                    continue\\n                other = int(unv[j])\\n                d2 = float(distance_matrix[cand, other])\\n                if (min_d2 is None) or (d2 < min_d2):\\n                    min_d2 = d2\\n            if min_d2 is Non[REDACTED_PATH]                score = d1\\n            els[REDACTED_PATH]                score = d1 + min_d2\\n        if score < best_scor[REDACTED_PATH]            best_score = score\\n            best_node = cand\\n    return best_node\\n\"\n}"
+      },
+      "validation": {
+        "is_valid": true,
+        "errors": []
+      },
+      "execution": {
+        "status": "ok",
+        "returned": {
+          "title": "eil51_generated_heuristic_eval",
+          "status": "ok",
+          "summary": {
+            "case_count": 1,
+            "valid_case_count": 1,
+            "baseline_not_worse_count": 0,
+            "avg_gap_pct": 6.519356,
+            "max_gap_pct": 6.519356,
+            "avg_vs_best_baseline_delta_pct": -1.392033,
+            "total_runtime_sec": 0.005764,
+            "used_2opt": true
+          },
+          "cases": [
+            {
+              "name": "eil51",
+              "n": 51,
+              "optimal_length": 426.0,
+              "baseline_nn_length": 513.610007,
+              "baseline_fi_length": 447.542516,
+              "baseline_best_length": 447.542516,
+              "heuristic_length": 453.772456,
+              "gap_pct": 6.519356,
+              "vs_best_baseline_delta_pct": -1.392033,
+              "runtime_sec": 0.005764,
+              "tour": [
+                0,
+                21,
+                1,
+                10,
+                37,
+                4,
+                36,
+                16,
+                3,
+                12,
+                40,
+                39,
+                18,
+                41,
+                43,
+                14,
+                44,
+                32,
+                38,
+                9,
+                48,
+                8,
+                15,
+                49,
+                29,
+                33,
+                20,
+                28,
+                19,
+                34,
+                35,
+                2,
+                27,
+                30,
+                25,
+                6,
+                42,
+                23,
+                13,
+                24,
+                17,
+                46,
+                11,
+                45,
+                50,
+                31,
+                26,
+                5,
+                22,
+                47,
+                7
+              ],
+              "used_2opt": true
+            }
+          ]
+        },
+        "stdout": "",
+        "error": "",
+        "traceback_text": ""
+      },
+      "orchestrator_raw": "{\n  \"decision\": \"usable_but_not_best\",\n  \"assessment\": \"The heuristic is valid, deterministic, and fast, producing a 2-opt refined tour length 453.772 on eil51 (6.52% above the 426 optimum). It improves substantially over Nearest Neighbor (513.61) but is worse than the best baseline (First Insertion at 447.543) by about 1.39%. So it is usable, but not competitive with the strongest provided baseline on this instance.\",\n  \"strengths\": [\n    \"Deterministic and simple to implement (no external state, no randomness).\",\n    \"Very low runtime overhead; O(|U|^2) but fine for n=51.\",\n    \"Better than plain Nearest Neighbor on eil51 after 2-opt.\"\n  ],\n  \"weaknesses\": [\n    \"Underperforms First Insertion baseline on eil51 (453.77 vs 447.54).\",\n    \"Lookahead term uses min-neighbor only, which can be too myopic and doesn’t account for global structure or edge-crossing risk.\",\n    \"Tie-breaking by iteration order is arbitrary and may lock in suboptimal early choices.\"\n  ],\n  \"feedback_for_agent\": [\n    \"Replace the min-neighbor lookahead with a stronger continuation estimate (e.g., add both nearest and 2nd-nearest from candidate, or use average of k-nearest) to reduce myopia.\",\n    \"Add a deterministic tie-break that prefers candidates with smaller 2nd-nearest (or lower local dispersion) rather than first-encountered.\",\n    \"Consider a cheap “avoid creating a leaf” penalty: discourage moves where the candidate has very few close remaining neighbors (e.g., nearest distance >> median).\"\n  ],\n  \"next_focus\": \"Improve the scoring function beyond min-neighbor: use k-nearest continuation (k=2 or 3) plus a deterministic tie-break based on candidate’s local neighbor structure, aiming to beat the 447.54 baseline on eil51 while keeping determinism and similar runtime.\"\n}",
+      "orchestrator": {
+        "decision": "usable_but_not_best",
+        "assessment": "The heuristic is valid, deterministic, and fast, producing a 2-opt refined tour length 453.772 on eil51 (6.52% above the 426 optimum). It improves substantially over Nearest Neighbor (513.61) but is worse than the best baseline (First Insertion at 447.543) by about 1.39%. So it is usable, but not competitive with the strongest provided baseline on this instance.",
+        "strengths": [
+          "Deterministic and simple to implement (no external state, no randomness).",
+          "Very low runtime overhead; O(|U|^2) but fine for n=51.",
+          "Better than plain Nearest Neighbor on eil51 after 2-opt."
+        ],
+        "weaknesses": [
+          "Underperforms First Insertion baseline on eil51 (453.77 vs 447.54).",
+          "Lookahead term uses min-neighbor only, which can be too myopic and doesn’t account for global structure or edge-crossing risk.",
+          "Tie-breaking by iteration order is arbitrary and may lock in suboptimal early choices."
+        ],
+        "feedback_for_agent": [
+          "Replace the min-neighbor lookahead with a stronger continuation estimate (e.g., add both nearest and 2nd-nearest from candidate, or use average of k-nearest) to reduce myopia.",
+          "Add a deterministic tie-break that prefers candidates with smaller 2nd-nearest (or lower local dispersion) rather than first-encountered.",
+          "Consider a cheap “avoid creating a leaf” penalty: discourage moves where the candidate has very few close remaining neighbors (e.g., nearest distance >> median)."
+        ],
+        "next_focus": "Improve the scoring function beyond min-neighbor: use k-nearest continuation (k=2 or 3) plus a deterministic tie-break based on candidate’s local neighbor structure, aiming to beat the 447.54 baseline on eil51 while keeping determinism and similar runtime."
+      }
+    }
+  ],
+  "final_proposal": {
+    "heuristic_name": "Two-step Lookahead Nearest with Min-Neighbor Tie-break",
+    "algorithm_overview": "Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.",
+    "algorithm_steps": [
+      "1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score",
+      "in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int."
+    ],
+    "design_rationale": "A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.",
+    "expected_behavior": "Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state.",
+    "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\n    unv = unvisited_nodes\n    n = int(unv.size)\n    if n == 0:\n        return -1\n    best_node = int(unv[0])\n    best_score = float('inf')\n    for i in range(n):\n        cand = int(unv[i])\n        d1 = float(distance_matrix[current_node, cand])\n        # If there are other unvisited besides cand, include a 2nd-hop term\n        if n == 1:\n            score = d1\n        else:\n            # compute minimum distance from cand to any other unvisited city (excluding cand)\n            min_d2 = None\n            for j in range(n):\n                if j == i:\n                    continue\n                other = int(unv[j])\n                d2 = float(distance_matrix[cand, other])\n                if (min_d2 is None) or (d2 < min_d2):\n                    min_d2 = d2\n            if min_d2 is None:\n                score = d1\n            else:\n                score = d1 + min_d2\n        if score < best_score:\n            best_score = score\n            best_node = cand\n    return best_node\n",
+    "raw_response": "{\n  \"heuristic_name\": \"Two-step Lookahead Nearest with Min-Neighbor Tie-break\",\n  \"algorithm_overview\": \"Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.\",\n  \"algorithm_steps\": \"1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score; in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int.\",\n  \"design_rationale\": \"A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.\",\n  \"expected_behavior\": \"Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state.\",\n  \"code\": \"def select_next_node(current_node, unvisited_nodes, distance_matrix):\\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\\n    unv = unvisited_nodes\\n    n = int(unv.size)\\n    if n == 0:\\n        return -1\\n    best_node = int(unv[0])\\n    best_score = float('inf')\\n    for i in range(n):\\n        cand = int(unv[i])\\n        d1 = float(distance_matrix[current_node, cand])\\n        # If there are other unvisited besides cand, include a 2nd-hop term\\n        if n == 1:\\n            score = d1\\n        els[REDACTED_PATH]            # compute minimum distance from cand to any other unvisited city (excluding cand)\\n            min_d2 = None\\n            for j in range(n):\\n                if j == [REDACTED_PATH]                    continue\\n                other = int(unv[j])\\n                d2 = float(distance_matrix[cand, other])\\n                if (min_d2 is None) or (d2 < min_d2):\\n                    min_d2 = d2\\n            if min_d2 is Non[REDACTED_PATH]                score = d1\\n            els[REDACTED_PATH]                score = d1 + min_d2\\n        if score < best_scor[REDACTED_PATH]            best_score = score\\n            best_node = cand\\n    return best_node\\n\"\n}"
+  },
+  "final_validation": {
+    "is_valid": true,
+    "errors": []
+  },
+  "final_execution": {
+    "status": "ok",
+    "returned": {
+      "title": "eil51_generated_heuristic_eval",
+      "status": "ok",
+      "summary": {
+        "case_count": 1,
+        "valid_case_count": 1,
+        "baseline_not_worse_count": 0,
+        "avg_gap_pct": 6.519356,
+        "max_gap_pct": 6.519356,
+        "avg_vs_best_baseline_delta_pct": -1.392033,
+        "total_runtime_sec": 0.005764,
+        "used_2opt": true
+      },
+      "cases": [
+        {
+          "name": "eil51",
+          "n": 51,
+          "optimal_length": 426.0,
+          "baseline_nn_length": 513.610007,
+          "baseline_fi_length": 447.542516,
+          "baseline_best_length": 447.542516,
+          "heuristic_length": 453.772456,
+          "gap_pct": 6.519356,
+          "vs_best_baseline_delta_pct": -1.392033,
+          "runtime_sec": 0.005764,
+          "tour": [
+            0,
+            21,
+            1,
+            10,
+            37,
+            4,
+            36,
+            16,
+            3,
+            12,
+            40,
+            39,
+            18,
+            41,
+            43,
+            14,
+            44,
+            32,
+            38,
+            9,
+            48,
+            8,
+            15,
+            49,
+            29,
+            33,
+            20,
+            28,
+            19,
+            34,
+            35,
+            2,
+            27,
+            30,
+            25,
+            6,
+            42,
+            23,
+            13,
+            24,
+            17,
+            46,
+            11,
+            45,
+            50,
+            31,
+            26,
+            5,
+            22,
+            47,
+            7
+          ],
+          "used_2opt": true
+        }
+      ]
+    },
+    "stdout": "",
+    "error": "",
+    "traceback_text": ""
+  },
+  "orchestrator": {
+    "decision": "usable_but_not_best",
+    "assessment": "The heuristic is valid, deterministic, and fast, producing a 2-opt refined tour length 453.772 on eil51 (6.52% above the 426 optimum). It improves substantially over Nearest Neighbor (513.61) but is worse than the best baseline (First Insertion at 447.543) by about 1.39%. So it is usable, but not competitive with the strongest provided baseline on this instance.",
+    "strengths": [
+      "Deterministic and simple to implement (no external state, no randomness).",
+      "Very low runtime overhead; O(|U|^2) but fine for n=51.",
+      "Better than plain Nearest Neighbor on eil51 after 2-opt."
+    ],
+    "weaknesses": [
+      "Underperforms First Insertion baseline on eil51 (453.77 vs 447.54).",
+      "Lookahead term uses min-neighbor only, which can be too myopic and doesn’t account for global structure or edge-crossing risk.",
+      "Tie-breaking by iteration order is arbitrary and may lock in suboptimal early choices."
+    ],
+    "feedback_for_agent": [
+      "Replace the min-neighbor lookahead with a stronger continuation estimate (e.g., add both nearest and 2nd-nearest from candidate, or use average of k-nearest) to reduce myopia.",
+      "Add a deterministic tie-break that prefers candidates with smaller 2nd-nearest (or lower local dispersion) rather than first-encountered.",
+      "Consider a cheap “avoid creating a leaf” penalty: discourage moves where the candidate has very few close remaining neighbors (e.g., nearest distance >> median)."
+    ],
+    "next_focus": "Improve the scoring function beyond min-neighbor: use k-nearest continuation (k=2 or 3) plus a deterministic tie-break based on candidate’s local neighbor structure, aiming to beat the 447.54 baseline on eil51 while keeping determinism and similar runtime."
+  },
+  "evaluation_metrics": {
+    "distance_to_optimal_pct": 6.519356,
+    "token_usage_per_dialog": [
+      {
+        "role": "agent",
+        "stage": "agent_generation",
+        "iteration": 2,
+        "attempt": 1,
+        "prompt_tokens": 716,
+        "completion_tokens": 3747,
+        "total_tokens": 4463,
+        "ts": "2026-04-27T15:39:20"
+      },
+      {
+        "role": "orchestrator",
+        "stage": "orchestrator_evaluation",
+        "iteration": 2,
+        "attempt": 1,
+        "prompt_tokens": 1016,
+        "completion_tokens": 432,
+        "total_tokens": 1448,
+        "ts": "2026-04-27T15:39:29"
+      }
+    ],
+    "token_usage_per_iteration_total": 5911,
+    "iteration_total_time_s": 34.508006,
+    "algorithm_reproducibility": 1.0,
+    "code_conciseness": 0.00083403,
+    "duplicate_reject_rate": 0.0,
+    "execution_failure_rate": 0.0,
+    "use_2opt": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "script": "cma_fs_local_llama",
+  "algorithms": [
+    {
+      "iteration": 1,
+      "algorithm_overview": "A greedy node-selection rule for the Traveling Salesman Problem (TSP) construction that selects the nearest unvisited node to the current node.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the list of unvisited nodes.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the list of unvisited nodes by removing the selected node.",
+        "Set the selected node as the new current node."
+      ]
+    },
+    {
+      "iteration": 2,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter the unvisited nodes to exclude the current node.",
+        "Calculate the distances from the current node to each of the unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Mark the selected node as visited by removing it from the unvisited nodes array.",
+        "Set the selected node as the new current node.",
+        "Repeat the process until all nodes have been visited."
+      ]
+    },
+    {
+      "iteration": 5,
+      "algorithm_overview": "A greedy node-selection rule for TSP construction that selects the nearest unvisited node to the current node based on the distance matrix.",
+      "algorithm_steps": [
+        "Identify the current node.",
+        "Filter out the current node from the unvisited nodes to avoid self-distance calculation.",
+        "Calculate the distances from the current node to all unvisited nodes using the distance matrix.",
+        "Select the unvisited node with the minimum distance to the current node.",
+        "Update the current node to the selected node.",
+        "Remove the selected node from the unvisited nodes list."
+      ]
+    }
+  ]
+}

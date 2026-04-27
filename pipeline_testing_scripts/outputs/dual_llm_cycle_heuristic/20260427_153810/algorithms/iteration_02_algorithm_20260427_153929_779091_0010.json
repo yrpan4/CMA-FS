@@ -1,0 +1,10 @@
+{
+  "heuristic_name": "Two-step Lookahead Nearest with Min-Neighbor Tie-break",
+  "algorithm_overview": "Deterministic 2-step lookahead heuristic for next-city selection in a greedy TSP constructor. For each candidate city in unvisited, compute d(current,c) + min d(c, other) where other runs over remaining unvisited cities except c. Pick candidate with smallest sum; ties resolved by first encountered due to deterministic iteration order.",
+  "algorithm_steps": [
+    "1) If no unvisited nodes, return -1. 2) For each candidate c in unvisited, compute d1 = distance(current_node, c). 3) If there are other unvisited cities besides c, compute d2 = min distance from c to any other unvisited city. 4) score = d1 + d2 (or d1 if there is no other unvisited). 5) Choose candidate with minimal score",
+    "in case of ties, the first encountered (deterministic). 6) Return the selected candidate as int."
+  ],
+  "design_rationale": "A compact deterministic 2-step lookahead that guides greedy selection by balancing immediate travel cost with potential future connectivity. Using a min-distance lookahead helps avoid late detours and reduces risk of creating isolated clusters. Tie-breaking follows input order for determinism. No randomness or I/O.",
+  "expected_behavior": "Given current_node and a non-empty set of unvisited_nodes, the function returns the next node id that minimizes the 2-step lookahead score. If unvisited_nodes is empty, returns -1. The function is deterministic and independent of external state."
+}

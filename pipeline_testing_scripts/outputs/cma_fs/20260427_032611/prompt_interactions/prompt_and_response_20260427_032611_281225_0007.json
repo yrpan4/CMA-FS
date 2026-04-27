@@ -1,0 +1,1327 @@
+{
+  "script": "cma_fs",
+  "interactions": [
+    {
+      "stage": "algorithm_generation",
+      "iteration": 1,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #1."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: at each step, select the unvisited node closest to the current node, break ties by the smallest node id, then remove it from unvisited and update the current node.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0: return\",\n    \"distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_dist = float(np.min(distances))\",\n    \"candidates = unvisited_nodes[distances == min_dist]\",\n    \"next_node = int(np.min(candidates))\",\n    \"unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\",\n    \"current_node = next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 1,
+        "prompt_tokens": 171,
+        "completion_tokens": 2272,
+        "total_tokens": 2443,
+        "dialog_elapsed_sec": 39.055502,
+        "ts": "2026-04-27T03:13:10"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 1,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: return\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_dist = float(np.min(distances))\n4. candidates = unvisited_nodes[distances == min_dist]\n5. next_node = int(np.min(candidates))\n6. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n7. current_node = next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    next_node = int(np.min(unvisited_nodes[distance_matrix[current_node, unvisited_nodes] == float(np.min(distance_matrix[current_node, unvisited_nodes]))]))\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 1,
+        "prompt_tokens": 376,
+        "completion_tokens": 3567,
+        "total_tokens": 3943,
+        "dialog_elapsed_sec": 44.674449,
+        "ts": "2026-04-27T03:13:55"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 2,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #2."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy TSP construction: from the current node, repeatedly pick the closest unvisited node, remove it from the unvisited set, and move to that node until all nodes are visited.\",\n  \"algorithm_steps\": [\n    \"while unvisited_nodes.size > 0:\",\n    \"    distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"    best_pos = int(np.argmin(distances))  # nearest unvisited node; ties resolved by the first occurrence\",\n    \"    next_node = int(unvisited_nodes[best_pos])\",\n    \"    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\",\n    \"    current_node = next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 2,
+        "prompt_tokens": 171,
+        "completion_tokens": 2400,
+        "total_tokens": 2571,
+        "dialog_elapsed_sec": 21.712004,
+        "ts": "2026-04-27T03:14:16"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 2,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. while unvisited_nodes.size > 0:\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. best_pos = int(np.argmin(distances))  # nearest unvisited node; ties resolved by the first occurrence\n4. next_node = int(unvisited_nodes[best_pos])\n5. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n6. current_node = next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 2,
+        "prompt_tokens": 377,
+        "completion_tokens": 3461,
+        "total_tokens": 3838,
+        "dialog_elapsed_sec": 32.940976,
+        "ts": "2026-04-27T03:14:49"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 3,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Generation #3."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: from the current_node, choose the closest node among unvisited_nodes using distance_matrix; update current_node and remove the chosen node from unvisited_nodes.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0:\",\n    \"    next_node = -1\",\n    \"else:\",\n    \"    dist_candidates = distance_matrix[current_node, unvisited_nodes]\",\n    \"    idx = int(np.argmin(dist_candidates))\",\n    \"    next_node = int(unvisited_nodes[idx])\",\n    \"    mask = np.ones(unvisited_nodes.shape, dtype=bool)\",\n    \"    mask[idx] = False\",\n    \"    unvisited_nodes = unvisited_nodes[mask]\",\n    \"    current_node = next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 3,
+        "prompt_tokens": 171,
+        "completion_tokens": 3888,
+        "total_tokens": 4059,
+        "dialog_elapsed_sec": 37.446308,
+        "ts": "2026-04-27T03:15:27"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 3,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[current_node, unvisited_nodes]\n5. idx = int(np.argmin(dist_candidates))\n6. next_node = int(unvisited_nodes[idx])\n7. mask = np.ones(unvisited_nodes.shape, dtype=bool)\n8. mask[idx] = False\n9. unvisited_nodes = unvisited_nodes[mask]\n10. current_node = next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 3,
+        "prompt_tokens": 391,
+        "completion_tokens": 3717,
+        "total_tokens": 4108,
+        "dialog_elapsed_sec": 36.300892,
+        "ts": "2026-04-27T03:16:03"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[cur  Generation #4."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-unvisited node selection for TSP: from the current_node, choose the closest unvisited node using distance_matrix; if none remain, return -1.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\n    \"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: min_idx = int(np.argmin(distances))\",\n    \"Step 4: next_node = int(unvisited_nodes[min_idx])\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 4,
+        "prompt_tokens": 213,
+        "completion_tokens": 2245,
+        "total_tokens": 2458,
+        "dialog_elapsed_sec": 22.593621,
+        "ts": "2026-04-27T03:16:26"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_idx = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_idx])\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_idx = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_idx])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 4,
+        "prompt_tokens": 359,
+        "completion_tokens": 919,
+        "total_tokens": 1278,
+        "dialog_elapsed_sec": 8.66094,
+        "ts": "2026-04-27T03:16:34"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 5,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[cur  Generation #5."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: from the current_node, select the closest unvisited node using distance_matrix; in case of ties, pick the earliest node in unvisited_nodes.\",\n  \"algorithm_steps\": [\n    \"dist_vec = distance_matrix[current_node, unvisited_nodes]  # distances to all unvisited nodes\",\n    \"if dist_vec.size == 0:\",\n    \"    next_node = -1  # no unvisited nodes remaining\",\n    \"else:\",\n    \"    min_pos = int(np.argmin(dist_vec))  # index in unvisited_nodes of nearest node\",\n    \"    next_node = int(unvisited_nodes[min_pos])  # actual node id to visit next\",\n    \"unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]  # remove chosen node from unvisited list\",\n    \"current_node = next_node  # advance current position to the chosen node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 5,
+        "prompt_tokens": 213,
+        "completion_tokens": 3726,
+        "total_tokens": 3939,
+        "dialog_elapsed_sec": 33.745226,
+        "ts": "2026-04-27T03:17:08"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 5,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. dist_vec = distance_matrix[current_node, unvisited_nodes]  # distances to all unvisited nodes\n2. if dist_vec.size == 0:\n3. next_node = -1  # no unvisited nodes remaining\n4. else:\n5. min_pos = int(np.argmin(dist_vec))  # index in unvisited_nodes of nearest node\n6. next_node = int(unvisited_nodes[min_pos])  # actual node id to visit next\n7. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]  # remove chosen node from unvisited list\n8. current_node = next_node  # advance current position to the chosen node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    dist_vec = distance_matrix[current_node, unvisited_nodes]\n    if dist_vec.size == 0:\n        return -1\n    min_pos = int(np.argmin(dist_vec))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 5,
+        "prompt_tokens": 429,
+        "completion_tokens": 1917,
+        "total_tokens": 2346,
+        "dialog_elapsed_sec": 15.496712,
+        "ts": "2026-04-27T03:17:23"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 6,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[cur  Generation #6."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: from current_node, select the closest unvisited node using distance_matrix and remove it from unvisited_nodes for the next step.\",\n  \"algorithm_steps\": [\n    \"distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_pos = int(np.argmin(distances))\",\n    \"next_node = int(unvisited_nodes[min_pos])\",\n    \"unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\",\n    \"return next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 6,
+        "prompt_tokens": 213,
+        "completion_tokens": 2362,
+        "total_tokens": 2575,
+        "dialog_elapsed_sec": 20.423844,
+        "ts": "2026-04-27T03:17:44"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 6,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances))\n3. next_node = int(unvisited_nodes[min_pos])\n4. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n5. return next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    alpha = 0.7\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 6,
+        "prompt_tokens": 349,
+        "completion_tokens": 2031,
+        "total_tokens": 2380,
+        "dialog_elapsed_sec": 14.034451,
+        "ts": "2026-04-27T03:17:58"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 7,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[cur 2. 1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances))  Generation #7."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedily select the next node as the nearest unvisited neighbor of the current node, then remove it from the unvisited set and advance.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0: next_node = -1\",\n    \"else: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"best_pos = int(np.argmin(distances))\",\n    \"next_node = int(unvisited_nodes[best_pos])\",\n    \"unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\",\n    \"current_node = next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 7,
+        "prompt_tokens": 242,
+        "completion_tokens": 2700,
+        "total_tokens": 2942,
+        "dialog_elapsed_sec": 17.764271,
+        "ts": "2026-04-27T03:18:16"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 7,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, unvisited_nodes]\n3. best_pos = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[best_pos])\n5. unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n6. current_node = next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    return int(unvisited_nodes[np.argmin(distance_matrix[current_node, unvisited_nodes])])",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 7,
+        "prompt_tokens": 371,
+        "completion_tokens": 2500,
+        "total_tokens": 2871,
+        "dialog_elapsed_sec": 18.395973,
+        "ts": "2026-04-27T03:18:34"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 8,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0:\n2. next_node = -1\n3. else:\n4. dist_candidates = distance_matrix[cur 2. 1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances)) 3. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u  Generation #8."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor node selection for TSP: at each step, pick the unvisited node closest to the current node.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\n    \"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: min_pos = int(np.argmin(distances))\",\n    \"Step 4: next_node = int(unvisited_nodes[min_pos])\",\n    \"Step 5: return next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 8,
+        "prompt_tokens": 275,
+        "completion_tokens": 2119,
+        "total_tokens": 2394,
+        "dialog_elapsed_sec": 22.28457,
+        "ts": "2026-04-27T03:18:56"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 8,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])\n5. Step 5: return next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 8,
+        "prompt_tokens": 369,
+        "completion_tokens": 988,
+        "total_tokens": 1357,
+        "dialog_elapsed_sec": 7.544984,
+        "ts": "2026-04-27T03:19:04"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 9,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances)) 2. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre  Generation #9."
+        }
+      ],
+      "response": "{\"algorithm_overview\":\"Greedily select the nearest unvisited node from the current node using the distance_matrix and unvisited_nodes.\",\"algorithm_steps\":[\"if unvisited_nodes.size == 0: next_node = -1\",\"distances = distance_matrix[current_node, unvisited_nodes]\",\"min_pos = int(np.argmin(distances))\",\"next_node = int(unvisited_nodes[min_pos])\",\"unvisited_nodes = np.delete(unvisited_nodes, min_pos)\",\"current_node = next_node\",\"return next_node\"]}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 9,
+        "prompt_tokens": 277,
+        "completion_tokens": 2035,
+        "total_tokens": 2312,
+        "dialog_elapsed_sec": 12.632843,
+        "ts": "2026-04-27T03:19:17"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 9,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_pos = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[min_pos])\n5. unvisited_nodes = np.delete(unvisited_nodes, min_pos)\n6. current_node = next_node\n7. return next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return int(next_node)\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    unvisited_nodes = np.delete(unvisited_nodes, min_pos)\n    current_node = next_node\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 9,
+        "prompt_tokens": 372,
+        "completion_tokens": 1396,
+        "total_tokens": 1768,
+        "dialog_elapsed_sec": 14.110385,
+        "ts": "2026-04-27T03:19:31"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 10,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances)) 2. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre  Generation #10."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedily select the nearest unvisited node from the current node; break ties by choosing the smallest node label.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\n    \"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: best_dist = float(np.min(distances))\",\n    \"Step 4: min_mask = distances == best_dist\",\n    \"Step 5: best_candidates = unvisited_nodes[min_mask]\",\n    \"Step 6: next_node = int(np.min(best_candidates))\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 10,
+        "prompt_tokens": 277,
+        "completion_tokens": 2517,
+        "total_tokens": 2794,
+        "dialog_elapsed_sec": 29.617584,
+        "ts": "2026-04-27T03:20:00"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 10,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: best_dist = float(np.min(distances))\n4. Step 4: min_mask = distances == best_dist\n5. Step 5: best_candidates = unvisited_nodes[min_mask]\n6. Step 6: next_node = int(np.min(best_candidates))\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        best_dist = float(np.min(distances))\n        min_mask = distances == best_dist\n        best_candidates = unvisited_nodes[min_mask]\n        next_node = int(np.min(best_candidates))\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 10,
+        "prompt_tokens": 386,
+        "completion_tokens": 2349,
+        "total_tokens": 2735,
+        "dialog_elapsed_sec": 26.391352,
+        "ts": "2026-04-27T03:20:27"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 11,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. distances = distance_matrix[current_node, unvisited_nodes]\n2. min_pos = int(np.argmin(distances)) 2. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre  Generation #11."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy TSP construction: pick the closest unvisited node to the current_node using distance_matrix. If all nodes are visited, indicate completion by returning -1.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0: next_node = -1\",\n    \"distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_index = int(np.argmin(distances))\",\n    \"next_node = int(unvisited_nodes[min_index])\",\n    \"return next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 11,
+        "prompt_tokens": 277,
+        "completion_tokens": 1851,
+        "total_tokens": 2128,
+        "dialog_elapsed_sec": 12.520148,
+        "ts": "2026-04-27T03:20:39"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 11,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_index = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[min_index])\n5. return next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_index = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_index])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 11,
+        "prompt_tokens": 349,
+        "completion_tokens": 1047,
+        "total_tokens": 1396,
+        "dialog_elapsed_sec": 8.685552,
+        "ts": "2026-04-27T03:20:48"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 12,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre 3. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #12."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedily select the closest unvisited city to the current node using distance_matrix; if none remain, return -1.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\n    \"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: min_pos = distances.argmin()\",\n    \"Step 4: next_node = unvisited_nodes[min_pos]\",\n    \"Step 5: next_node = int(next_node)\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 12,
+        "prompt_tokens": 280,
+        "completion_tokens": 2244,
+        "total_tokens": 2524,
+        "dialog_elapsed_sec": 27.29971,
+        "ts": "2026-04-27T03:21:15"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 12,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = distances.argmin()\n4. Step 4: next_node = unvisited_nodes[min_pos]\n5. Step 5: next_node = int(next_node)\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        min_pos = distance_matrix[current_node, unvisited_nodes].argmin()\n        next_node = unvisited_nodes[min_pos]\n        next_node = int(next_node)\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 12,
+        "prompt_tokens": 368,
+        "completion_tokens": 1820,
+        "total_tokens": 2188,
+        "dialog_elapsed_sec": 15.090553,
+        "ts": "2026-04-27T03:21:30"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 13,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, u 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre 3. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #13."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: from the current node, select the closest unvisited node using the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_node, unvisited_nodes]; min_pos = int(np.argmin(distances)); next_node = int(unvisited_nodes[min_pos])\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 13,
+        "prompt_tokens": 280,
+        "completion_tokens": 3817,
+        "total_tokens": 4097,
+        "dialog_elapsed_sec": 33.531256,
+        "ts": "2026-04-27T03:22:04"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 13,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_node, unvisited_nodes]; min_pos = int(np.argmin(distances)); next_node = int(unvisited_nodes[min_pos])\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 13,
+        "prompt_tokens": 343,
+        "completion_tokens": 860,
+        "total_tokens": 1203,
+        "dialog_elapsed_sec": 7.264274,
+        "ts": "2026-04-27T03:22:11"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 14,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre 2. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n  Generation #14."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy rule: from the current node, select the nearest unvisited node using the distance matrix.\",\n  \"algorithm_steps\": [\n    \"If unvisited_nodes.size == 0: next_node = -1\",\n    \"distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_index = distances.argmin()\",\n    \"next_node = unvisited_nodes[min_index]\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 14,
+        "prompt_tokens": 280,
+        "completion_tokens": 1571,
+        "total_tokens": 1851,
+        "dialog_elapsed_sec": 17.029649,
+        "ts": "2026-04-27T03:22:28"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 14,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_index = distances.argmin()\n4. next_node = unvisited_nodes[min_index]\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        return -1\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_index = distances.argmin()\n    next_node = unvisited_nodes[min_index]\n    return int(next_node)",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 14,
+        "prompt_tokens": 339,
+        "completion_tokens": 853,
+        "total_tokens": 1192,
+        "dialog_elapsed_sec": 11.141645,
+        "ts": "2026-04-27T03:22:39"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 15,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n 3. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #15."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-neighbor rule: from the current node, pick the closest unvisited node using the distance matrix.\",\n  \"algorithm_steps\": [\n    \"Step 1: If unvisited_nodes.size == 0, set next_node = -1 and return next_node.\",\n    \"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: idx_min = int(np.argmin(distances))\",\n    \"Step 4: next_node = int(unvisited_nodes[idx_min])\",\n    \"Step 5: return next_node\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 15,
+        "prompt_tokens": 275,
+        "completion_tokens": 1929,
+        "total_tokens": 2204,
+        "dialog_elapsed_sec": 17.25822,
+        "ts": "2026-04-27T03:22:57"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 15,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: If unvisited_nodes.size == 0, set next_node = -1 and return next_node.\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: idx_min = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[idx_min])\n5. Step 5: return next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return next_node\n    idx_min = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\n    next_node = int(unvisited_nodes[idx_min])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 15,
+        "prompt_tokens": 374,
+        "completion_tokens": 2200,
+        "total_tokens": 2574,
+        "dialog_elapsed_sec": 25.096325,
+        "ts": "2026-04-27T03:23:22"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 16,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n 3. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #16."
+        }
+      ],
+      "response": "{\"algorithm_overview\":\"Greedily select the nearest unvisited node from the current node using the distance matrix; if none remain, return -1 and update the unvisited set accordingly.\",\"algorithm_steps\":[\"If unvisited_nodes.size == 0: next_node = -1\",\"Else: best_idx = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\",\"next_node = int(unvisited_nodes[best_idx])\",\"unvisited_nodes = np.delete(unvisited_nodes, best_idx)\"]}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 16,
+        "prompt_tokens": 275,
+        "completion_tokens": 3505,
+        "total_tokens": 3780,
+        "dialog_elapsed_sec": 27.632803,
+        "ts": "2026-04-27T03:23:49"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 16,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. If unvisited_nodes.size == 0: next_node = -1\n2. Else: best_idx = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\n3. next_node = int(unvisited_nodes[best_idx])\n4. unvisited_nodes = np.delete(unvisited_nodes, best_idx)\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        best_idx = int(np.argmin(distance_matrix[current_node, unvisited_nodes]))\n        next_node = int(unvisited_nodes[best_idx])\n        unvisited_nodes = np.delete(unvisited_nodes, best_idx)\n    return int(next_node)",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 16,
+        "prompt_tokens": 354,
+        "completion_tokens": 1703,
+        "total_tokens": 2057,
+        "dialog_elapsed_sec": 18.086201,
+        "ts": "2026-04-27T03:24:07"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n 3. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #17."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedily select the nearest unvisited node from the current node; in case of ties, choose the smallest node id.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0: next_node = -1\",\n    \"distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_dist = distances.min()\",\n    \"candidates = unvisited_nodes[distances == min_dist]\",\n    \"next_node = int(candidates.min())\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 17,
+        "prompt_tokens": 275,
+        "completion_tokens": 1206,
+        "total_tokens": 1481,
+        "dialog_elapsed_sec": 13.25089,
+        "ts": "2026-04-27T03:24:21"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisited_nodes]\n3. min_dist = distances.min()\n4. candidates = unvisited_nodes[distances == min_dist]\n5. next_node = int(candidates.min())\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_dist = distances.min()\n        candidates = unvisited_nodes[distances == min_dist]\n        next_node = int(candidates.min())\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 17,
+        "prompt_tokens": 351,
+        "completion_tokens": 995,
+        "total_tokens": 1346,
+        "dialog_elapsed_sec": 10.673173,
+        "ts": "2026-04-27T03:24:31"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 18,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. if unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n 3. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit  Generation #18."
+        }
+      ],
+      "response": "{\"algorithm_overview\":\"Greedy nearest-neighbor rule: from the current_node, choose the closest unvisited node using distance_matrix and unvisited_nodes.\", \"algorithm_steps\":[\"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\"Step 2: distances = distance_matrix[current_node, unvisited_nodes]\",\"Step 3: min_pos = int(np.argmin(distances))\",\"Step 4: next_node = int(unvisited_nodes[min_pos])\",\"Step 5: unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\",\"Step 6: current_node = next_node\"]}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 18,
+        "prompt_tokens": 275,
+        "completion_tokens": 2253,
+        "total_tokens": 2528,
+        "dialog_elapsed_sec": 12.856245,
+        "ts": "2026-04-27T03:24:44"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 18,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])\n5. Step 5: unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n6. Step 6: current_node = next_node\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        next_node = int(unvisited_nodes[int(np.argmin(distance_matrix[current_node, unvisited_nodes]))])\n    unvisited_nodes = unvisited_nodes[unvisited_nodes != next_node]\n    current_node = next_node\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 18,
+        "prompt_tokens": 392,
+        "completion_tokens": 3111,
+        "total_tokens": 3503,
+        "dialog_elapsed_sec": 23.040288,
+        "ts": "2026-04-27T03:25:07"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 19,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1; else: distances = distance_matrix[current_n 2. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre  Generation #19."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedily select the nearest unvisited node from the current_node using distance_matrix; if no unvisited nodes remain, set next_node to -1.\",\n  \"algorithm_steps\": [\n    \"Step 1: if unvisited_nodes.size == 0: next_node = -1\",\n    \"Step 2: else: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"Step 3: min_pos = int(np.argmin(distances))\",\n    \"Step 4: next_node = int(unvisited_nodes[min_pos])\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 19,
+        "prompt_tokens": 280,
+        "completion_tokens": 2372,
+        "total_tokens": 2652,
+        "dialog_elapsed_sec": 18.342505,
+        "ts": "2026-04-27T03:25:26"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 19,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: else: distances = distance_matrix[current_node, unvisited_nodes]\n3. Step 3: min_pos = int(np.argmin(distances))\n4. Step 4: next_node = int(unvisited_nodes[min_pos])\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if unvisited_nodes.size == 0:\n        next_node = -1\n    else:\n        distances = distance_matrix[current_node, unvisited_nodes]\n        min_pos = int(np.argmin(distances))\n        next_node = int(unvisited_nodes[min_pos])\n    return next_node",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 19,
+        "prompt_tokens": 361,
+        "completion_tokens": 1308,
+        "total_tokens": 1669,
+        "dialog_elapsed_sec": 21.537761,
+        "ts": "2026-04-27T03:25:47"
+      }
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 20,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert in combinatorial optimization and TSP heuristics. Return strict JSON only with keys: algorithm_overview, algorithm_steps."
+        },
+        {
+          "role": "user",
+          "content": "Design a greedy node-selection rule for TSP construction. The rule MUST use only these variables (already available): current_node (int), unvisited_nodes (numpy int array), distance_matrix (NxN numpy array), np. Do NOT use undefined symbols like w1, w2, alpha, X, x_cur. If you need weight constants, write them as numbers, e.g. 0.7. Return strict JSON only: {\"algorithm_overview\":\"...\",\"algorithm_steps\":[\"step1\",\"step2\",\"step3\"]}. algorithm_overview should be concise high-level summary. algorithm_steps should be concrete executable steps for code generation. Previously rejected (avoid similar): 1. 1. If unvisited_nodes.size == 0: next_node = -1\n2. distances = distance_matrix[current_node, unvisit 2. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: distances = distance_matrix[curre 3. 1. Step 1: if unvisited_nodes.size == 0: next_node = -1\n2. Step 2: else: distances = distance_matrix  Generation #20."
+        }
+      ],
+      "response": "{\n  \"algorithm_overview\": \"Greedy nearest-unvisited-node selection: pick the unvisited node with minimum distance from current_node.\",\n  \"algorithm_steps\": [\n    \"if unvisited_nodes.size == 0: next_node = -1\",\n    \"else: distances = distance_matrix[current_node, unvisited_nodes]\",\n    \"min_pos = int(np.argmin(distances))\",\n    \"next_node = int(unvisited_nodes[min_pos])\"\n  ]\n}",
+      "usage": {
+        "stage": "algorithm_generation",
+        "iteration": 20,
+        "prompt_tokens": 284,
+        "completion_tokens": 1769,
+        "total_tokens": 2053,
+        "dialog_elapsed_sec": 15.744186,
+        "ts": "2026-04-27T03:26:03"
+      }
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 20,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a Python/numpy expert. Output ONLY a complete self-contained Python function. CRITICAL: every variable you use must be defined inside the function. Only use: current_node, unvisited_nodes, distance_matrix, np. Define weight constants as literals inside the function, e.g.: alpha = 0.7 No markdown fences, no explanation. Start with: import numpy as np"
+        },
+        {
+          "role": "user",
+          "content": "Implement the Python function below. Follow ALL rules.\n\nALGORITHM:\n1. if unvisited_nodes.size == 0: next_node = -1\n2. else: distances = distance_matrix[current_node, unvisited_nodes]\n3. min_pos = int(np.argmin(distances))\n4. next_node = int(unvisited_nodes[min_pos])\n\nRULES:\n1. Every variable MUST be defined inside the function body.\n2. ONLY use: current_node (int), unvisited_nodes (np.ndarray of ints), distance_matrix (np.ndarray NxN), np.\n3. Define any constants as literals inside the function, e.g.: alpha = 0.7\n4. Return a single int (next city). Return -1 if unvisited_nodes is empty.\n5. Use vectorized numpy, avoid slow Python loops.\n\nOUTPUT (start directly with import numpy as np, no markdown, no explanation):\nimport numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    if len(unvisited_nodes) == 0: return -1\n    # define constants here if needed, e.g.: alpha = 0.7\n    # use only current_node, unvisited_nodes, distance_matrix, np\n    pass"
+        }
+      ],
+      "response": "import numpy as np\n\ndef select_next_node(current_node: int, unvisited_nodes, distance_matrix) -> int:\n    alpha = 0.7\n    if unvisited_nodes.size == 0:\n        next_node = -1\n        return int(next_node)\n    distances = distance_matrix[current_node, unvisited_nodes]\n    min_pos = int(np.argmin(distances))\n    next_node = int(unvisited_nodes[min_pos])\n    return int(next_node)",
+      "usage": {
+        "stage": "code_generation",
+        "iteration": 20,
+        "prompt_tokens": 345,
+        "completion_tokens": 1001,
+        "total_tokens": 1346,
+        "dialog_elapsed_sec": 7.871961,
+        "ts": "2026-04-27T03:26:11"
+      }
+    }
+  ],
+  "token_usage": [
+    {
+      "stage": "algorithm_generation",
+      "iteration": 1,
+      "prompt_tokens": 171,
+      "completion_tokens": 2272,
+      "total_tokens": 2443,
+      "dialog_elapsed_sec": 39.055502,
+      "ts": "2026-04-27T03:13:10"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 1,
+      "prompt_tokens": 376,
+      "completion_tokens": 3567,
+      "total_tokens": 3943,
+      "dialog_elapsed_sec": 44.674449,
+      "ts": "2026-04-27T03:13:55"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 2,
+      "prompt_tokens": 171,
+      "completion_tokens": 2400,
+      "total_tokens": 2571,
+      "dialog_elapsed_sec": 21.712004,
+      "ts": "2026-04-27T03:14:16"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 2,
+      "prompt_tokens": 377,
+      "completion_tokens": 3461,
+      "total_tokens": 3838,
+      "dialog_elapsed_sec": 32.940976,
+      "ts": "2026-04-27T03:14:49"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 3,
+      "prompt_tokens": 171,
+      "completion_tokens": 3888,
+      "total_tokens": 4059,
+      "dialog_elapsed_sec": 37.446308,
+      "ts": "2026-04-27T03:15:27"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 3,
+      "prompt_tokens": 391,
+      "completion_tokens": 3717,
+      "total_tokens": 4108,
+      "dialog_elapsed_sec": 36.300892,
+      "ts": "2026-04-27T03:16:03"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 4,
+      "prompt_tokens": 213,
+      "completion_tokens": 2245,
+      "total_tokens": 2458,
+      "dialog_elapsed_sec": 22.593621,
+      "ts": "2026-04-27T03:16:26"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 4,
+      "prompt_tokens": 359,
+      "completion_tokens": 919,
+      "total_tokens": 1278,
+      "dialog_elapsed_sec": 8.66094,
+      "ts": "2026-04-27T03:16:34"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 5,
+      "prompt_tokens": 213,
+      "completion_tokens": 3726,
+      "total_tokens": 3939,
+      "dialog_elapsed_sec": 33.745226,
+      "ts": "2026-04-27T03:17:08"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 5,
+      "prompt_tokens": 429,
+      "completion_tokens": 1917,
+      "total_tokens": 2346,
+      "dialog_elapsed_sec": 15.496712,
+      "ts": "2026-04-27T03:17:23"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 6,
+      "prompt_tokens": 213,
+      "completion_tokens": 2362,
+      "total_tokens": 2575,
+      "dialog_elapsed_sec": 20.423844,
+      "ts": "2026-04-27T03:17:44"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 6,
+      "prompt_tokens": 349,
+      "completion_tokens": 2031,
+      "total_tokens": 2380,
+      "dialog_elapsed_sec": 14.034451,
+      "ts": "2026-04-27T03:17:58"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 7,
+      "prompt_tokens": 242,
+      "completion_tokens": 2700,
+      "total_tokens": 2942,
+      "dialog_elapsed_sec": 17.764271,
+      "ts": "2026-04-27T03:18:16"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 7,
+      "prompt_tokens": 371,
+      "completion_tokens": 2500,
+      "total_tokens": 2871,
+      "dialog_elapsed_sec": 18.395973,
+      "ts": "2026-04-27T03:18:34"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 8,
+      "prompt_tokens": 275,
+      "completion_tokens": 2119,
+      "total_tokens": 2394,
+      "dialog_elapsed_sec": 22.28457,
+      "ts": "2026-04-27T03:18:56"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 8,
+      "prompt_tokens": 369,
+      "completion_tokens": 988,
+      "total_tokens": 1357,
+      "dialog_elapsed_sec": 7.544984,
+      "ts": "2026-04-27T03:19:04"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 9,
+      "prompt_tokens": 277,
+      "completion_tokens": 2035,
+      "total_tokens": 2312,
+      "dialog_elapsed_sec": 12.632843,
+      "ts": "2026-04-27T03:19:17"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 9,
+      "prompt_tokens": 372,
+      "completion_tokens": 1396,
+      "total_tokens": 1768,
+      "dialog_elapsed_sec": 14.110385,
+      "ts": "2026-04-27T03:19:31"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 10,
+      "prompt_tokens": 277,
+      "completion_tokens": 2517,
+      "total_tokens": 2794,
+      "dialog_elapsed_sec": 29.617584,
+      "ts": "2026-04-27T03:20:00"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 10,
+      "prompt_tokens": 386,
+      "completion_tokens": 2349,
+      "total_tokens": 2735,
+      "dialog_elapsed_sec": 26.391352,
+      "ts": "2026-04-27T03:20:27"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 11,
+      "prompt_tokens": 277,
+      "completion_tokens": 1851,
+      "total_tokens": 2128,
+      "dialog_elapsed_sec": 12.520148,
+      "ts": "2026-04-27T03:20:39"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 11,
+      "prompt_tokens": 349,
+      "completion_tokens": 1047,
+      "total_tokens": 1396,
+      "dialog_elapsed_sec": 8.685552,
+      "ts": "2026-04-27T03:20:48"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 12,
+      "prompt_tokens": 280,
+      "completion_tokens": 2244,
+      "total_tokens": 2524,
+      "dialog_elapsed_sec": 27.29971,
+      "ts": "2026-04-27T03:21:15"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 12,
+      "prompt_tokens": 368,
+      "completion_tokens": 1820,
+      "total_tokens": 2188,
+      "dialog_elapsed_sec": 15.090553,
+      "ts": "2026-04-27T03:21:30"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 13,
+      "prompt_tokens": 280,
+      "completion_tokens": 3817,
+      "total_tokens": 4097,
+      "dialog_elapsed_sec": 33.531256,
+      "ts": "2026-04-27T03:22:04"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 13,
+      "prompt_tokens": 343,
+      "completion_tokens": 860,
+      "total_tokens": 1203,
+      "dialog_elapsed_sec": 7.264274,
+      "ts": "2026-04-27T03:22:11"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 14,
+      "prompt_tokens": 280,
+      "completion_tokens": 1571,
+      "total_tokens": 1851,
+      "dialog_elapsed_sec": 17.029649,
+      "ts": "2026-04-27T03:22:28"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 14,
+      "prompt_tokens": 339,
+      "completion_tokens": 853,
+      "total_tokens": 1192,
+      "dialog_elapsed_sec": 11.141645,
+      "ts": "2026-04-27T03:22:39"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 15,
+      "prompt_tokens": 275,
+      "completion_tokens": 1929,
+      "total_tokens": 2204,
+      "dialog_elapsed_sec": 17.25822,
+      "ts": "2026-04-27T03:22:57"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 15,
+      "prompt_tokens": 374,
+      "completion_tokens": 2200,
+      "total_tokens": 2574,
+      "dialog_elapsed_sec": 25.096325,
+      "ts": "2026-04-27T03:23:22"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 16,
+      "prompt_tokens": 275,
+      "completion_tokens": 3505,
+      "total_tokens": 3780,
+      "dialog_elapsed_sec": 27.632803,
+      "ts": "2026-04-27T03:23:49"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 16,
+      "prompt_tokens": 354,
+      "completion_tokens": 1703,
+      "total_tokens": 2057,
+      "dialog_elapsed_sec": 18.086201,
+      "ts": "2026-04-27T03:24:07"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 17,
+      "prompt_tokens": 275,
+      "completion_tokens": 1206,
+      "total_tokens": 1481,
+      "dialog_elapsed_sec": 13.25089,
+      "ts": "2026-04-27T03:24:21"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 17,
+      "prompt_tokens": 351,
+      "completion_tokens": 995,
+      "total_tokens": 1346,
+      "dialog_elapsed_sec": 10.673173,
+      "ts": "2026-04-27T03:24:31"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 18,
+      "prompt_tokens": 275,
+      "completion_tokens": 2253,
+      "total_tokens": 2528,
+      "dialog_elapsed_sec": 12.856245,
+      "ts": "2026-04-27T03:24:44"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 18,
+      "prompt_tokens": 392,
+      "completion_tokens": 3111,
+      "total_tokens": 3503,
+      "dialog_elapsed_sec": 23.040288,
+      "ts": "2026-04-27T03:25:07"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 19,
+      "prompt_tokens": 280,
+      "completion_tokens": 2372,
+      "total_tokens": 2652,
+      "dialog_elapsed_sec": 18.342505,
+      "ts": "2026-04-27T03:25:26"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 19,
+      "prompt_tokens": 361,
+      "completion_tokens": 1308,
+      "total_tokens": 1669,
+      "dialog_elapsed_sec": 21.537761,
+      "ts": "2026-04-27T03:25:47"
+    },
+    {
+      "stage": "algorithm_generation",
+      "iteration": 20,
+      "prompt_tokens": 284,
+      "completion_tokens": 1769,
+      "total_tokens": 2053,
+      "dialog_elapsed_sec": 15.744186,
+      "ts": "2026-04-27T03:26:03"
+    },
+    {
+      "stage": "code_generation",
+      "iteration": 20,
+      "prompt_tokens": 345,
+      "completion_tokens": 1001,
+      "total_tokens": 1346,
+      "dialog_elapsed_sec": 7.871961,
+      "ts": "2026-04-27T03:26:11"
+    }
+  ]
+}

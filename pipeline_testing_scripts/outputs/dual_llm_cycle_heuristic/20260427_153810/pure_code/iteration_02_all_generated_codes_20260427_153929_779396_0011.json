@@ -1,0 +1,10 @@
+{
+  "iteration": 2,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "Two-step Lookahead Nearest with Min-Neighbor Tie-break",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic 2-step lookahead: for each candidate, add the distance to it and the minimum distance from it to any other unvisited city\n    unv = unvisited_nodes\n    n = int(unv.size)\n    if n == 0:\n        return -1\n    best_node = int(unv[0])\n    best_score = float('inf')\n    for i in range(n):\n        cand = int(unv[i])\n        d1 = float(distance_matrix[current_node, cand])\n        # If there are other unvisited besides cand, include a 2nd-hop term\n        if n == 1:\n            score = d1\n        else:\n            # compute minimum distance from cand to any other unvisited city (excluding cand)\n            min_d2 = None\n            for j in range(n):\n                if j == i:\n                    continue\n                other = int(unv[j])\n                d2 = float(distance_matrix[cand, other])\n                if (min_d2 is None) or (d2 < min_d2):\n                    min_d2 = d2\n            if min_d2 is None:\n                score = d1\n            else:\n                score = d1 + min_d2\n        if score < best_score:\n            best_score = score\n            best_node = cand\n    return best_node\n"
+    }
+  ]
+}

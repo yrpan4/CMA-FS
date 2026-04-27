@@ -1,0 +1,10 @@
+{
+  "iteration": 1,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "Deterministic Lightweight Lookahead NN with Connectivity Tie-Break",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic greedy with lightweight lookahead to improve connectivity\n    unvisited = np.asarray(unvisited_nodes)\n    if unvisited.size == 0:\n        return -1\n    current = int(current_node)\n    best_candidate = None\n    best_key = None\n    for i in range(unvisited.size):\n        cand = int(unvisited[i])\n        primary = float(distance_matrix[current, cand])\n        rest = np.delete(unvisited, i)\n        if rest.size == 0:\n            second_min = 0.0\n        else:\n            rest_dist = distance_matrix[cand, rest.astype(int)]\n            second_min = float(np.min(rest_dist))\n        key = (primary, second_min, cand)\n        if (best_key is None) or (key < best_key):\n            best_key = key\n            best_candidate = cand\n    return int(best_candidate)\n"
+    }
+  ]
+}

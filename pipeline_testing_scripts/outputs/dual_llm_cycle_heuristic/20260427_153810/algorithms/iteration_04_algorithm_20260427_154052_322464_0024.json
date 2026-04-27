@@ -1,0 +1,13 @@
+{
+  "heuristic_name": "LookaheadNearestNeighbor_MinimizeOneStep",
+  "algorithm_overview": "Deterministic one-step lookahead variant of the nearest-neighbor heuristic. For each candidate city in unvisited, compute the distance from current_node to the candidate plus the minimum distance from that candidate to any remaining unvisited city. Select the candidate with the smallest sum; break ties by the smallest city index. Returns -1 if no unvisited cities remain. Deterministic and lightweight, suitable for a fixed greedy constructor on eil51.",
+  "algorithm_steps": [
+    "If unvisited_nodes is empty, return -1.",
+    "For each candidate in unvisited_nodes, compute dist_cur = distance(current_node, candidate).",
+    "If there are other unvisited cities after selecting the candidate, compute lookahead = min distance from candidate to all other unvisited cities; else lookahead = 0.",
+    "Compute score = dist_cur + lookahead. Keep the candidate with the smallest score; in ties, choose the smallest city id.",
+    "Return the best candidate as an int."
+  ],
+  "design_rationale": "Pure nearest-neighbor is greedy but can lead to poor continuations. Adding a minimal lookahead term (cost to connect to the best follow-up city) provides a simple, deterministic bias toward cities that leave smaller options for the next step. The approach is lightweight (O(n^2) per step for n unvisited), uses only numpy operations, and maintains deterministic tie-breaking by choosing the smallest city id on ties. It is robust for 51-city TSPLIB eil51 and compatible with the fixed greedy constructor and optional 2-opt post-processing.",
+  "expected_behavior": "The function deterministically selects the next city by balancing immediate distance and the cheapest subsequent step. It yields stable results across runs, provides reasonable tour quality with a smaller gap to the known optimum than naive NN in many cases, and runs efficiently for 51 cities. Returns -1 when all cities are visited."
+}

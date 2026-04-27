@@ -1,0 +1,15 @@
+{
+  "iteration": 5,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "DeterministicOneStepLookahead_MinToCurrentPlusMinNeighbor",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    if unvisited_nodes.size == 0:\n        return -1\n    u = unvisited_nodes\n    d_to = distance_matrix[current_node, u]\n    if u.size > 1:\n        sub = distance_matrix[np.ix_(u, u)]\n        inf = 1 << 60\n        np.fill_diagonal(sub, inf)\n        min_to_other = sub.min(axis=1)\n        score = d_to + min_to_other\n        min_score = int(score.min())\n        idxs = np.where(score == min_score)[0]\n        candidates = u[idxs]\n        next_node = int(candidates.min())\n        return next_node\n    else:\n        return int(u[0])\n"
+    },
+    {
+      "attempt": 2,
+      "heuristic_name": "DeterministicNearestNeighborStableTie-break",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    \"\"\"\n    Deterministic nearest-neighbor next-city selector with stable tie-breaking.\n    - current_node: int, index of the current city\n    - unvisited_nodes: numpy int array of remaining city indices\n    - distance_matrix: numpy ndarray of shape (n, n)\n    Returns: int next_city_id or -1 if no unvisited cities remain\n    \"\"\"\n    # If there are no unvisited cities, signal completion\n    if unvisited_nodes.size == 0:\n        return -1\n\n    # Distances from current_node to each unvisited node\n    distances = distance_matrix[current_node, unvisited_nodes]\n\n    # Determine the index of the minimum distance. argmin is deterministic\n    # and will pick the first occurrence in case of ties, which ensures\n    # stable tie-breaking by city id as unvisited_nodes are in their given order.\n    idx = int(np.argmin(distances))\n\n    # Map back to the actual city id\n    next_node = int(unvisited_nodes[idx])\n    return next_node\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "iteration": 3,
+  "codes": [
+    {
+      "attempt": 1,
+      "heuristic_name": "Deterministic One-Step Lookahead Scoring",
+      "code": "def select_next_node(current_node, unvisited_nodes, distance_matrix):\n    # Deterministic one-step lookahead scoring for TSP next city\n    if unvisited_nodes.size == 0:\n        return -1\n    if unvisited_nodes.size == 1:\n        return int(unvisited_nodes[0])\n\n    current = int(current_node)\n    best_score = None\n    best_node = None\n    best_d1 = None\n\n    for cand in unvisited_nodes:\n        cand = int(cand)\n        d1 = float(distance_matrix[current, cand])\n        others = unvisited_nodes[unvisited_nodes != cand]\n        if others.size == 0:\n            min_to_other = 0.0\n        else:\n            distances_to_others = distance_matrix[cand, others]\n            min_to_other = float(np.min(distances_to_others))\n        score = d1 + min_to_other\n\n        if best_score is None or score < best_score - 1e-12 or (\n            abs(score - best_score) <= 1e-12 and (\n                d1 < best_d1 - 1e-12 or (\n                    abs(d1 - best_d1) <= 1e-12 and cand < best_node\n                )\n            )\n        ):\n            best_score = score\n            best_node = cand\n            best_d1 = d1\n\n    return int(best_node)\n"
+    }
+  ]
+}
